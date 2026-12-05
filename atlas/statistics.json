@@ -113,7 +113,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "scripts",
-      "qualifyingSourceCommits": 3,
+      "qualifyingSourceCommits": 5,
       "rebaseline": null
     },
     {
@@ -129,7 +129,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "site",
-      "qualifyingSourceCommits": 2,
+      "qualifyingSourceCommits": 6,
       "rebaseline": null
     },
     {
@@ -153,24 +153,27 @@
         "coChangesOnly": [],
         "collapsed": false,
         "confidence": "low",
-        "importsAndCoChanges": [],
+        "importsAndCoChanges": [
+          "tests"
+        ],
         "importsOnly": [
           "scripts",
-          "smoke",
-          "tests"
+          "smoke"
         ]
       },
-      "cohesion": 1,
+      "cohesion": 0.810811,
       "cohesionDropped": false,
-      "confidence": "low",
+      "confidence": "full",
       "highWater": null,
       "name": "src",
-      "qualifyingSourceCommits": 23,
+      "qualifyingSourceCommits": 66,
       "rebaseline": null
     },
     {
       "breakage": {
-        "coChangesOnly": [],
+        "coChangesOnly": [
+          "src"
+        ],
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
@@ -178,12 +181,12 @@
           "scripts"
         ]
       },
-      "cohesion": null,
+      "cohesion": 0,
       "cohesionDropped": false,
-      "confidence": "low",
+      "confidence": "full",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 18,
+      "qualifyingSourceCommits": 64,
       "rebaseline": null
     }
   ],
@@ -191,19 +194,9 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 4,
-        "lines": 72,
+        "commits": 1,
+        "lines": 18,
         "path": ".dockerignore"
-      },
-      {
-        "commits": 4,
-        "lines": 140,
-        "path": ".gitattributes"
-      },
-      {
-        "commits": 4,
-        "lines": 240,
-        "path": ".github/ISSUE_TEMPLATE/bug_report.md"
       },
       {
         "commits": 2,
@@ -211,148 +204,138 @@
         "path": ".github/ISSUE_TEMPLATE/config.yml"
       },
       {
-        "commits": 7,
-        "lines": 274,
+        "commits": 4,
+        "lines": 8,
         "path": ".github/ISSUE_TEMPLATE/feature_request.md"
       },
       {
-        "commits": 8,
-        "lines": 117,
+        "commits": 4,
+        "lines": 29,
         "path": ".github/dependabot.yml"
       },
       {
-        "commits": 6,
-        "lines": 190,
+        "commits": 2,
+        "lines": 6,
         "path": ".github/pull_request_template.md"
       },
       {
-        "commits": 33,
-        "lines": 1800,
+        "commits": 32,
+        "lines": 1047,
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 10,
-        "lines": 326,
+        "commits": 7,
+        "lines": 54,
         "path": ".github/workflows/codeql.yml"
       },
       {
-        "commits": 11,
-        "lines": 299,
+        "commits": 9,
+        "lines": 114,
         "path": ".github/workflows/dependency-review.yml"
       },
       {
-        "commits": 15,
-        "lines": 1103,
+        "commits": 11,
+        "lines": 375,
         "path": ".github/workflows/doc-drift.yml"
       },
       {
-        "commits": 11,
-        "lines": 313,
+        "commits": 9,
+        "lines": 45,
         "path": ".github/workflows/pages.yml"
       },
       {
-        "commits": 12,
-        "lines": 762,
-        "path": ".github/workflows/release.yml"
-      },
-      {
-        "commits": 5,
-        "lines": 65,
-        "path": ".gitignore"
-      },
-      {
-        "commits": 6,
-        "lines": 276,
-        "path": ".npmignore"
-      },
-      {
-        "commits": 14,
-        "lines": 2691,
-        "path": "CHANGELOG.md"
-      },
-      {
-        "commits": 4,
-        "lines": 180,
-        "path": "CONTRIBUTING.md"
-      },
-      {
-        "commits": 4,
-        "lines": 216,
-        "path": "Dockerfile"
-      },
-      {
-        "commits": 14,
-        "lines": 510,
-        "path": "HANDOFF.md"
-      },
-      {
-        "commits": 4,
-        "lines": 84,
-        "path": "LICENSE"
-      },
-      {
-        "commits": 9,
-        "lines": 3954,
-        "path": "README.es.md"
-      },
-      {
-        "commits": 9,
-        "lines": 3444,
-        "path": "README.fr.md"
-      },
-      {
-        "commits": 9,
-        "lines": 3988,
-        "path": "README.hi.md"
-      },
-      {
-        "commits": 9,
-        "lines": 3430,
-        "path": "README.it.md"
-      },
-      {
-        "commits": 9,
-        "lines": 4054,
-        "path": "README.ja.md"
-      },
-      {
-        "commits": 11,
-        "lines": 2514,
-        "path": "README.md"
-      },
-      {
-        "commits": 9,
-        "lines": 3374,
-        "path": "README.pt-BR.md"
-      },
-      {
-        "commits": 9,
-        "lines": 3434,
-        "path": "README.zh.md"
-      },
-      {
-        "commits": 7,
-        "lines": 538,
-        "path": "ROADMAP.md"
-      },
-      {
-        "commits": 4,
-        "lines": 180,
-        "path": "SCORECARD.md"
+        "commits": 1,
+        "lines": 141,
+        "path": ".github/workflows/publish.yml"
       },
       {
         "commits": 10,
-        "lines": 248,
+        "lines": 219,
+        "path": ".github/workflows/release.yml"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": ".gitignore"
+      },
+      {
+        "commits": 2,
+        "lines": 48,
+        "path": ".npmignore"
+      },
+      {
+        "commits": 21,
+        "lines": 270,
+        "path": "CHANGELOG.md"
+      },
+      {
+        "commits": 1,
+        "lines": 54,
+        "path": "Dockerfile"
+      },
+      {
+        "commits": 22,
+        "lines": 126,
+        "path": "HANDOFF.md"
+      },
+      {
+        "commits": 6,
+        "lines": 1904,
+        "path": "README.es.md"
+      },
+      {
+        "commits": 6,
+        "lines": 1394,
+        "path": "README.fr.md"
+      },
+      {
+        "commits": 6,
+        "lines": 1970,
+        "path": "README.hi.md"
+      },
+      {
+        "commits": 6,
+        "lines": 1392,
+        "path": "README.it.md"
+      },
+      {
+        "commits": 6,
+        "lines": 2026,
+        "path": "README.ja.md"
+      },
+      {
+        "commits": 13,
+        "lines": 262,
+        "path": "README.md"
+      },
+      {
+        "commits": 6,
+        "lines": 1320,
+        "path": "README.pt-BR.md"
+      },
+      {
+        "commits": 6,
+        "lines": 1406,
+        "path": "README.zh.md"
+      },
+      {
+        "commits": 6,
+        "lines": 124,
+        "path": "ROADMAP.md"
+      },
+      {
+        "commits": 10,
+        "lines": 56,
         "path": "SECURITY.md"
       },
       {
-        "commits": 15,
-        "lines": 386,
+        "commits": 23,
+        "lines": 88,
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 11,
-        "lines": 823,
+        "commits": 12,
+        "lines": 841,
         "path": "atlas/README.md"
       },
       {
@@ -361,44 +344,19 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 11,
-        "lines": 4687,
+        "commits": 12,
+        "lines": 4769,
         "path": "atlas/page.json"
       },
       {
-        "commits": 11,
-        "lines": 11157,
+        "commits": 12,
+        "lines": 12862,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 11,
-        "lines": 41254,
+        "commits": 12,
+        "lines": 41271,
         "path": "atlas/structure.json"
-      },
-      {
-        "commits": 4,
-        "lines": 216,
-        "path": "bench/README.md"
-      },
-      {
-        "commits": 4,
-        "lines": 12,
-        "path": "bench/prompts/classify.jsonl"
-      },
-      {
-        "commits": 4,
-        "lines": 8,
-        "path": "bench/prompts/code.jsonl"
-      },
-      {
-        "commits": 4,
-        "lines": 4,
-        "path": "bench/prompts/summarize.jsonl"
-      },
-      {
-        "commits": 4,
-        "lines": 440,
-        "path": "bench/run.py"
       },
       {
         "commits": 2,
@@ -406,213 +364,33 @@
         "path": "codecov.yml"
       },
       {
-        "commits": 3,
-        "lines": 276,
+        "commits": 2,
+        "lines": 184,
         "path": "docs/design/cross-family-verify-recipe.md"
       },
       {
-        "commits": 4,
-        "lines": 1636,
-        "path": "docs/design/swarm-readout-pattern.md"
-      },
-      {
-        "commits": 4,
-        "lines": 584,
-        "path": "docs/marketing-research.md"
-      },
-      {
-        "commits": 4,
-        "lines": 520,
-        "path": "docs/release-notes/v2.2.0.md"
-      },
-      {
-        "commits": 4,
-        "lines": 476,
-        "path": "docs/release-notes/v2.3.0.md"
-      },
-      {
-        "commits": 4,
-        "lines": 408,
-        "path": "docs/release-notes/v2.4.0.md"
-      },
-      {
-        "commits": 4,
-        "lines": 904,
-        "path": "docs/reports/SWARM_REPORT_2026-05-11_role-contract.md"
-      },
-      {
-        "commits": 6,
-        "lines": 296,
+        "commits": 2,
+        "lines": 68,
         "path": "evals/README.md"
       },
       {
-        "commits": 4,
-        "lines": 88,
-        "path": "evals/fixtures/corpus/bm25-law.md"
-      },
-      {
-        "commits": 4,
-        "lines": 60,
-        "path": "evals/fixtures/corpus/citation-validation.md"
-      },
-      {
-        "commits": 4,
-        "lines": 76,
-        "path": "evals/fixtures/corpus/coverage-contract.md"
-      },
-      {
-        "commits": 4,
-        "lines": 52,
-        "path": "evals/fixtures/corpus/fact-mode.md"
-      },
-      {
-        "commits": 4,
-        "lines": 72,
-        "path": "evals/fixtures/corpus/how-to-index-corpus.md"
-      },
-      {
-        "commits": 4,
-        "lines": 44,
-        "path": "evals/fixtures/corpus/how-to-pull-llama.md"
-      },
-      {
-        "commits": 4,
-        "lines": 48,
-        "path": "evals/fixtures/corpus/how-to-pull-qwen.md"
-      },
-      {
-        "commits": 4,
-        "lines": 72,
-        "path": "evals/fixtures/corpus/how-to-search-corpus.md"
-      },
-      {
-        "commits": 4,
-        "lines": 64,
-        "path": "evals/fixtures/corpus/how-to-use-research.md"
-      },
-      {
-        "commits": 4,
-        "lines": 48,
-        "path": "evals/fixtures/corpus/hybrid-mode.md"
-      },
-      {
-        "commits": 4,
-        "lines": 68,
-        "path": "evals/fixtures/corpus/ollama-corpus-search.md"
-      },
-      {
-        "commits": 4,
-        "lines": 64,
-        "path": "evals/fixtures/corpus/ollama-embed-search.md"
-      },
-      {
-        "commits": 4,
-        "lines": 44,
-        "path": "evals/fixtures/corpus/ollama-eviction.md"
-      },
-      {
-        "commits": 4,
-        "lines": 64,
-        "path": "evals/fixtures/corpus/ollama-research.md"
-      },
-      {
-        "commits": 4,
-        "lines": 44,
-        "path": "evals/fixtures/corpus/prewarm-policy.md"
-      },
-      {
-        "commits": 4,
-        "lines": 68,
-        "path": "evals/fixtures/corpus/rrf-fusion.md"
-      },
-      {
-        "commits": 4,
-        "lines": 56,
-        "path": "evals/fixtures/corpus/title-path-mode.md"
-      },
-      {
-        "commits": 4,
+        "commits": 2,
         "lines": 4,
-        "path": "evals/gold/classify.jsonl"
-      },
-      {
-        "commits": 4,
-        "lines": 4,
-        "path": "evals/gold/draft.jsonl"
-      },
-      {
-        "commits": 4,
-        "lines": 4,
-        "path": "evals/gold/embed.jsonl"
-      },
-      {
-        "commits": 4,
-        "lines": 4,
-        "path": "evals/gold/extract.jsonl"
-      },
-      {
-        "commits": 4,
-        "lines": 4,
-        "path": "evals/gold/research.jsonl"
-      },
-      {
-        "commits": 4,
-        "lines": 80,
-        "path": "evals/gold/retrieval.jsonl"
-      },
-      {
-        "commits": 6,
-        "lines": 8,
         "path": "evals/gold/summarizeDeep.jsonl"
       },
       {
-        "commits": 4,
-        "lines": 4,
-        "path": "evals/gold/summarizeFast.jsonl"
-      },
-      {
-        "commits": 4,
-        "lines": 4,
-        "path": "evals/gold/triageLogs.jsonl"
-      },
-      {
-        "commits": 4,
-        "lines": 92,
-        "path": "examples/README.md"
-      },
-      {
-        "commits": 4,
-        "lines": 148,
-        "path": "examples/curl-example.md"
-      },
-      {
-        "commits": 4,
-        "lines": 376,
-        "path": "examples/simple-client-node.js"
-      },
-      {
-        "commits": 4,
-        "lines": 416,
-        "path": "examples/simple-client-python.py"
-      },
-      {
-        "commits": 4,
-        "lines": 200,
-        "path": "hermes.config.example.yaml"
-      },
-      {
         "commits": 19,
-        "lines": 13270,
+        "lines": 2006,
         "path": "package-lock.json"
       },
       {
-        "commits": 18,
-        "lines": 329,
+        "commits": 19,
+        "lines": 61,
         "path": "package.json"
       },
       {
-        "commits": 4,
-        "lines": 424,
+        "commits": 1,
+        "lines": 106,
         "path": "scripts/cloud-smoke-generate.mjs"
       },
       {
@@ -621,23 +399,23 @@
         "path": "scripts/gen-tool-docs.mjs"
       },
       {
-        "commits": 9,
-        "lines": 1938,
+        "commits": 6,
+        "lines": 679,
         "path": "scripts/sync-doc-versions.mjs"
       },
       {
-        "commits": 7,
-        "lines": 146,
+        "commits": 3,
+        "lines": 26,
         "path": "site/astro.config.mjs"
       },
       {
-        "commits": 15,
-        "lines": 42869,
+        "commits": 11,
+        "lines": 11161,
         "path": "site/package-lock.json"
       },
       {
-        "commits": 8,
-        "lines": 89,
+        "commits": 4,
+        "lines": 17,
         "path": "site/package.json"
       },
       {
@@ -646,73 +424,43 @@
         "path": "site/public/favicon.svg"
       },
       {
-        "commits": 4,
-        "lines": 28,
-        "path": "site/src/content.config.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 732,
-        "path": "site/src/content/docs/handbook/artifacts.md"
-      },
-      {
-        "commits": 4,
-        "lines": 464,
-        "path": "site/src/content/docs/handbook/comparison.md"
-      },
-      {
-        "commits": 4,
-        "lines": 508,
-        "path": "site/src/content/docs/handbook/corpora.md"
-      },
-      {
-        "commits": 5,
-        "lines": 334,
+        "commits": 1,
+        "lines": 6,
         "path": "site/src/content/docs/handbook/envelope-and-tiers.md"
       },
       {
-        "commits": 4,
-        "lines": 292,
-        "path": "site/src/content/docs/handbook/error-codes.md"
-      },
-      {
-        "commits": 5,
-        "lines": 515,
+        "commits": 1,
+        "lines": 3,
         "path": "site/src/content/docs/handbook/getting-started.md"
       },
       {
-        "commits": 6,
-        "lines": 310,
+        "commits": 5,
+        "lines": 33,
         "path": "site/src/content/docs/handbook/index.md"
       },
       {
-        "commits": 4,
-        "lines": 236,
-        "path": "site/src/content/docs/handbook/laws.md"
-      },
-      {
-        "commits": 5,
-        "lines": 914,
+        "commits": 1,
+        "lines": 2,
         "path": "site/src/content/docs/handbook/observability.md"
       },
       {
-        "commits": 8,
-        "lines": 526,
+        "commits": 6,
+        "lines": 242,
         "path": "site/src/content/docs/handbook/ollama-cloud.md"
       },
       {
-        "commits": 6,
-        "lines": 980,
+        "commits": 5,
+        "lines": 10,
         "path": "site/src/content/docs/handbook/quickstart.md"
       },
       {
-        "commits": 4,
-        "lines": 168,
+        "commits": 1,
+        "lines": 2,
         "path": "site/src/content/docs/handbook/security.md"
       },
       {
-        "commits": 8,
-        "lines": 1165,
+        "commits": 7,
+        "lines": 170,
         "path": "site/src/content/docs/handbook/tools.md"
       },
       {
@@ -771,16 +519,6 @@
         "path": "site/src/content/docs/handbook/tools/change-pack.md"
       },
       {
-        "commits": 4,
-        "lines": 460,
-        "path": "site/src/content/docs/handbook/tools/chat.md"
-      },
-      {
-        "commits": 4,
-        "lines": 576,
-        "path": "site/src/content/docs/handbook/tools/classify.md"
-      },
-      {
         "commits": 3,
         "lines": 141,
         "path": "site/src/content/docs/handbook/tools/code-citation.md"
@@ -804,11 +542,6 @@
         "commits": 3,
         "lines": 156,
         "path": "site/src/content/docs/handbook/tools/corpus-amend.md"
-      },
-      {
-        "commits": 4,
-        "lines": 524,
-        "path": "site/src/content/docs/handbook/tools/corpus-answer.md"
       },
       {
         "commits": 3,
@@ -841,8 +574,8 @@
         "path": "site/src/content/docs/handbook/tools/corpus-search.md"
       },
       {
-        "commits": 6,
-        "lines": 537,
+        "commits": 3,
+        "lines": 40,
         "path": "site/src/content/docs/handbook/tools/doctor.md"
       },
       {
@@ -859,11 +592,6 @@
         "commits": 2,
         "lines": 120,
         "path": "site/src/content/docs/handbook/tools/embed.md"
-      },
-      {
-        "commits": 4,
-        "lines": 600,
-        "path": "site/src/content/docs/handbook/tools/extract.md"
       },
       {
         "commits": 3,
@@ -932,43 +660,13 @@
       },
       {
         "commits": 4,
-        "lines": 558,
+        "lines": 376,
         "path": "site/src/content/docs/handbook/tools/verify-claims.md"
       },
       {
-        "commits": 4,
-        "lines": 404,
-        "path": "site/src/content/docs/handbook/troubleshooting.md"
-      },
-      {
-        "commits": 4,
-        "lines": 432,
-        "path": "site/src/content/docs/handbook/with-hermes.md"
-      },
-      {
-        "commits": 4,
-        "lines": 132,
-        "path": "site/src/pages/index.astro"
-      },
-      {
         "commits": 6,
-        "lines": 949,
+        "lines": 68,
         "path": "site/src/site-config.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 12,
-        "path": "site/src/styles/global.css"
-      },
-      {
-        "commits": 4,
-        "lines": 20,
-        "path": "site/src/styles/starlight-custom.css"
-      },
-      {
-        "commits": 4,
-        "lines": 20,
-        "path": "site/tsconfig.json"
       },
       {
         "commits": 2,
@@ -976,29 +674,24 @@
         "path": "smoke/README.md"
       },
       {
-        "commits": 5,
-        "lines": 427,
+        "commits": 1,
+        "lines": 7,
         "path": "smoke/corpus.mjs"
       },
       {
-        "commits": 5,
-        "lines": 136,
+        "commits": 1,
+        "lines": 8,
         "path": "smoke/coverage.mjs"
       },
       {
-        "commits": 6,
-        "lines": 998,
+        "commits": 2,
+        "lines": 30,
         "path": "smoke/live.mjs"
       },
       {
-        "commits": 5,
-        "lines": 552,
+        "commits": 1,
+        "lines": 8,
         "path": "smoke/seams.mjs"
-      },
-      {
-        "commits": 4,
-        "lines": 440,
-        "path": "smoke/targeted.mjs"
       },
       {
         "commits": 2,
@@ -1006,18 +699,18 @@
         "path": "src/cloudCheck.ts"
       },
       {
-        "commits": 5,
-        "lines": 910,
+        "commits": 2,
+        "lines": 18,
         "path": "src/corpus/atomicWrite.ts"
       },
       {
-        "commits": 10,
-        "lines": 1401,
+        "commits": 7,
+        "lines": 118,
         "path": "src/corpus/chunker.ts"
       },
       {
-        "commits": 6,
-        "lines": 594,
+        "commits": 2,
+        "lines": 118,
         "path": "src/corpus/fusion.ts"
       },
       {
@@ -1026,63 +719,58 @@
         "path": "src/corpus/identity.ts"
       },
       {
-        "commits": 13,
-        "lines": 3094,
+        "commits": 16,
+        "lines": 1031,
         "path": "src/corpus/indexer.ts"
       },
       {
-        "commits": 9,
-        "lines": 1190,
+        "commits": 5,
+        "lines": 58,
         "path": "src/corpus/lexical.ts"
       },
       {
-        "commits": 8,
-        "lines": 523,
+        "commits": 5,
+        "lines": 103,
         "path": "src/corpus/lock.ts"
       },
       {
-        "commits": 13,
-        "lines": 1850,
+        "commits": 11,
+        "lines": 659,
         "path": "src/corpus/manifest.ts"
       },
       {
-        "commits": 10,
-        "lines": 1955,
+        "commits": 7,
+        "lines": 389,
         "path": "src/corpus/refresh.ts"
       },
       {
-        "commits": 7,
-        "lines": 1318,
+        "commits": 4,
+        "lines": 494,
         "path": "src/corpus/searcher.ts"
       },
       {
-        "commits": 15,
-        "lines": 1948,
+        "commits": 11,
+        "lines": 700,
         "path": "src/corpus/storage.ts"
       },
       {
-        "commits": 7,
-        "lines": 579,
+        "commits": 3,
+        "lines": 15,
         "path": "src/coverage.ts"
       },
       {
-        "commits": 4,
-        "lines": 240,
-        "path": "src/embedMath.ts"
-      },
-      {
-        "commits": 10,
-        "lines": 720,
+        "commits": 7,
+        "lines": 64,
         "path": "src/envelope.ts"
       },
       {
-        "commits": 6,
-        "lines": 304,
+        "commits": 5,
+        "lines": 11,
         "path": "src/errors.ts"
       },
       {
-        "commits": 9,
-        "lines": 1130,
+        "commits": 5,
+        "lines": 166,
         "path": "src/evals/retrieval.ts"
       },
       {
@@ -1091,48 +779,33 @@
         "path": "src/format.ts"
       },
       {
-        "commits": 4,
-        "lines": 708,
-        "path": "src/guardrails/bannedPhrases.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 824,
-        "path": "src/guardrails/citations.ts"
-      },
-      {
-        "commits": 11,
-        "lines": 1015,
+        "commits": 7,
+        "lines": 123,
         "path": "src/guardrails/compileCheck.ts"
       },
       {
-        "commits": 7,
-        "lines": 545,
+        "commits": 3,
+        "lines": 21,
         "path": "src/guardrails/confidence.ts"
       },
       {
-        "commits": 4,
-        "lines": 316,
+        "commits": 2,
+        "lines": 158,
         "path": "src/guardrails/embedTimeout.ts"
       },
       {
-        "commits": 6,
-        "lines": 800,
+        "commits": 2,
+        "lines": 24,
         "path": "src/guardrails/stringifiedArrayGuard.ts"
       },
       {
-        "commits": 6,
-        "lines": 520,
+        "commits": 2,
+        "lines": 36,
         "path": "src/guardrails/timeouts.ts"
       },
       {
-        "commits": 4,
-        "lines": 544,
-        "path": "src/guardrails/writeConfirm.ts"
-      },
-      {
-        "commits": 17,
-        "lines": 5344,
+        "commits": 21,
+        "lines": 1312,
         "path": "src/index.ts"
       },
       {
@@ -1141,243 +814,188 @@
         "path": "src/killTree.ts"
       },
       {
-        "commits": 16,
-        "lines": 1427,
+        "commits": 14,
+        "lines": 342,
         "path": "src/observability.ts"
       },
       {
-        "commits": 13,
-        "lines": 3323,
+        "commits": 15,
+        "lines": 521,
         "path": "src/ollama.ts"
       },
       {
-        "commits": 5,
-        "lines": 572,
+        "commits": 1,
+        "lines": 32,
         "path": "src/prewarm.ts"
       },
       {
-        "commits": 16,
-        "lines": 2652,
+        "commits": 15,
+        "lines": 882,
         "path": "src/profiles.ts"
       },
       {
-        "commits": 11,
-        "lines": 667,
+        "commits": 8,
+        "lines": 341,
         "path": "src/protectedPaths.ts"
       },
       {
-        "commits": 15,
-        "lines": 2564,
+        "commits": 17,
+        "lines": 1154,
         "path": "src/routing.ts"
       },
       {
-        "commits": 4,
-        "lines": 804,
+        "commits": 1,
+        "lines": 10,
         "path": "src/runContext.ts"
       },
       {
-        "commits": 5,
-        "lines": 716,
+        "commits": 2,
+        "lines": 84,
         "path": "src/semaphore.ts"
       },
       {
-        "commits": 7,
-        "lines": 386,
+        "commits": 5,
+        "lines": 84,
         "path": "src/sources.ts"
       },
       {
-        "commits": 4,
-        "lines": 584,
-        "path": "src/tiers.ts"
-      },
-      {
-        "commits": 12,
-        "lines": 730,
+        "commits": 10,
+        "lines": 476,
         "path": "src/tools/_helpers.ts"
       },
       {
-        "commits": 4,
-        "lines": 708,
-        "path": "src/tools/_runContext.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 368,
-        "path": "src/tools/artifactDiff.ts"
-      },
-      {
-        "commits": 7,
-        "lines": 278,
+        "commits": 3,
+        "lines": 6,
         "path": "src/tools/artifactExportToPath.ts"
       },
       {
-        "commits": 4,
-        "lines": 548,
-        "path": "src/tools/artifactList.ts"
-      },
-      {
-        "commits": 8,
-        "lines": 1082,
+        "commits": 5,
+        "lines": 196,
         "path": "src/tools/artifactPrune.ts"
       },
       {
         "commits": 4,
-        "lines": 496,
-        "path": "src/tools/artifactRead.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 616,
-        "path": "src/tools/artifactSnippets.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 1856,
-        "path": "src/tools/artifacts/diff.ts"
-      },
-      {
-        "commits": 7,
-        "lines": 1048,
+        "lines": 203,
         "path": "src/tools/artifacts/export.ts"
       },
       {
-        "commits": 4,
-        "lines": 1468,
-        "path": "src/tools/artifacts/scan.ts"
-      },
-      {
-        "commits": 6,
-        "lines": 866,
+        "commits": 2,
+        "lines": 74,
         "path": "src/tools/artifacts/snippets.ts"
       },
       {
         "commits": 9,
-        "lines": 1406,
+        "lines": 261,
         "path": "src/tools/batch.ts"
       },
       {
-        "commits": 10,
-        "lines": 2050,
+        "commits": 9,
+        "lines": 394,
         "path": "src/tools/batchProofCheck.ts"
       },
       {
-        "commits": 5,
-        "lines": 1090,
+        "commits": 2,
+        "lines": 108,
         "path": "src/tools/briefs/common.ts"
       },
       {
-        "commits": 6,
-        "lines": 668,
+        "commits": 2,
+        "lines": 88,
         "path": "src/tools/briefs/evidence.ts"
       },
       {
-        "commits": 9,
-        "lines": 1346,
+        "commits": 6,
+        "lines": 74,
         "path": "src/tools/changeBrief.ts"
       },
       {
-        "commits": 10,
-        "lines": 780,
+        "commits": 9,
+        "lines": 340,
         "path": "src/tools/chat.ts"
       },
       {
-        "commits": 8,
-        "lines": 1305,
+        "commits": 7,
+        "lines": 116,
         "path": "src/tools/classify.ts"
       },
       {
-        "commits": 7,
-        "lines": 1018,
+        "commits": 4,
+        "lines": 22,
         "path": "src/tools/codeCitation.ts"
       },
       {
-        "commits": 7,
-        "lines": 1610,
+        "commits": 3,
+        "lines": 54,
         "path": "src/tools/codeMap.ts"
       },
       {
-        "commits": 16,
-        "lines": 1921,
+        "commits": 13,
+        "lines": 485,
         "path": "src/tools/codeReview.ts"
       },
       {
         "commits": 8,
-        "lines": 1498,
+        "lines": 258,
         "path": "src/tools/corpusAmend.ts"
       },
       {
-        "commits": 4,
-        "lines": 392,
-        "path": "src/tools/corpusAmendHistory.ts"
-      },
-      {
-        "commits": 7,
-        "lines": 1931,
+        "commits": 5,
+        "lines": 22,
         "path": "src/tools/corpusAnswer.ts"
       },
       {
-        "commits": 6,
-        "lines": 1302,
+        "commits": 2,
+        "lines": 178,
         "path": "src/tools/corpusHealth.ts"
       },
       {
-        "commits": 5,
-        "lines": 432,
+        "commits": 2,
+        "lines": 32,
         "path": "src/tools/corpusIndex.ts"
       },
       {
-        "commits": 6,
-        "lines": 298,
+        "commits": 2,
+        "lines": 26,
         "path": "src/tools/corpusList.ts"
       },
       {
-        "commits": 4,
-        "lines": 316,
-        "path": "src/tools/corpusRefresh.ts"
-      },
-      {
-        "commits": 6,
-        "lines": 872,
+        "commits": 2,
+        "lines": 12,
         "path": "src/tools/corpusRerank.ts"
       },
       {
-        "commits": 7,
-        "lines": 1669,
+        "commits": 5,
+        "lines": 140,
         "path": "src/tools/corpusSearch.ts"
       },
       {
-        "commits": 13,
-        "lines": 1899,
+        "commits": 12,
+        "lines": 540,
         "path": "src/tools/doctor.ts"
       },
       {
-        "commits": 4,
-        "lines": 620,
-        "path": "src/tools/draft.ts"
-      },
-      {
-        "commits": 5,
-        "lines": 422,
+        "commits": 2,
+        "lines": 12,
         "path": "src/tools/embed.ts"
       },
       {
-        "commits": 5,
-        "lines": 474,
+        "commits": 2,
+        "lines": 12,
         "path": "src/tools/embedSearch.ts"
       },
       {
-        "commits": 8,
-        "lines": 1265,
+        "commits": 5,
+        "lines": 270,
         "path": "src/tools/extract.ts"
       },
       {
-        "commits": 9,
-        "lines": 974,
+        "commits": 6,
+        "lines": 26,
         "path": "src/tools/hypothesisDrill.ts"
       },
       {
-        "commits": 9,
-        "lines": 1478,
+        "commits": 6,
+        "lines": 74,
         "path": "src/tools/incidentBrief.ts"
       },
       {
@@ -1387,102 +1005,82 @@
       },
       {
         "commits": 8,
-        "lines": 1083,
+        "lines": 781,
         "path": "src/tools/logStats.ts"
       },
       {
-        "commits": 7,
-        "lines": 740,
+        "commits": 4,
+        "lines": 98,
         "path": "src/tools/logTail.ts"
       },
       {
-        "commits": 7,
-        "lines": 1020,
+        "commits": 4,
+        "lines": 48,
         "path": "src/tools/multiFileRefactorPropose.ts"
       },
       {
         "commits": 8,
-        "lines": 787,
+        "lines": 569,
         "path": "src/tools/packs/artifactWrite.ts"
       },
       {
-        "commits": 15,
-        "lines": 3304,
+        "commits": 12,
+        "lines": 490,
         "path": "src/tools/packs/changePack.ts"
       },
       {
-        "commits": 12,
-        "lines": 2404,
+        "commits": 9,
+        "lines": 206,
         "path": "src/tools/packs/incidentPack.ts"
       },
       {
-        "commits": 15,
-        "lines": 3389,
+        "commits": 12,
+        "lines": 539,
         "path": "src/tools/packs/repoPack.ts"
       },
       {
-        "commits": 7,
-        "lines": 758,
+        "commits": 4,
+        "lines": 22,
         "path": "src/tools/refactorPlan.ts"
       },
       {
-        "commits": 9,
-        "lines": 1254,
+        "commits": 6,
+        "lines": 74,
         "path": "src/tools/repoBrief.ts"
       },
       {
-        "commits": 9,
-        "lines": 1108,
+        "commits": 6,
+        "lines": 48,
         "path": "src/tools/research.ts"
       },
       {
-        "commits": 7,
-        "lines": 1458,
+        "commits": 6,
+        "lines": 304,
         "path": "src/tools/runner.ts"
       },
       {
-        "commits": 7,
-        "lines": 880,
+        "commits": 4,
+        "lines": 34,
         "path": "src/tools/summarizeDeep.ts"
       },
       {
-        "commits": 5,
-        "lines": 480,
+        "commits": 2,
+        "lines": 16,
         "path": "src/tools/summarizeFast.ts"
       },
       {
-        "commits": 5,
-        "lines": 861,
+        "commits": 2,
+        "lines": 6,
         "path": "src/tools/triageLogs.ts"
       },
       {
-        "commits": 8,
-        "lines": 1966,
+        "commits": 10,
+        "lines": 1396,
         "path": "src/tools/verifyClaims.ts"
       },
       {
-        "commits": 4,
-        "lines": 56,
-        "path": "src/version.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 556,
-        "path": "tests/_helpers/fakeOllama.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 268,
-        "path": "tests/_helpers/fixtures.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 260,
-        "path": "tests/_helpers/index.ts"
-      },
-      {
-        "commits": 8,
-        "lines": 1677,
+        "commits": 6,
+        "lines": 624,
         "path": "tests/cli.test.ts"
       },
       {
@@ -1491,124 +1089,89 @@
         "path": "tests/cloudCheck.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 644,
+        "commits": 1,
+        "lines": 161,
         "path": "tests/cloudClient.test.ts"
       },
       {
-        "commits": 7,
-        "lines": 579,
+        "commits": 5,
+        "lines": 231,
         "path": "tests/cloudConfig.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 679,
+        "commits": 3,
+        "lines": 454,
         "path": "tests/cloudEscalation.test.ts"
       },
       {
-        "commits": 5,
-        "lines": 1248,
+        "commits": 4,
+        "lines": 198,
         "path": "tests/corpus/atomicWrite.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 912,
+        "commits": 1,
+        "lines": 2,
         "path": "tests/corpus/chunker.test.ts"
       },
       {
         "commits": 6,
-        "lines": 2088,
+        "lines": 248,
         "path": "tests/corpus/indexerSearcher.test.ts"
       },
       {
-        "commits": 5,
-        "lines": 1164,
+        "commits": 1,
+        "lines": 4,
         "path": "tests/corpus/lexical.test.ts"
       },
       {
-        "commits": 7,
-        "lines": 1242,
+        "commits": 3,
+        "lines": 162,
         "path": "tests/corpus/lock.test.ts"
       },
       {
-        "commits": 8,
-        "lines": 2308,
+        "commits": 5,
+        "lines": 250,
         "path": "tests/corpus/refresh.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 1388,
+        "commits": 1,
+        "lines": 1,
         "path": "tests/corpus/searchModes.test.ts"
       },
       {
-        "commits": 7,
-        "lines": 1961,
+        "commits": 5,
+        "lines": 109,
         "path": "tests/corpus/stageBCFixes.test.ts"
       },
       {
-        "commits": 6,
-        "lines": 308,
+        "commits": 2,
+        "lines": 4,
         "path": "tests/coverage.test.ts"
       },
       {
-        "commits": 7,
-        "lines": 602,
+        "commits": 5,
+        "lines": 226,
         "path": "tests/doctorCloud.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 316,
-        "path": "tests/embedMath.test.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 428,
-        "path": "tests/envelope.test.ts"
-      },
-      {
-        "commits": 12,
-        "lines": 1401,
+        "commits": 9,
+        "lines": 771,
         "path": "tests/errorHintQuality.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 936,
+        "commits": 1,
+        "lines": 3,
         "path": "tests/evals/retrieval.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 520,
-        "path": "tests/guardrails/bannedPhrases.test.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 432,
-        "path": "tests/guardrails/citations.test.ts"
-      },
-      {
-        "commits": 7,
-        "lines": 959,
+        "commits": 3,
+        "lines": 51,
         "path": "tests/guardrails/confidence.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 756,
-        "path": "tests/guardrails/stringifiedArrayGuard.test.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 256,
+        "commits": 1,
+        "lines": 1,
         "path": "tests/guardrails/timeouts.test.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 264,
-        "path": "tests/guardrails/writeConfirm.test.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 1468,
-        "path": "tests/integration/mcp.integration.test.ts"
       },
       {
         "commits": 1,
@@ -1622,113 +1185,93 @@
       },
       {
         "commits": 7,
-        "lines": 2359,
+        "lines": 185,
         "path": "tests/mcpGolden.test.ts"
       },
       {
         "commits": 4,
-        "lines": 2040,
-        "path": "tests/numCtx.test.ts"
-      },
-      {
-        "commits": 7,
-        "lines": 1703,
+        "lines": 65,
         "path": "tests/observability.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 252,
+        "commits": 1,
+        "lines": 8,
         "path": "tests/ollama.test.ts"
       },
       {
-        "commits": 9,
-        "lines": 1148,
+        "commits": 6,
+        "lines": 204,
         "path": "tests/ollamaRetry.test.ts"
       },
       {
-        "commits": 7,
-        "lines": 693,
+        "commits": 5,
+        "lines": 58,
         "path": "tests/pack.test.ts"
       },
       {
-        "commits": 5,
-        "lines": 498,
+        "commits": 1,
+        "lines": 2,
         "path": "tests/prewarm.test.ts"
       },
       {
-        "commits": 5,
-        "lines": 549,
+        "commits": 1,
+        "lines": 13,
         "path": "tests/prewarmInvariants.test.ts"
       },
       {
-        "commits": 6,
-        "lines": 1681,
+        "commits": 3,
+        "lines": 99,
         "path": "tests/profiles.test.ts"
       },
       {
-        "commits": 11,
-        "lines": 763,
+        "commits": 8,
+        "lines": 257,
         "path": "tests/protectedPaths.test.ts"
       },
       {
-        "commits": 9,
-        "lines": 2925,
+        "commits": 5,
+        "lines": 53,
         "path": "tests/regressions.test.ts"
       },
       {
-        "commits": 7,
-        "lines": 283,
+        "commits": 6,
+        "lines": 149,
         "path": "tests/releaseWorkflowGate.test.ts"
       },
       {
-        "commits": 5,
-        "lines": 1976,
+        "commits": 6,
+        "lines": 767,
         "path": "tests/routing.test.ts"
       },
       {
-        "commits": 5,
-        "lines": 756,
+        "commits": 3,
+        "lines": 279,
         "path": "tests/routingIntegration.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 1010,
+        "commits": 3,
+        "lines": 690,
         "path": "tests/routingStandby.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 1200,
-        "path": "tests/runContext.test.ts"
-      },
-      {
-        "commits": 5,
-        "lines": 668,
+        "commits": 2,
+        "lines": 108,
         "path": "tests/semaphore.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 524,
+        "commits": 2,
+        "lines": 262,
         "path": "tests/signalChainE2E.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 240,
+        "commits": 2,
+        "lines": 120,
         "path": "tests/sources.test.ts"
       },
       {
-        "commits": 5,
-        "lines": 428,
+        "commits": 2,
+        "lines": 24,
         "path": "tests/startupProbe.test.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 412,
-        "path": "tests/tiers.test.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 372,
-        "path": "tests/timeoutLogEnrichment.test.ts"
       },
       {
         "commits": 2,
@@ -1736,253 +1279,158 @@
         "path": "tests/toolDocsGen.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 2620,
-        "path": "tests/tools/artifactDiff.test.ts"
-      },
-      {
-        "commits": 7,
-        "lines": 2478,
+        "commits": 3,
+        "lines": 162,
         "path": "tests/tools/artifactHandoff.test.ts"
       },
       {
-        "commits": 8,
-        "lines": 739,
+        "commits": 5,
+        "lines": 125,
         "path": "tests/tools/artifactPrune.test.ts"
       },
       {
         "commits": 4,
-        "lines": 560,
+        "lines": 282,
         "path": "tests/tools/artifactWrite.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 1956,
-        "path": "tests/tools/artifacts.test.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 1760,
-        "path": "tests/tools/batch.test.ts"
-      },
-      {
-        "commits": 12,
-        "lines": 1931,
+        "commits": 11,
+        "lines": 627,
         "path": "tests/tools/batchProofCheck.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 436,
+        "commits": 3,
+        "lines": 222,
         "path": "tests/tools/batchTierLabel.test.ts"
       },
       {
-        "commits": 8,
-        "lines": 2297,
+        "commits": 4,
+        "lines": 89,
         "path": "tests/tools/changePack.test.ts"
       },
       {
-        "commits": 6,
-        "lines": 792,
+        "commits": 3,
+        "lines": 172,
         "path": "tests/tools/chat.test.ts"
       },
       {
-        "commits": 5,
-        "lines": 1464,
+        "commits": 3,
+        "lines": 96,
         "path": "tests/tools/classify.test.ts"
       },
       {
-        "commits": 6,
-        "lines": 992,
+        "commits": 2,
+        "lines": 8,
         "path": "tests/tools/codeCitation.test.ts"
       },
       {
-        "commits": 6,
-        "lines": 556,
+        "commits": 2,
+        "lines": 4,
         "path": "tests/tools/codeMap.test.ts"
       },
       {
-        "commits": 9,
-        "lines": 1098,
+        "commits": 5,
+        "lines": 214,
         "path": "tests/tools/codeReview.test.ts"
       },
       {
-        "commits": 6,
-        "lines": 728,
+        "commits": 2,
+        "lines": 4,
         "path": "tests/tools/corpusAmend.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 400,
-        "path": "tests/tools/corpusAmendHistory.test.ts"
-      },
-      {
-        "commits": 6,
-        "lines": 2196,
+        "commits": 2,
+        "lines": 16,
         "path": "tests/tools/corpusAnswer.test.ts"
       },
       {
-        "commits": 6,
-        "lines": 688,
+        "commits": 2,
+        "lines": 12,
         "path": "tests/tools/corpusEmptyQuery.test.ts"
       },
       {
-        "commits": 7,
-        "lines": 801,
+        "commits": 3,
+        "lines": 25,
         "path": "tests/tools/corpusHealth.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 204,
-        "path": "tests/tools/corpusQueryCap.test.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 964,
-        "path": "tests/tools/corpusRerank.test.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 592,
+        "commits": 2,
+        "lines": 296,
         "path": "tests/tools/corpusSchemaRefine.test.ts"
       },
       {
-        "commits": 7,
-        "lines": 1348,
+        "commits": 4,
+        "lines": 118,
         "path": "tests/tools/corpusSearchFilterExplain.test.ts"
       },
       {
-        "commits": 9,
-        "lines": 766,
+        "commits": 5,
+        "lines": 10,
         "path": "tests/tools/doctor.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 740,
-        "path": "tests/tools/draft.test.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 676,
-        "path": "tests/tools/embedSearch.test.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 312,
+        "commits": 2,
+        "lines": 156,
         "path": "tests/tools/embedTimeout.test.ts"
       },
       {
-        "commits": 6,
-        "lines": 364,
+        "commits": 2,
+        "lines": 4,
         "path": "tests/tools/embedWarning.test.ts"
       },
       {
-        "commits": 11,
-        "lines": 1091,
+        "commits": 7,
+        "lines": 131,
         "path": "tests/tools/extract.test.ts"
       },
       {
-        "commits": 3,
-        "lines": 450,
+        "commits": 2,
+        "lines": 300,
         "path": "tests/tools/fenceTolerance.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 644,
-        "path": "tests/tools/hypothesisDrill.test.ts"
-      },
-      {
-        "commits": 6,
-        "lines": 1808,
+        "commits": 2,
+        "lines": 20,
         "path": "tests/tools/incidentBrief.test.ts"
       },
       {
-        "commits": 7,
-        "lines": 1994,
+        "commits": 4,
+        "lines": 110,
         "path": "tests/tools/incidentPack.test.ts"
       },
       {
         "commits": 4,
-        "lines": 728,
+        "lines": 490,
         "path": "tests/tools/logStats.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 532,
-        "path": "tests/tools/logTail.test.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 636,
-        "path": "tests/tools/multiFileRefactorPropose.test.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 1240,
-        "path": "tests/tools/r019TierBudgetOverride.test.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 644,
-        "path": "tests/tools/refactorPlan.test.ts"
-      },
-      {
-        "commits": 6,
-        "lines": 2176,
+        "commits": 2,
+        "lines": 24,
         "path": "tests/tools/repoAndChangeBrief.test.ts"
       },
       {
-        "commits": 10,
-        "lines": 2052,
+        "commits": 7,
+        "lines": 102,
         "path": "tests/tools/repoPack.test.ts"
       },
       {
-        "commits": 7,
-        "lines": 1116,
+        "commits": 4,
+        "lines": 54,
         "path": "tests/tools/research.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 2208,
-        "path": "tests/tools/runner.test.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 652,
-        "path": "tests/tools/snippetNullSafety.test.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 984,
-        "path": "tests/tools/summarizeDeep.test.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 600,
-        "path": "tests/tools/summarizeFast.test.ts"
-      },
-      {
-        "commits": 5,
-        "lines": 328,
+        "commits": 2,
+        "lines": 76,
         "path": "tests/tools/triageLogs.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 1617,
+        "commits": 5,
+        "lines": 1112,
         "path": "tests/tools/verifyClaims.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 96,
-        "path": "tests/version.test.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 84,
-        "path": "tsconfig.json"
-      },
-      {
-        "commits": 7,
-        "lines": 411,
+        "commits": 3,
+        "lines": 127,
         "path": "vitest.config.ts"
       }
     ]
@@ -1991,108 +1439,95 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-05T18:40:36.889Z",
+  "generatedAt": "2026-12-05T19:59:14.502Z",
   "generatedFrom": {
-    "commit": "9cd90c38e14fd695db986c010e1a4654c7b97f78"
+    "commit": "98934282e2deed30b1f30ecb225962d24081a686"
+  },
+  "packageImports": {
+    "filesWithLeftOutImports": 0,
+    "importSitesNotPackageNames": 0,
+    "importSitesPackageInternal": 0,
+    "importSitesResolvedInRepository": 0,
+    "namesLeftOut": {},
+    "namesLeftOutOmitted": 0
   },
   "pairs": [
     {
-      "a": "CHANGELOG.md",
-      "b": "HANDOFF.md",
-      "either": 8,
-      "shared": 6,
-      "strength": 0.75
-    },
-    {
-      "a": "CHANGELOG.md",
-      "b": "README.md",
-      "either": 8,
-      "shared": 4,
-      "strength": 0.5
-    },
-    {
-      "a": "CHANGELOG.md",
-      "b": "SHIP_GATE.md",
-      "either": 9,
-      "shared": 6,
-      "strength": 0.666667
-    },
-    {
-      "a": "CHANGELOG.md",
-      "b": "package.json",
-      "either": 11,
-      "shared": 6,
-      "strength": 0.545455
-    },
-    {
       "a": "HANDOFF.md",
       "b": "SHIP_GATE.md",
-      "either": 8,
-      "shared": 7,
-      "strength": 0.875
-    },
-    {
-      "a": "HANDOFF.md",
-      "b": "package.json",
-      "either": 11,
-      "shared": 6,
-      "strength": 0.545455
-    },
-    {
-      "a": "SHIP_GATE.md",
-      "b": "package.json",
-      "either": 12,
-      "shared": 6,
-      "strength": 0.5
+      "either": 20,
+      "shared": 19,
+      "strength": 0.95
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 7,
-      "shared": 7,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 7,
-      "shared": 7,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 7,
-      "shared": 7,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 7,
-      "shared": 7,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 7,
-      "shared": 7,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 7,
-      "shared": 7,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
-      "a": "src/ollama.ts",
-      "b": "src/profiles.ts",
+      "a": "src/tools/batchProofCheck.ts",
+      "b": "tests/tools/batchProofCheck.test.ts",
+      "either": 8,
+      "shared": 4,
+      "strength": 0.5
+    },
+    {
+      "a": "src/tools/codeReview.ts",
+      "b": "src/tools/packs/changePack.ts",
       "either": 7,
       "shared": 4,
       "strength": 0.571429
+    },
+    {
+      "a": "src/tools/codeReview.ts",
+      "b": "src/tools/packs/repoPack.ts",
+      "either": 7,
+      "shared": 4,
+      "strength": 0.571429
+    },
+    {
+      "a": "src/tools/packs/changePack.ts",
+      "b": "src/tools/packs/repoPack.ts",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
     }
   ],
   "parameters": {
@@ -2105,16 +1540,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-01T06:01:06-05:00",
+    "headDate": "2026-12-05T14:58:10-05:00",
     "inScopeFiles": 359,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 75,
+    "qualifyingCommits": 143,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-04T11:01:06.000Z",
+    "since": "2026-06-08T19:58:10.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
@@ -2130,7 +1565,7 @@
     ],
     "sourceFileReach": 20,
     "sourceFileRise": 25,
-    "sourceFilesReachingStrongFloor": 0,
+    "sourceFilesReachingStrongFloor": 4,
     "strength": 0.5,
     "windowDays": 180
   },

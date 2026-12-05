@@ -50,35 +50,60 @@
   "changes": {
     "fileCounts": {
       "added": 0,
-      "changed": 5,
+      "assigned": 0,
+      "changed": 1,
       "moved": 0,
-      "parts": 3,
-      "removed": 0
+      "parts": 1,
+      "removed": 0,
+      "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "Dependency Review now also starts by hand.",
-        "subjects": [
-          ".github/workflows/dependency-review.yml"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "5 files changed content, across 3 parts.",
+        "sentence": "Nothing structural changed since 2026-12-05; 1 file changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "4b28c620a17b3a7828a34f523dee8160f7375ccb",
-      "generatedAt": "2026-11-12T00:49:01.727Z"
+      "commit": "9cd90c38e14fd695db986c010e1a4654c7b97f78",
+      "generatedAt": "2026-12-05T18:40:36.889Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [
     {
-      "a": "src/ollama.ts",
-      "b": "src/profiles.ts",
+      "a": "src/tools/packs/changePack.ts",
+      "b": "src/tools/packs/repoPack.ts",
+      "either": 5,
+      "partLabels": [
+        "src",
+        "src"
+      ],
+      "parts": [
+        "src",
+        "src"
+      ],
+      "relation": "inside",
+      "shared": 5
+    },
+    {
+      "a": "src/tools/codeReview.ts",
+      "b": "src/tools/packs/changePack.ts",
+      "either": 7,
+      "partLabels": [
+        "src",
+        "src"
+      ],
+      "parts": [
+        "src",
+        "src"
+      ],
+      "relation": "inside",
+      "shared": 4
+    },
+    {
+      "a": "src/tools/codeReview.ts",
+      "b": "src/tools/packs/repoPack.ts",
       "either": 7,
       "partLabels": [
         "src",
@@ -93,11 +118,12 @@
     }
   ],
   "changesTogetherNote": [
+    "1 file changed together with its own test, as expected.",
     "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
-    "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
+    "Window: 180 days; a pair counts from 3 shared commits, since 4 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
-  "changesTogetherWithTests": 0,
-  "commit": "9cd90c38e14fd695db986c010e1a4654c7b97f78",
+  "changesTogetherWithTests": 1,
+  "commit": "98934282e2deed30b1f30ecb225962d24081a686",
   "defaultBranch": "main",
   "derived": "11 parts, mostly TypeScript (198 files), JavaScript (10), CSS (2), Python (2) and Astro (1). Work enters through 8 doors; CI and Doc Drift each reach 4 parts, and CI is followed because it comes first by name. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run ollama-intern-mcp. People import ollama-intern-mcp.",
   "doors": [
@@ -538,7 +564,7 @@
       "to": "src"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [
     {
       "block": true,
@@ -548,7 +574,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-05T18:40:36.889Z",
+  "generatedAt": "2026-12-05T19:59:14.502Z",
   "limits": [
     "1 import could not be resolved: `scripts/gen-tool-docs.mjs` imports a path built at run time.",
     "3 writes and 9 reads use paths built at run time and are not named here.",

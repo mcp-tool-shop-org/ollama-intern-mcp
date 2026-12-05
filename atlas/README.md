@@ -1,15 +1,14 @@
 # ollama-intern-mcp: how it works
 
-Mapped at 2026-12-05 from commit 9cd90c3 by Atlas 1.26.0.
+Mapped at 2026-12-05 from commit 9893428 by Atlas 1.28.0.
 
 ## What this is
 
 11 parts, mostly TypeScript (198 files), JavaScript (10), CSS (2), Python (2) and Astro (1). Work enters through 8 doors; CI and Doc Drift each reach 4 parts, and CI is followed because it comes first by name. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run ollama-intern-mcp. People import ollama-intern-mcp.
 
-## What changed since 2026-11-12 (4b28c62)
+## What changed since 2026-12-05 (9cd90c3)
 
-- Dependency Review now also starts by hand.
-- 5 files changed content, across 3 parts.
+Nothing structural changed since 2026-12-05; 1 file changed content.
 
 ## What comes in
 
@@ -60,11 +59,15 @@ Mapped at 2026-12-05 from commit 9cd90c3 by Atlas 1.26.0.
 
 ## What tends to change together
 
-- **src/ollama.ts** and **src/profiles.ts** changed together in 4 of 7 commits, inside the src part.
+- **src/tools/packs/changePack.ts** and **src/tools/packs/repoPack.ts** changed together in 5 of 5 commits, inside the src part.
+- **src/tools/codeReview.ts** and **src/tools/packs/changePack.ts** changed together in 4 of 7 commits, inside the src part.
+- **src/tools/codeReview.ts** and **src/tools/packs/repoPack.ts** changed together in 4 of 7 commits, inside the src part.
+
+1 file changed together with its own test, as expected.
 
 Confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
-Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do.
+Window: 180 days; a pair counts from 3 shared commits, since 4 source files reach 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 
