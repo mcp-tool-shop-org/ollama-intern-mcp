@@ -13,7 +13,7 @@ import { join } from "node:path";
 
 import { PROFILES } from "../src/profiles.js";
 import { NullLogger } from "../src/observability.js";
-import { compileCheck } from "../src/guardrails/compileCheck.js";
+import { compileCheck, checkerSpec } from "../src/guardrails/compileCheck.js";
 import { handleDraft } from "../src/tools/draft.js";
 import { handleResearch } from "../src/tools/research.js";
 import { handleEmbedSearch } from "../src/tools/embedSearch.js";
@@ -150,18 +150,27 @@ describe("regression: compileCheck captures stdout diagnostics (commit fed244c)"
   // typescript which can take >15s on a cold cache. Not run in unit tests to
   // keep vitest fast. The live smoke in smoke/targeted.mjs proves it.
 
-  // F-fe2c44f3: rustc `-o /dev/null` is a Windows false-failure. checker
-  // is built from baseArgs even when rustc is missing (spawn error is
-  // folded into compiles:false, not skipped), so argv is observable.
-  it.skipIf(process.platform !== "win32")(
-    "[win32] rustc -o uses os.devNull / NUL, not hardcoded /dev/null",
-    async () => {
-      const r = await compileCheck("fn main() {}\n", "rust");
-      if (r.skipped) return; // rustc/temp-dir truly unavailable — argv unobservable
-      expect(r.checker).toContain(`-o ${devNull}`);
-      expect(r.checker).not.toContain("-o /dev/null");
-    },
-  );
+  // F-fe2c44f3: rustc's `-o` must target os.devNull (\\.\nul on Windows,
+  // /dev/null on POSIX), never a hardcoded "/dev/null" — the literal is a
+  // Windows false-failure. Assert on the checker spec directly: it's a pure
+  // argv builder, so this needs no spawn and runs identically on every OS.
+  //
+  // The old form was `it.skipIf(platform !== "win32")` running
+  // `compileCheck("fn main(){}", "rust")`, which actually invoked rustc. On a
+  // CI windows-latest runner rustc is preinstalled, so the spawn ran for real
+  // and ran long enough to blow the 30s test budget — it flaked
+  // `verify (windows-latest, 22)` with a timeout. The argv is all we ever
+  // needed to see, and checkerSpec exposes it without launching a compiler.
+  it("rust checker targets os.devNull for -o, not a hardcoded /dev/null", () => {
+    const spec = checkerSpec("rust");
+    expect(spec).not.toBeNull();
+    if (!spec) return; // narrows for the type checker; the assert above is the gate
+    const oIdx = spec.baseArgs.indexOf("-o");
+    expect(oIdx).toBeGreaterThanOrEqual(0);
+    // Exactly os.devNull — so on Windows it is provably NOT the "/dev/null"
+    // literal (there devNull === "\\.\nul"), which is the bug this guards.
+    expect(spec.baseArgs[oIdx + 1]).toBe(devNull);
+  });
 });
 
 // ═══════════════════════════════════════════════════════════════
