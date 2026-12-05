@@ -25,6 +25,50 @@ export interface CompileCheckResult {
   skip_reason?: string;
 }
 
+/**
+ * The checker invocation for a language: the `command`, the `baseArgs` (every
+ * argument EXCEPT the trailing source file), and the temp-file `ext`. Returns
+ * null when the language is unspecified or unsupported.
+ *
+ * Pure and side-effect-free — it spawns nothing. Split out of compileCheck so
+ * the argv is the single source of truth AND can be asserted without executing
+ * a real compiler. The rust regression below (F-fe2c44f3) used to prove the
+ * `-o` target by actually running `compileCheck(..., "rust")`; on a CI
+ * windows-latest runner (where rustc is preinstalled) that spawn ran long
+ * enough to blow the 30s test budget and flaked `verify (windows-latest, 22)`.
+ * Reading the spec directly removes the spawn — the argv is all the test needs.
+ */
+export interface CheckerSpec {
+  command: string;
+  baseArgs: string[];
+  ext: string;
+}
+
+export function checkerSpec(language: string | undefined): CheckerSpec | null {
+  if (!language) return null;
+  const lang = language.toLowerCase() as SupportedLanguage;
+  switch (lang) {
+    case "typescript":
+      // `npx -p typescript -- tsc ...` tells npx WHICH package provides the tsc
+      // binary. The old `npx -y typescript tsc` form treats "tsc" as an arg to
+      // a nonexistent "typescript" binary and fails with "could not determine
+      // executable to run" — found in the first live dogfood run.
+      return { command: "npx", baseArgs: ["-p", "typescript", "--", "tsc", "--noEmit", "--target", "ES2022", "--module", "ESNext", "--moduleResolution", "node"], ext: ".ts" };
+    case "javascript":
+      return { command: "node", baseArgs: ["--check"], ext: ".js" };
+    case "python":
+      return { command: "python", baseArgs: ["-m", "py_compile"], ext: ".py" };
+    case "rust":
+      // `-o` targets os.devNull (\\.\nul on Windows, /dev/null on POSIX) — never
+      // a hardcoded "/dev/null", which is a false-failure on Windows (F-fe2c44f3).
+      return { command: "rustc", baseArgs: ["--edition", "2021", "--emit=metadata", "-o", devNull], ext: ".rs" };
+    case "go":
+      return { command: "gofmt", baseArgs: ["-e"], ext: ".go" };
+    default:
+      return null;
+  }
+}
+
 /** Last ~800 chars of stderr — enough for the interesting part without flooding the envelope. */
 const STDERR_TAIL_CHARS = 800;
 const CHECKER_TIMEOUT_MS = 15_000;
@@ -33,28 +77,12 @@ export async function compileCheck(
   code: string,
   language: string | undefined,
 ): Promise<CompileCheckResult> {
-  if (!language) {
-    return { compiles: false, checker: "none", stderr_tail: "", skipped: true, skip_reason: "no language specified" };
+  const spec = checkerSpec(language);
+  if (!spec) {
+    const skip_reason = language ? `unsupported language: ${language}` : "no language specified";
+    return { compiles: false, checker: "none", stderr_tail: "", skipped: true, skip_reason };
   }
-  const lang = language.toLowerCase() as SupportedLanguage;
-  switch (lang) {
-    case "typescript":
-      // `npx -p typescript -- tsc ...` tells npx WHICH package provides the tsc
-      // binary. The old `npx -y typescript tsc` form treats "tsc" as an arg to
-      // a nonexistent "typescript" binary and fails with "could not determine
-      // executable to run" — found in the first live dogfood run.
-      return runChecker(code, ".ts", "npx", ["-p", "typescript", "--", "tsc", "--noEmit", "--target", "ES2022", "--module", "ESNext", "--moduleResolution", "node"]);
-    case "javascript":
-      return runChecker(code, ".js", "node", ["--check"]);
-    case "python":
-      return runChecker(code, ".py", "python", ["-m", "py_compile"]);
-    case "rust":
-      return runChecker(code, ".rs", "rustc", ["--edition", "2021", "--emit=metadata", "-o", devNull]);
-    case "go":
-      return runChecker(code, ".go", "gofmt", ["-e"]);
-    default:
-      return { compiles: false, checker: "none", stderr_tail: "", skipped: true, skip_reason: `unsupported language: ${language}` };
-  }
+  return runChecker(code, spec.ext, spec.command, spec.baseArgs);
 }
 
 async function runChecker(
