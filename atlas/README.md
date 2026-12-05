@@ -1,14 +1,15 @@
 # ollama-intern-mcp: how it works
 
-Mapped at 2026-11-12 from commit 4b28c62 by Atlas 1.26.0.
+Mapped at 2026-12-05 from commit 9cd90c3 by Atlas 1.26.0.
 
 ## What this is
 
 11 parts, mostly TypeScript (198 files), JavaScript (10), CSS (2), Python (2) and Astro (1). Work enters through 8 doors; CI and Doc Drift each reach 4 parts, and CI is followed because it comes first by name. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run ollama-intern-mcp. People import ollama-intern-mcp.
 
-## What changed since 2026-11-11 (769b4a6)
+## What changed since 2026-11-12 (4b28c62)
 
-Nothing structural changed since 2026-11-11; 2 files changed content.
+- Dependency Review now also starts by hand.
+- 5 files changed content, across 3 parts.
 
 ## What comes in
 
@@ -17,7 +18,7 @@ Nothing structural changed since 2026-11-11; 2 files changed content.
 3. **Release.** When a tag matching `v*.*.*` is pushed; or by hand. Runs src/index.ts, tests/cli.test.ts, tests/cloudCheck.test.ts and 97 more; builds src/; packs hermes.config.example.yaml, package-lock.json, package.json and 1 more into an image.
 4. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 5. **CodeQL.** On a pull request to main; on a push to main; on a schedule (`0 9 * * 0`), Sunday at 09:00 UTC; or by hand. Runs no file this map can see.
-6. **Dependency Review.** On a pull request to main. Runs no file this map can see.
+6. **Dependency Review.** On a pull request to main; or by hand. Runs no file this map can see.
 7. **ollama-intern-mcp** (a command people run, from package.json). Runs src/index.ts.
 8. **ollama-intern-mcp** (the package people import, from package.json). Loads src/index.ts.
 
@@ -59,16 +60,11 @@ Nothing structural changed since 2026-11-11; 2 files changed content.
 
 ## What tends to change together
 
-- **src/tools/packs/changePack.ts** and **src/tools/packs/repoPack.ts** changed together in 7 of 7 commits, inside the src part.
-- **src/tools/packs/changePack.ts** and **src/tools/packs/incidentPack.ts** changed together in 5 of 7 commits, inside the src part.
-- **src/tools/packs/incidentPack.ts** and **src/tools/packs/repoPack.ts** changed together in 5 of 7 commits, inside the src part.
-- **src/tools/batch.ts** and **src/tools/runner.ts** changed together in 5 of 8 commits, inside the src part.
-
-1 file changed together with its own test, as expected.
+- **src/ollama.ts** and **src/profiles.ts** changed together in 4 of 7 commits, inside the src part.
 
 Confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
-Window: 180 days; a pair counts from 3 shared commits, since 4 source files reach 10 revisions; the floor rises to 10 when 25 do.
+Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 
