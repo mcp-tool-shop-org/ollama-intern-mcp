@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.10.3] - 2026-12-06
+
+### Fixed
+- Added explicit `idempotentHint` and `openWorldHint` across all 44 MCP tools ([#114](https://github.com/mcp-tool-shop-org/ollama-intern-mcp/pull/114)).
+- Added M8ven Live Score badge ([#112](https://github.com/mcp-tool-shop-org/ollama-intern-mcp/pull/112)), dependency security updates (`cross-spawn`, `rimraf`, `site/` Astro), TS7/`@types/node` 26 updates, and Atlas 1.28.0.
+
 ## [2.10.2] - 2026-10-15
 
 ### Fixed

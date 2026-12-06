@@ -6,7 +6,7 @@
 **Tags:** `[all]` every repo · `[npm]` `[pypi]` `[vsix]` `[desktop]` `[container]` published artifacts · `[mcp]` MCP servers · `[cli]` CLI tools
 
 **Repo type:** `[all]` `[npm]` `[mcp]`
-**Release:** v<!-- VERSION:start -->2.10.2<!-- VERSION:end --> (2026-05-12)
+**Release:** v<!-- VERSION:start -->2.10.3<!-- VERSION:end --> (2026-05-12)
 **Last full re-audit:** 2026-05-15
 
 ---
