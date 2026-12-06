@@ -10,6 +10,10 @@ updates:
       non-major:
         patterns: ["*"]
         update-types: ["minor", "patch"]
+    ignore:
+      # @vitest/coverage-v8 >= 5.0.0 drops Node 20 support required by CI.
+      - dependency-name: "@vitest/coverage-v8"
+        versions: [">= 5.0.0"]
     open-pull-requests-limit: 3
   - package-ecosystem: npm
     directory: "/site"
