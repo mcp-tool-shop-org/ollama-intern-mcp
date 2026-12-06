@@ -416,17 +416,69 @@ describeOrSkip("MCP end-to-end golden — stdio round-trip", () => {
       "ollama_embed_search",
       "ollama_draft",
     ]);
+    // F-007 (v2.10): the final two MCP hints, classified by ACTUAL behavior
+    // and set EXPLICITLY on every tool. The spec defaults — idempotentHint
+    // false, openWorldHint TRUE when omitted — are wrong for most tools here,
+    // so relying on omission would mislead a permission UI.
+    //
+    // idempotentHint: a repeat call with identical args leaves the environment
+    // unchanged. That is the read-only set (a read changes nothing) PLUS the
+    // three converging writers — corpus_index / corpus_refresh (both documented
+    // "Idempotent"; an unchanged re-run makes zero embed calls) and
+    // artifact_prune (an idempotent delete: re-pruning the same filter removes
+    // nothing new). Everything else is false — non-deterministic generation,
+    // the packs (a fresh timestamped artifact per run), corpus_amend
+    // (unconditional re-embed + amend-history entry), artifact_export_to_path
+    // (timestamped provenance header; refuses the second write by default), and
+    // the raw-embed / ranker tools (a model/embed call per invocation).
+    const IDEMPOTENT = new Set([
+      ...READ_ONLY,
+      "ollama_corpus_index",
+      "ollama_corpus_refresh",
+      "ollama_artifact_prune",
+    ]);
+    // openWorldHint: the tool can reach an OPEN WORLD of external entities —
+    // here, off-machine egress to Ollama Cloud (a configurable remote host
+    // whose model catalog rotates server-side). That is exactly the per-call
+    // cloud-escalatable surface plus verify_claims (cloud-required). Every
+    // other tool is closed-world: local Ollama / local embeddings / local file
+    // + subprocess work only. Derived from BACKEND_ESCALATABLE so the egress
+    // surface and the open-world hint can never silently diverge.
+    const OPEN_WORLD = new Set([...BACKEND_ESCALATABLE, "ollama_verify_claims"]);
     for (const t of tools!) {
       const ann = (
-        t as { annotations?: { title?: unknown; readOnlyHint?: unknown; destructiveHint?: unknown } }
+        t as {
+          annotations?: {
+            title?: unknown;
+            readOnlyHint?: unknown;
+            destructiveHint?: unknown;
+            idempotentHint?: unknown;
+            openWorldHint?: unknown;
+          };
+        }
       ).annotations;
       expect(ann, `${t.name} is missing annotations`).toBeDefined();
       expect(typeof ann!.title, `${t.name} is missing a title`).toBe("string");
       expect((ann!.title as string).length).toBeGreaterThan(0);
+      // All four boolean hints are asserted by VALUE against a by-name set, so
+      // a tool registered with a missing hint (undefined) or a misclassified
+      // one fails here by name — undefined !== true/false, so the value checks
+      // already enforce explicit presence. The typeof guards on the two newer
+      // hints document that intent loudly (no reliance on a spec default).
       expect(ann!.readOnlyHint, `${t.name} readOnlyHint misclassified`).toBe(READ_ONLY.has(t.name));
       expect(ann!.destructiveHint, `${t.name} destructiveHint misclassified`).toBe(
         DESTRUCTIVE.has(t.name),
       );
+      expect(typeof ann!.idempotentHint, `${t.name} idempotentHint must be an explicit boolean`).toBe(
+        "boolean",
+      );
+      expect(typeof ann!.openWorldHint, `${t.name} openWorldHint must be an explicit boolean`).toBe(
+        "boolean",
+      );
+      expect(ann!.idempotentHint, `${t.name} idempotentHint misclassified`).toBe(
+        IDEMPOTENT.has(t.name),
+      );
+      expect(ann!.openWorldHint, `${t.name} openWorldHint misclassified`).toBe(OPEN_WORLD.has(t.name));
       const props = (t.inputSchema as { properties?: Record<string, unknown> }).properties ?? {};
       if (BACKEND_ESCALATABLE.has(t.name)) {
         expect(props.backend, `${t.name} must expose a per-call backend field`).toBeDefined();
