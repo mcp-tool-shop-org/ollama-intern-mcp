@@ -14,6 +14,7 @@
   <a href="https://mcp-tool-shop-org.github.io/ollama-intern-mcp/handbook/"><img alt="Handbook" src="https://img.shields.io/badge/handbook-docs-10b981"></a>
   <a href="#ollama-cloud"><img alt="Ollama Cloud: 600B-class, optional" src="https://img.shields.io/badge/Ollama%20Cloud-600B--class%20optional-0ea5e9"></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/mcp-tool-shop-org/ollama-intern-mcp"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/mcp-tool-shop-org/ollama-intern-mcp/badge"></a>
+  <a href="https://www.bestpractices.dev/en/projects/17817"><img alt="OpenSSF Best Practices" src="https://www.bestpractices.dev/projects/17817/badge"></a>
 </p>
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/mcp-tool-shop-org/ollama-intern-mcp)](https://m8ven.ai/mcp/mcp-tool-shop-org/ollama-intern-mcp?s=readme)
