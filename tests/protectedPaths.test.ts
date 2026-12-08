@@ -186,6 +186,14 @@ describe("normalizePath / matchesProtectedPath / checkWriteConfirm — Win32 tra
     expectProtectedAndBlocked("MEMORY~1/x.md");
   });
 
+  it("[win32] drive-relative paths (C:SECURITY.md, C:memory/x.md) and whitespace-only normalization are handled cleanly", () => {
+    stubPlatform("win32");
+    expectProtectedAndBlocked("C:SECURITY.md");
+    expectProtectedAndBlocked("C:memory/x.md");
+    const once = normalizePath(" ");
+    expect(normalizePath(once)).toBe(once);
+  });
+
   it("[win32] trailing-dot and trailing-space aliases of every exact-file and directory rule", () => {
     stubPlatform("win32");
     expect(PROTECTED_PATHS.length).toBeGreaterThan(0);

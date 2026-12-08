@@ -53,10 +53,21 @@ v2.1.0 adds tools that extend the attack surface in ways the prior versions did 
 
 Please do **not** file public issues for security bugs.
 
-Open a private [security advisory](https://github.com/mcp-tool-shop-org/ollama-intern-mcp/security/advisories/new) via the **Security** tab on this repo. The advisory stays private until a fix is ready. We will acknowledge within 72 hours.
+Open a private [security advisory](https://github.com/mcp-tool-shop-org/ollama-intern-mcp/security/advisories/new) via the **Security** tab on this repo, or contact **64996768+mcp-tool-shop@users.noreply.github.com**. The advisory stays private until a fix is ready.
+
+### Response Timeline
+
+| Step | Target |
+|------|--------|
+| Acknowledge report | 48 hours |
+| Assess severity | 7 days |
+| Release fix / coordinated disclosure | 90 days |
 
 The repo is owned by **mcp-tool-shop-org**; advisories route to the org maintainers.
 
 ## Supported Versions
 
-v2.x is the active line. Only the latest v2.x release receives security fixes. v1.x is end-of-life.
+| Version | Supported |
+|---------|-----------|
+| 2.x (latest) | Yes |
+| < 2.0 | No |

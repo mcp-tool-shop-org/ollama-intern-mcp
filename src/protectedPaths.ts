@@ -82,6 +82,8 @@ export function normalizePath(p: string): string {
       .map(canonicalizeWin32Segment)
       .join("/")
       .replace(/\/{2,}/g, "/");
+    n = posix.normalize(n);
+    while (n.startsWith("./")) n = n.slice(2);
   }
   if (isCaseInsensitiveFs()) n = n.toLowerCase();
   return n;
@@ -137,7 +139,12 @@ export function matchesProtectedPath(
   path: string,
   rules: ProtectedPathRule[] = PROTECTED_PATHS,
 ): ProtectedMatch {
-  const n = normalizePath(path);
+  const normalized = normalizePath(path);
+  // On Win32, drive-relative paths like `C:SECURITY.md` or `C:memory/x.md`
+  // resolve directly to `SECURITY.md` / `memory/x.md` on that drive's CWD
+  // without a slash after `:`. Strip the drive prefix for matching so they
+  // cannot bypass protected-path rules.
+  const n = process.platform === "win32" ? normalized.replace(/^[a-z]:(?!\/)/, "") : normalized;
   const ci = isCaseInsensitiveFs();
   for (const rule of rules) {
     // On case-insensitive filesystems (Windows/macOS), lowercase the rule

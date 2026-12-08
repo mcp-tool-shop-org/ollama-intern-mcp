@@ -23,16 +23,34 @@ export function cosine(a: number[], b: number[]): number {
     );
   }
   if (a.length === 0) return 0;
+  // Rescale each vector by its max absolute component so large finite
+  // components (e.g. 1e200) never overflow dot/norm to NaN and tiny
+  // subnormals never underflow to 0.
+  let maxA = 0;
+  let maxB = 0;
+  for (let i = 0; i < a.length; i++) {
+    const absA = Math.abs(a[i]);
+    const absB = Math.abs(b[i]);
+    if (!Number.isFinite(absA) || !Number.isFinite(absB)) return NaN;
+    if (absA > maxA) maxA = absA;
+    if (absB > maxB) maxB = absB;
+  }
+  if (maxA === 0 || maxB === 0) return 0;
+
   let dot = 0;
   let na = 0;
   let nb = 0;
   for (let i = 0; i < a.length; i++) {
-    dot += a[i] * b[i];
-    na += a[i] * a[i];
-    nb += b[i] * b[i];
+    const sa = a[i] / maxA;
+    const sb = b[i] / maxB;
+    dot += sa * sb;
+    na += sa * sa;
+    nb += sb * sb;
   }
   const denom = Math.sqrt(na) * Math.sqrt(nb);
-  return denom === 0 ? 0 : dot / denom;
+  if (denom === 0) return 0;
+  const raw = dot / denom;
+  return Math.max(-1, Math.min(1, raw));
 }
 
 export interface RankedCandidate<T> {

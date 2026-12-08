@@ -18,7 +18,7 @@
 #   docker run --rm ghcr.io/mcp-tool-shop-org/ollama-intern-mcp doctor
 
 # ── Build stage ──────────────────────────────────────────────
-FROM node:22-slim AS build
+FROM node:22-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS build
 
 WORKDIR /app
 
@@ -31,7 +31,7 @@ COPY src/ ./src/
 RUN npm run build
 
 # ── Production stage ─────────────────────────────────────────
-FROM node:22-slim
+FROM node:22-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
 
 WORKDIR /app
 

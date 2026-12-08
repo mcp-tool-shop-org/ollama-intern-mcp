@@ -34,6 +34,11 @@ describe("cosine", () => {
   it("returns 0 for empty vectors (both sides zero-length)", () => {
     expect(cosine([], [])).toBe(0);
   });
+
+  it("handles extreme-magnitude finite vectors without NaN overflow", () => {
+    expect(cosine([1e200, 1e200], [1e200, 1e200])).toBeCloseTo(1);
+    expect(cosine([1e-200, 0], [1e-200, 0])).toBeCloseTo(1);
+  });
 });
 
 describe("rankByCosine", () => {

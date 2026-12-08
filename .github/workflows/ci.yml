@@ -63,8 +63,12 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
   cancel-in-progress: true
 
+permissions: {}
+
 jobs:
   verify:
+    permissions:
+      contents: read
     # Cross-OS matrix. Stage A surfaced Windows-specific bugs in the
     # primitives (shell-injection vector in batchProofCheck, path-with-spaces
     # handling in compileCheck, case-insensitivity bypass in protectedPaths)
@@ -99,6 +103,8 @@ jobs:
     steps:
       # v6
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
       # v7
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
@@ -273,9 +279,13 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
     steps:
       # v6
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
       # v7
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
@@ -308,9 +318,13 @@ jobs:
     name: Lockfile in sync + tarball smoke
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
       # v6
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
       # v7
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
@@ -400,15 +414,27 @@ jobs:
           # Keep doctor's log lookup out of the runner's home dir.
           export INTERN_LOG_PATH="$SMOKE/log.ndjson"
 
-          # Install what `npm i ollama-intern-mcp` installs: the packed tarball
-          # plus its runtime deps, resolved fresh from the registry.
-          cd "$SMOKE/install"
-          npm init -y >/dev/null 2>&1
-          npm i --no-audit --no-fund --loglevel=error "$TARBALL"
+          # Unpack the packed tarball and install its locked runtime deps via
+          # `npm ci --omit=dev --ignore-scripts` against the committed lockfile
+          # (pinned — avoids unpinned `npm i` while proving the exact tarball
+          # contents + bin shim + runtime deps work together).
+          mkdir -p "$SMOKE/pkg"
+          tar -xzf "$TARBALL" -C "$SMOKE/pkg"
+          cp "$GITHUB_WORKSPACE/package-lock.json" "$SMOKE/pkg/package/package-lock.json"
+          cd "$SMOKE/pkg/package"
+          npm ci --omit=dev --ignore-scripts --no-audit --no-fund --loglevel=error
 
-          # Through the bin shim, not `node dist/index.js` — the shim is what
-          # proves package.json `bin` mapped and dist/index.js kept its shebang.
-          BIN="$SMOKE/install/node_modules/.bin/ollama-intern-mcp"
+          # Verify package.json `bin` maps cleanly and wire the executable shim
+          # (mirrors npm's bin-linker against the unpacked tarball).
+          BIN_REL="$(node -p "const p = require('./package.json'); const b = p.bin && p.bin['ollama-intern-mcp']; if (!b) process.exit(1); b")"
+          if [ ! -f "$BIN_REL" ]; then
+            echo "::error::bin target missing from tarball at $BIN_REL — package.json \"bin\" or files allowlist is broken."
+            exit 1
+          fi
+          chmod +x "$BIN_REL"
+          mkdir -p node_modules/.bin
+          ln -sf "../../$BIN_REL" node_modules/.bin/ollama-intern-mcp
+          BIN="$PWD/node_modules/.bin/ollama-intern-mcp"
           if [ ! -x "$BIN" ]; then
             echo "::error::bin shim missing or not executable at $BIN — package.json \"bin\" did not install."
             exit 1
@@ -480,6 +506,8 @@ jobs:
     name: Release image builds (no push)
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
     # docker/* JS actions still ship Node 20 entrypoints (removed from runners
     # 2026-09-16); force them onto Node 24 as release.yml does.
     env:
@@ -487,6 +515,8 @@ jobs:
     steps:
       # v6
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
       - name: Build image (no push)
         # Same pin as release.yml docker job (H8 pre-tag image gate).
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
@@ -513,9 +543,13 @@ jobs:
   cloud-smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
       # v6
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
       # v7
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:

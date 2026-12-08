@@ -24,6 +24,8 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 
+permissions: {}
+
 # docker/* JS actions still ship Node 20 entrypoints (removed from runners
 # 2026-09-16); force them onto Node 24.
 env:
@@ -35,16 +37,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
-      contents: write # gh release create
+      contents: write # gh release create (draft-first)
       id-token: write # npm Trusted Publishing (OIDC)
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          node-version: "22"
+          node-version: "24"
           registry-url: "https://registry.npmjs.org"
           cache: npm
 
@@ -75,20 +78,26 @@ jobs:
       - name: Verify (typecheck + build + test)
         run: npm run verify
 
-      # Node 22 bundles npm 10.9, which can sign Sigstore provenance but cannot
-      # negotiate the OIDC auth path (publish returns a misleading 404 "not in
-      # this registry"). Sandbox-install npm@latest and prepend to PATH so the
-      # publish step uses npm >=11.5. In-place `npm install -g npm@latest` races
-      # Node 22's arborist rebuild, hence the sandbox dir.
-      - name: Install npm >=11.5 for OIDC trusted publishing
+      # Node 24 bundles npm >=11.5, which supports OIDC trusted publishing
+      # natively without any unpinned runtime `npm install -g npm@latest`.
+      - name: Strip _authToken & verify npm >=11.5 for OIDC trusted publishing
         run: |
-          SANDBOX="$HOME/.npm-cli-sandbox"
-          mkdir -p "$SANDBOX"
-          ( cd "$SANDBOX" \
-            && echo '{"name":"npm-cli-sandbox","version":"0.0.0","private":true}' > package.json \
-            && npm install --no-save --no-audit --no-fund --silent npm@latest )
-          echo "$SANDBOX/node_modules/.bin" >> "$GITHUB_PATH"
-          "$SANDBOX/node_modules/.bin/npm" --version
+          unset NODE_AUTH_TOKEN
+          for rc in "${NPM_CONFIG_USERCONFIG:-}" "$HOME/.npmrc" .npmrc; do
+            if [ -n "$rc" ] && [ -f "$rc" ]; then
+              sed -i '/_authToken/d' "$rc"
+            fi
+          done
+          NPM_VER="$(npm --version)"
+          echo "Bundled npm version: ${NPM_VER}"
+          node -e '
+            const ver = process.argv[1];
+            const [maj, min] = ver.split(".").map((n) => Number.parseInt(n, 10));
+            if (!Number.isFinite(maj) || !Number.isFinite(min) || maj < 11 || (maj === 11 && min < 5)) {
+              console.error(`::error::npm >= 11.5.0 is required for OIDC trusted publishing, got ${ver}`);
+              process.exit(1);
+            }
+          ' "${NPM_VER}"
 
       - name: Publish to npm (dry-run)
         if: github.event_name == 'workflow_dispatch' && inputs.dry_run
@@ -127,18 +136,28 @@ jobs:
             echo "has_section=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Create GitHub release
+      - name: Create & seal GitHub release (draft-first immutable)
         if: github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.ver.outputs.tag }}
+          HAS_SECTION: ${{ steps.changelog.outputs.has_section }}
         run: |
-          TAG="${{ steps.ver.outputs.tag }}"
+          set -euo pipefail
           if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "Release $TAG already exists; skipping create."
-          elif [ "${{ steps.changelog.outputs.has_section }}" = "true" ]; then
-            gh release create "$TAG" --title "$TAG" --notes-file .release-notes.md --verify-tag
+            IS_DRAFT="$(gh release view "$TAG" --json isDraft --jq '.isDraft')"
+            if [ "$IS_DRAFT" != "true" ]; then
+              echo "::error::Immutable release $TAG is already published; refusing to mutate it."
+              exit 1
+            fi
+            gh release edit "$TAG" --draft=false
           else
-            gh release create "$TAG" --title "$TAG" --generate-notes --verify-tag
+            if [ "$HAS_SECTION" = "true" ]; then
+              gh release create "$TAG" --draft --title "$TAG" --notes-file .release-notes.md --verify-tag
+            else
+              gh release create "$TAG" --draft --title "$TAG" --generate-notes --verify-tag
+            fi
+            gh release edit "$TAG" --draft=false
           fi
 
   docker:
@@ -156,6 +175,8 @@ jobs:
       packages: write # GHCR push
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+        with:
+          persist-credentials: false
 
       - name: Log in to GHCR
         if: github.ref_type == 'tag' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)

@@ -20,7 +20,7 @@ Thanks for looking. This repo is small and opinionated — the atom freeze was l
 ## Development setup
 
 ```bash
-npm install
+npm ci
 npm test           # vitest run
 npm run verify     # typecheck + build + tests — what CI runs
 npm run ship       # pre-publish verify (runs verify + any release hooks); run before publishing
