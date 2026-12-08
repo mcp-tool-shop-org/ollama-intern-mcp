@@ -27,6 +27,8 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
   cancel-in-progress: true
 
+permissions: {}
+
 jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
@@ -47,6 +49,8 @@ jobs:
     steps:
       # v6
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
 
       # v4.38.0 — SHA-pinned so a retagged @v4 cannot swap the Action JS that
       # uploads SARIF (security-events: write). Query-pack freshness is the

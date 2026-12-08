@@ -16,7 +16,7 @@ updates:
         versions: [">= 5.0.0"]
       - dependency-name: "vitest"
         versions: [">= 5.0.0"]
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 0
   - package-ecosystem: npm
     directory: "/site"
     schedule:
@@ -25,7 +25,7 @@ updates:
       non-major:
         patterns: ["*"]
         update-types: ["minor", "patch"]
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 0
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
@@ -34,4 +34,9 @@ updates:
       actions-non-major:
         patterns: ["*"]
         update-types: ["minor", "patch"]
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 0
+  - package-ecosystem: docker
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 0
