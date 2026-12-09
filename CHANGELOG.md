@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.10.4] - 2026-12-08
+
+### Security
+- **OpenSSF Scorecard hardening & supply-chain pinning ([#116](https://github.com/mcp-tool-shop-org/ollama-intern-mcp/pull/116), [#117](https://github.com/mcp-tool-shop-org/ollama-intern-mcp/pull/117)):** Added OpenSSF Scorecard workflow, locked default `permissions: {}` and `persist-credentials: false` across CI/release/Pages/CodeQL/dependency-review workflows, pinned `Dockerfile` base images to `node:22-slim` SHA256 digests, hardened Dependabot grouping/limits, and updated `SECURITY.md` response SLAs.
+- **Draft-first immutable releases & Node 24 OIDC:** Updated `release.yml` to run on Node 24 (bundled npm >= 11.5 without runtime `npm@latest` sandbox install), strip `_authToken` before OIDC publish, and create/seal GitHub Releases draft-first.
+- **Tarball smoke & math/path hardening:** Updated the `lockfile-sync` tarball smoke to install locked runtime dependencies via `npm ci --omit=dev --ignore-scripts`, rescaled `cosine()` in `src/embedMath.ts` to prevent overflow/underflow, and stripped Win32 drive-relative prefixes and POSIX dot-segments in `src/protectedPaths.ts`.
+
+### Added
+- Added `fast-check` fuzz test suite (`tests/fuzz.test.ts`, bringing suite to 1,239 tests) and OpenSSF Best Practices Passing badge ([#118](https://github.com/mcp-tool-shop-org/ollama-intern-mcp/pull/118)).
+
 ## [2.10.3] - 2026-12-06
 
 ### Fixed
