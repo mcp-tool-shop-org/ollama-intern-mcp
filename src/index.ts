@@ -26,6 +26,7 @@ import {
   type OllamaClient,
 } from "./ollama.js";
 import { RoutingOllamaClient } from "./routing.js";
+import { ColabInternClient, loadColabConfig, type ColabInternConfig } from "./colab.js";
 import { runCloudCheck, formatCloudCheck, shouldGate } from "./cloudCheck.js";
 import type { CloudCheckResult } from "./cloudCheck.js";
 import { LOG_EVENT_KINDS, NdjsonLogger, timestamp } from "./observability.js";
@@ -614,8 +615,21 @@ async function main(): Promise<void> {
     throw err;
   }
 
+  let colab: ColabInternConfig | null;
+  try {
+    colab = loadColabConfig();
+  } catch (err) {
+    if (err instanceof InternError) {
+      // eslint-disable-next-line no-console
+      console.error(`ollama-intern: ${err.message}\n  hint: ${err.hint}`);
+      process.exit(1);
+    }
+    throw err;
+  }
+
   const logger = new NdjsonLogger();
-  const local = new HttpOllamaClient();
+  const colabClient = colab ? new ColabInternClient(colab) : null;
+  const local: OllamaClient = colabClient ?? new HttpOllamaClient();
   // The cloud HTTP client (Bearer auth, cloud host) — only built when opted in.
   const cloudClient = cloud
     ? new HttpOllamaClient({ baseUrl: cloud.host, apiKey: cloud.apiKey, kind: "cloud" })
@@ -651,6 +665,13 @@ async function main(): Promise<void> {
     logger,
     cloud,
   };
+
+  if (colab) {
+    // eslint-disable-next-line no-console
+    console.error(
+      `ollama-intern: Google Colab provider ON — gpu=[${colab.cardChain.join(",")}] shape=${colab.shape} workers=${colab.workers} session=${colab.session} profile=${profile.name}. Zero billing until first call; owned VMs stop on shutdown.`,
+    );
+  }
 
   if (cloud && !cloud.standby) {
     // eslint-disable-next-line no-console
@@ -704,12 +725,16 @@ async function main(): Promise<void> {
   // once so the failure is visible, then continue into normal startup.
   // Skippable for tests / CI via INTERN_SKIP_STARTUP_PROBE=1.
   if (process.env.INTERN_SKIP_STARTUP_PROBE !== "1") {
-    const host = normalizeOllamaHost(process.env.OLLAMA_HOST);
+    const host = colab
+      ? `colab://${colab.session} (${colab.cardChain.join(",")})`
+      : normalizeOllamaHost(process.env.OLLAMA_HOST);
     const probe = await ctx.client.probe(5_000);
     if (!probe.ok) {
       // eslint-disable-next-line no-console
       console.error(
-        `ollama-intern: Ollama unreachable at OLLAMA_HOST=${host} (${probe.reason ?? "unknown"}). Set OLLAMA_HOST correctly or start Ollama. See https://ollama.com/download.`,
+        colab
+          ? `ollama-intern: Google Colab backend unreachable (${probe.reason ?? "unknown"}). Run 'colab login' / 'colab usage' or check INTERN_COLAB_GPU.`
+          : `ollama-intern: Ollama unreachable at OLLAMA_HOST=${host} (${probe.reason ?? "unknown"}). Set OLLAMA_HOST correctly or start Ollama. See https://ollama.com/download.`,
       );
       void ctx.logger.log({
         kind: "guardrail",
@@ -756,7 +781,7 @@ async function main(): Promise<void> {
   // Prewarm warms the LOCAL fallback model into VRAM — never cloud (cloud has
   // no residency and keep_alive is meaningless there). Pass the local client
   // explicitly so prewarm bypasses the routing layer in cloud-primary mode.
-  if (profile.prewarm.length > 0) {
+  if (!colab && profile.prewarm.length > 0) {
     await runPrewarm({ ...ctx, client: local }, profile.prewarm);
   }
 
@@ -804,7 +829,12 @@ async function main(): Promise<void> {
         // shutdown happens outside any tool-call ALS scope.
         op: "shutdown",
       });
-      // 2. Close the MCP server so transport flushes any pending response.
+      // 2. Stop any process-owned Colab VMs before closing transport so
+      //    Colab Compute Units never leak after SIGTERM/SIGINT.
+      if (colabClient) {
+        await colabClient.close();
+      }
+      // 3. Close the MCP server so transport flushes any pending response.
       //    server.close() is provided by @modelcontextprotocol/sdk; guarded
       //    with optional-chaining in case a future SDK rev removes it.
       await server.close?.();
@@ -959,7 +989,13 @@ function printHelp(): void {
     `  --help, -h       Print this help and exit.`,
     ``,
     `ENVIRONMENT`,
-    `  INTERN_PROFILE         dev-rtx5080 | dev-rtx5080-qwen3 | m5-max (default: dev-rtx5080)`,
+    `  INTERN_PROFILE         dev-rtx5080 | dev-rtx5080-qwen3 | m5-max | colab-t4 (default: dev-rtx5080, or colab-t4 when INTERN_PROVIDER=colab)`,
+    `  INTERN_PROVIDER        local (default) | colab (Google Colab Compute Units via @mcptoolshop/colab-compute)`,
+    `  INTERN_COLAB_GPU       T4 (default) | auto (T4,L4) | L4 | A100 | G4 | V5E1 | V6E1 | CPU | comma chain (e.g. L4,T4)`,
+    `  INTERN_COLAB_WORKERS   Horizontal Colab worker count (1-2 on T4; auto-degrades on HTTP 412/503; default: 1)`,
+    `  INTERN_COLAB_CAP_CU    Optional hard aggregate CU cap across owned Colab VMs`,
+    `  INTERN_COLAB_MAX_RATE  Optional launch-time max CU/hr rate ceiling`,
+    `  INTERN_COLAB_MIN_BALANCE  Minimum CU balance required to boot a VM (default: 1.0)`,
     `  INTERN_TIER_INSTANT    Override the instant-tier model (e.g. hermes3:8b).`,
     `  INTERN_TIER_WORKHORSE  Override the workhorse-tier model.`,
     `  INTERN_TIER_DEEP       Override the deep-tier model.`,
@@ -1093,13 +1129,26 @@ async function runCliDoctor(flags: string[] = []): Promise<number> {
       throw err;
     }
   }
-  const cloudConfigBroken = cloudConfigError !== null;
+  let colab: ColabInternConfig | null = null;
+  let colabConfigError: string | null = null;
+  try {
+    colab = loadColabConfig();
+  } catch (err) {
+    if (err instanceof InternError) {
+      // eslint-disable-next-line no-console
+      console.error(`ollama-intern: colab config error — ${err.message}\n  hint: ${err.hint}`);
+      colabConfigError = `${err.message} — ${err.hint}`;
+    } else {
+      throw err;
+    }
+  }
+  const cloudConfigBroken = cloudConfigError !== null || colabConfigError !== null;
   // Doctor needs a RunContext but we don't want the NDJSON logger to
   // append a `call` event for a CLI invocation — that would pollute
   // tool-call histograms. NullLogger captures events in memory and is
   // discarded when the CLI process exits.
   const ctx: RunContext = {
-    client: new HttpOllamaClient(),
+    client: colab ? new ColabInternClient(colab) : new HttpOllamaClient(),
     tiers: profile.tiers,
     timeouts: profile.timeouts,
     hardwareProfile: profile.name,
@@ -1135,6 +1184,7 @@ async function runCliDoctor(flags: string[] = []): Promise<number> {
   // it is operator config that must be fixed, not an outage to wait out.
   const warnings: string[] = [
     ...(cloudConfigError ? [`Cloud config error — ${cloudConfigError}`] : []),
+    ...(colabConfigError ? [`Colab config error — ${colabConfigError}`] : []),
     ...(env.warnings ?? []),
   ];
   // A MEASURED cloud verdict outranks the probe-derived `auth: unverified`

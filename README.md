@@ -485,8 +485,34 @@ Every call is logged as one NDJSON line to `~/.ollama-intern/log.ndjson`. Filter
 | **`dev-rtx5080`** (default) | hermes3 8B | hermes3 8B | hermes3 8B | nomic-embed-text |
 | `dev-rtx5080-qwen3` | qwen3 8B | qwen3 8B | qwen3 14B | nomic-embed-text |
 | `m5-max` | qwen3 14B | qwen3 14B | qwen3 32B | nomic-embed-text |
+| `colab-t4` (auto when `INTERN_PROVIDER=colab`) | qwen3 8B | qwen3 8B | qwen3 14B | nomic-embed-text |
 
-**Default dev** collapses all three work tiers onto `hermes3:8b` — the validated Hermes Agent integration path. Same model top to bottom means there is one thing to pull, one residency cost, one set of behavior to understand. Users who prefer Qwen 3 (with its `THINK_BY_SHAPE` plumbing) opt into `dev-rtx5080-qwen3`. `m5-max` is the Qwen 3 ladder sized for unified memory.
+**Default dev** collapses all three work tiers onto `hermes3:8b` — the validated Hermes Agent integration path. Same model top to bottom means there is one thing to pull, one residency cost, one set of behavior to understand. Users who prefer Qwen 3 (with its `THINK_BY_SHAPE` plumbing) opt into `dev-rtx5080-qwen3`. `m5-max` is the Qwen 3 ladder sized for unified memory. `colab-t4` sets `prewarm: []` so Google Colab Compute Units are never billed until the first tool call.
+
+---
+
+## Google Colab Compute Units
+
+Run the full intern surface on your existing Google Colab Compute Units via [`@mcptoolshop/colab-compute`](https://github.com/mcp-tool-shop-org/colab-compute) (`google-colab-cli`, Linux/macOS/Windows WSL). Defaults to **`T4`** (16 GB VRAM — the most consistently available Colab GPU) with comma/`auto` capacity fallback chains and optional **`2× T4` horizontal task sharding** (auto-degrades cleanly on `HTTP 412`/`503`). Owned VMs boot lazily on the first call and stop automatically on shutdown.
+
+```json
+{
+  "mcpServers": {
+    "ollama-intern": {
+      "command": "npx",
+      "args": ["-y", "ollama-intern-mcp"],
+      "env": {
+        "INTERN_PROVIDER": "colab",
+        "INTERN_COLAB_GPU": "T4",
+        "INTERN_COLAB_WORKERS": "2",
+        "INTERN_COLAB_CAP_CU": "5.0"
+      }
+    }
+  }
+}
+```
+
+Key env vars: `INTERN_PROVIDER=colab`, `INTERN_COLAB_GPU` (`T4` default, `auto` -> `T4,L4`, or comma chain like `L4,T4`), `INTERN_COLAB_WORKERS` (`1`–`2` on `T4`), `INTERN_COLAB_SHAPE` (`standard` | `high-mem`), `INTERN_COLAB_MIN_BALANCE` (default `1.0`), `INTERN_COLAB_MAX_RATE`, `INTERN_COLAB_CAP_CU`, `INTERN_COLAB_WALL_MS`, `INTERN_COLAB_STOP_ON_EXIT` (default `true`).
 
 ---
 
