@@ -31,7 +31,7 @@
 import type { Tier, TierConfig } from "./tiers.js";
 import { InternError } from "./errors.js";
 
-export type ProfileName = "dev-rtx5080" | "dev-rtx5080-qwen3" | "m5-max";
+export type ProfileName = "dev-rtx5080" | "dev-rtx5080-qwen3" | "m5-max" | "colab-t4";
 
 export interface Profile {
   name: ProfileName;
@@ -70,6 +70,14 @@ const DEV_RTX5080_TIMEOUTS: Record<Tier, number> = {
 /** Timeouts sized for M5 Max 128GB unified memory where cold load is ~instant. */
 const M5_MAX_TIMEOUTS: Record<Tier, number> = {
   instant: 5_000,
+  workhorse: 20_000,
+  deep: 90_000,
+  embed: 10_000,
+};
+
+/** Timeouts sized for a remote Google Colab T4 16GB GPU VM (HTTPS round-trip + cold load). */
+const COLAB_T4_TIMEOUTS: Record<Tier, number> = {
+  instant: 30_000,
   workhorse: 20_000,
   deep: 90_000,
   embed: 10_000,
@@ -136,12 +144,38 @@ export const PROFILES: Record<ProfileName, Profile> = {
     timeouts: M5_MAX_TIMEOUTS,
     prewarm: [],
   },
+  "colab-t4": {
+    name: "colab-t4",
+    description:
+      "Google Colab T4 16GB VRAM (and 2x T4 horizontal sharding) — Qwen 3 8B/14B ladder with zero startup prewarm so Colab Compute Units are never billed until the first call.",
+    tiers: {
+      instant: "qwen3:8b",
+      workhorse: "qwen3:8b",
+      deep: "qwen3:14b",
+      embed: "nomic-embed-text",
+      num_ctx: {
+        instant: 4096,
+        workhorse: 8192,
+      },
+    },
+    timeouts: COLAB_T4_TIMEOUTS,
+    prewarm: [],
+  },
 };
 
 export const DEFAULT_PROFILE: ProfileName = "dev-rtx5080";
 
 function isProfileName(x: string | undefined): x is ProfileName {
-  return x === "dev-rtx5080" || x === "dev-rtx5080-qwen3" || x === "m5-max";
+  return x === "dev-rtx5080" || x === "dev-rtx5080-qwen3" || x === "m5-max" || x === "colab-t4";
+}
+
+function defaultProfileForEnv(env: NodeJS.ProcessEnv): ProfileName {
+  const provider = (env.INTERN_PROVIDER ?? "").trim().toLowerCase();
+  const legacy = (env.INTERN_COLAB_ENABLED ?? "").trim().toLowerCase();
+  if (provider === "colab" || legacy === "1" || legacy === "true" || legacy === "yes" || legacy === "on") {
+    return "colab-t4";
+  }
+  return DEFAULT_PROFILE;
 }
 
 /**
@@ -163,7 +197,7 @@ export function loadProfile(env: NodeJS.ProcessEnv = process.env): Profile {
   const raw = env.INTERN_PROFILE;
   let name: ProfileName;
   if (raw === undefined || raw === "") {
-    name = DEFAULT_PROFILE;
+    name = defaultProfileForEnv(env);
   } else if (isProfileName(raw)) {
     name = raw;
   } else {
@@ -386,7 +420,7 @@ export interface EnvOverride {
  * decides how to surface it.
  */
 export function detectEnvOverrides(env: NodeJS.ProcessEnv = process.env): EnvOverride[] {
-  const name: ProfileName = isProfileName(env.INTERN_PROFILE) ? env.INTERN_PROFILE : DEFAULT_PROFILE;
+  const name: ProfileName = isProfileName(env.INTERN_PROFILE) ? env.INTERN_PROFILE : defaultProfileForEnv(env);
   const base = PROFILES[name];
   const out: EnvOverride[] = [];
   const pairs: Array<[string, Tier, string | undefined]> = [

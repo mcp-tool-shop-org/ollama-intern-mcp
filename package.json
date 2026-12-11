@@ -53,6 +53,7 @@
   },
   "homepage": "https://github.com/mcp-tool-shop-org/ollama-intern-mcp#readme",
   "dependencies": {
+    "@mcptoolshop/colab-compute": "^0.1.0",
     "@modelcontextprotocol/sdk": "^1.12.1",
     "zod": "4.6.7"
   },

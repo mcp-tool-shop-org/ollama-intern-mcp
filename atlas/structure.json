@@ -21,7 +21,7 @@
           "path": ".github/ISSUE_TEMPLATE/feature_request.md"
         },
         {
-          "hash": "5b53fecad3c3e8b53ab386c913aa305efa7f2408b029bf258e2ae145b1b22a1f",
+          "hash": "b6eaeca7099f47a2c71e4b18ab109206a192584498a109d7d1bb0f30a0768c65",
           "path": ".github/dependabot.yml"
         },
         {
@@ -29,28 +29,32 @@
           "path": ".github/pull_request_template.md"
         },
         {
-          "hash": "8d66d99e5df3dceae46756186fb367891ef1adc3b5d590c8eb929b0619f16604",
+          "hash": "607e02a07f8739cf4c0ea7e3ed570e24029c4c497d74230ab7fa795a3a48a92c",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "489829861b175494af62a2066dfc3af8042ba8405b6770ff54d8962ed3521166",
+          "hash": "d423d589e1e638be5caf1cc67b927d52c2674d0f88a42131d20d5b8b1574dcff",
           "path": ".github/workflows/codeql.yml"
         },
         {
-          "hash": "7eb70a9ae75a42ec13aafc830e77f0823d82af7fd27b1a8ccba1cd26db11f268",
+          "hash": "5b5b980ace275bc584f55ca31ca0504fc1efb520929a99340cc9d62de8e7765b",
           "path": ".github/workflows/dependency-review.yml"
         },
         {
-          "hash": "3e27960385efaa6fbb20d318003084d58e61569d1c7bff878b55347b237dd4f5",
+          "hash": "2ea9f825b7ab9af48ac8cb35ab6deae26d0cda15297dd4e7bff15a6cf2ce5359",
           "path": ".github/workflows/doc-drift.yml"
         },
         {
-          "hash": "81303767b3aaf81bb9c139b7d7be00db94a18c97ccd2d0a30a26924a7f8ac95e",
+          "hash": "fa59d90c6f7367e04b3172e4d19eca31a4018373f4a0116e24e1b6eb93c750ba",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "270fd364738ec1c2d9eee1bfe008daf8773bd757b151fa4956962830023f0e80",
+          "hash": "09d43c428a6d3434ba83c3ce772cad0ea2722bd8906a5a9e467e120f08357286",
           "path": ".github/workflows/release.yml"
+        },
+        {
+          "hash": "567c99e5497b97d7cc38bad0194444711532d72eddd2679bf0d8133abe52c042",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -365,19 +369,19 @@
           "path": ".npmignore"
         },
         {
-          "hash": "5bef441a9ed9fd097aa57c9b11acd68c5c775ace794a34b6bf4c3307f66bd26a",
+          "hash": "b91a4d446d85be176953c9b291f3f30f08d2cc4288bb1851c762213d6be09411",
           "path": "CHANGELOG.md"
         },
         {
-          "hash": "f9ac4a55788e9e43842f90cfd59c9118ea3e1254ececd05626d076e51cb8ef1c",
+          "hash": "a52638c57ed2bac15e31210f4d9d7c2da19a5bc0bc8141ffb8d3e597ebfeea94",
           "path": "CONTRIBUTING.md"
         },
         {
-          "hash": "b9b95b192e63298b68f7b745928df64548ffd516b10bb34f60f62dacc5298db9",
+          "hash": "b2a5350780789d2a9bb12dacaf72b29ae2f87f02d092b362ef2aacc14b04adf4",
           "path": "Dockerfile"
         },
         {
-          "hash": "98f60366bc4ccb8faa888fa2f22f7f013e760bc915c4a0991a193c56b7cb6599",
+          "hash": "14421ef83e69806e4d232a04cac249ebca077530dc2cf516673f4d048aa7a3f9",
           "path": "HANDOFF.md"
         },
         {
@@ -405,7 +409,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "d798e4ebe8960eab7e4371edf6b1c3522fcbb3ce63dca0224b223d13cfb9ca6c",
+          "hash": "d1bccf0527daf70a404c0ccf6c2a50c675dc176409dd83afd99788b20ea5f71f",
           "path": "README.md"
         },
         {
@@ -425,11 +429,11 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "a0785f2df246292b83c0c98a33e9b73274df15252610505b8308dd3e458518b7",
+          "hash": "89d3abeb18401de91128d7e5f58998e5c77b88bcd1c95b66b16696c9d5b7185b",
           "path": "SECURITY.md"
         },
         {
-          "hash": "884b2be9fb4520baf9209d4b6a4a01ab9e0d25987d209e0123a7269e50059de5",
+          "hash": "65bf5a6e4518fd2f181d2d060dd4231c38350e951ff8a613fefa1014562f307f",
           "path": "SHIP_GATE.md"
         },
         {
@@ -441,11 +445,11 @@
           "path": "hermes.config.example.yaml"
         },
         {
-          "hash": "d93ae9ad2ae83d6420239ae53145fc5b100e5400648694fdf9a70b8485c2565c",
+          "hash": "585f34c2ae4cd6d136d42747a972f4f254fb67db013048b22a8e1926d77e82a5",
           "path": "package-lock.json"
         },
         {
-          "hash": "87c485d01339fb36fe24029caff49d0d5a4d959fae0e70bd9d91ec0df346fb3a",
+          "hash": "ee68d0cdeedf1682984200b4e513237aab0a2f623c15149eafc70c1938c8a44b",
           "path": "package.json"
         },
         {
@@ -752,11 +756,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "c0cd016d8882c027ee07931c5c5e112dbe007df01ba3c700c0a0837ad1fbbbd6",
+          "hash": "63db944fc39bc04ecd6245c6fe687bd9c100e1d483d745938326966cfad06d19",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "43d58cc49b2b28aedea3d4e8817f60f11237d770733e56138f02fd091a4c5449",
+          "hash": "84cf9324497252ea4b2054fe0ac80ad064f5e5c803b0fb1acd9bcf512abeb908",
           "path": "site/package.json"
         },
         {
@@ -1455,6 +1459,179 @@
         },
         {
           "exports": [
+            "isColabProviderEnabled",
+            "loadColabConfig"
+          ],
+          "failurePaths": [
+            {
+              "in": "parseBoolEnv",
+              "kind": "throw",
+              "line": 91
+            },
+            {
+              "in": "parseOptionalNumberEnv",
+              "kind": "throw",
+              "line": 107
+            },
+            {
+              "in": "loadColabConfig",
+              "kind": "throw",
+              "line": 125
+            },
+            {
+              "in": "loadColabConfig",
+              "kind": "throw",
+              "line": 141
+            },
+            {
+              "in": "loadColabConfig",
+              "kind": "throw",
+              "line": 153
+            },
+            {
+              "in": "loadColabConfig",
+              "kind": "throw",
+              "line": 163
+            },
+            {
+              "in": "ensureWorkers",
+              "kind": "throw",
+              "line": 308
+            },
+            {
+              "in": "ensureWorkers",
+              "kind": "catch",
+              "line": 323
+            },
+            {
+              "in": "ensureWorkers",
+              "kind": "throw",
+              "line": 325
+            },
+            {
+              "in": "ensureWorkers",
+              "kind": "catch",
+              "line": 339
+            },
+            {
+              "in": "ensureWorkers",
+              "kind": "throw",
+              "line": 354
+            },
+            {
+              "in": "generate",
+              "kind": "catch",
+              "line": 428
+            },
+            {
+              "in": "generate",
+              "kind": "throw",
+              "line": 429
+            },
+            {
+              "in": "chat",
+              "kind": "catch",
+              "line": 452
+            },
+            {
+              "in": "chat",
+              "kind": "throw",
+              "line": 453
+            },
+            {
+              "in": "embed",
+              "kind": "catch",
+              "line": 470
+            },
+            {
+              "in": "embed",
+              "kind": "throw",
+              "line": 471
+            },
+            {
+              "in": "residency",
+              "kind": "catch",
+              "line": 501
+            },
+            {
+              "in": "probe",
+              "kind": "catch",
+              "line": 534
+            },
+            {
+              "in": "listModels",
+              "kind": "catch",
+              "line": 548
+            }
+          ],
+          "hash": "cf3df6737e086643378689d295155bb9798848210fe6998ed60ce74741c22c5d",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 16,
+              "names": [
+                {
+                  "name": "COLAB_CARDS"
+                },
+                {
+                  "name": "ColabComputeError"
+                },
+                {
+                  "name": "ColabOllamaClient"
+                },
+                {
+                  "name": "ColabSessionManager"
+                },
+                {
+                  "name": "DEFAULT_CARD"
+                },
+                {
+                  "name": "isValidCard"
+                },
+                {
+                  "name": "parseCardChain"
+                },
+                {
+                  "name": "scrubColabSecrets"
+                },
+                {
+                  "name": "CardShape",
+                  "type": true
+                },
+                {
+                  "name": "ColabCard",
+                  "type": true
+                },
+                {
+                  "name": "ColabExecutor",
+                  "type": true
+                },
+                {
+                  "name": "ColabProbeResult",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/colab-compute",
+              "specifier": "@mcptoolshop/colab-compute",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "src/envelope.ts",
+            "src/errors.ts",
+            "src/ollama.ts",
+            "src/tiers.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40mcptoolshop/colab-compute"
+            }
+          ],
+          "path": "src/colab.ts"
+        },
+        {
+          "exports": [
             "atomicWriteFile",
             "buildAtomicWriteOrphanEvent"
           ],
@@ -2075,7 +2252,7 @@
               "line": 18
             }
           ],
-          "hash": "9376fad2f39320dae1561ed0319d30f66abc04c422a061e6d162b5d5c1e6d34a",
+          "hash": "3bfa7d115113060966a44d89e0c56245aae4c8da8eeb562331b2418603845224",
           "importsFiles": [
             "src/errors.ts"
           ],
@@ -2164,6 +2341,7 @@
         {
           "exports": [
             "buildCompileCheckEvent",
+            "checkerSpec",
             "compileCheck",
             "runProcess"
           ],
@@ -2171,10 +2349,10 @@
             {
               "in": "runChecker",
               "kind": "catch",
-              "line": 90
+              "line": 118
             }
           ],
-          "hash": "49f134a7f114c873711630e84144daf3cf699768428576eceeaf73ac333f9e3f",
+          "hash": "8e8b18aacd0af6c01074364c1445113b0b557fd02e1e4a01c113964dd00a5a2b",
           "importsFiles": [
             "src/killTree.ts"
           ],
@@ -2316,60 +2494,80 @@
             {
               "in": "main",
               "kind": "catch",
-              "line": 590
+              "line": 591
             },
             {
               "in": "main",
               "kind": "throw",
-              "line": 596
+              "line": 597
             },
             {
               "in": "main",
               "kind": "catch",
-              "line": 608
+              "line": 609
             },
             {
               "in": "main",
               "kind": "throw",
-              "line": 614
+              "line": 615
+            },
+            {
+              "in": "main",
+              "kind": "catch",
+              "line": 621
+            },
+            {
+              "in": "main",
+              "kind": "throw",
+              "line": 627
             },
             {
               "in": "shutdown",
               "kind": "catch",
-              "line": 811
+              "line": 841
             },
             {
               "in": "runCliDoctor",
               "kind": "catch",
-              "line": 1067
+              "line": 1103
             },
             {
               "in": "runCliDoctor",
               "kind": "throw",
-              "line": 1073
+              "line": 1109
             },
             {
               "in": "runCliDoctor",
               "kind": "catch",
-              "line": 1087
+              "line": 1123
             },
             {
               "in": "runCliDoctor",
               "kind": "throw",
-              "line": 1093
+              "line": 1129
+            },
+            {
+              "in": "runCliDoctor",
+              "kind": "catch",
+              "line": 1136
+            },
+            {
+              "in": "runCliDoctor",
+              "kind": "throw",
+              "line": 1142
             },
             {
               "in": "runCliInit",
               "kind": "catch",
-              "line": 1379
+              "line": 1429
             },
             {
               "in": "isInvokedAsScript",
               "kind": "catch",
-              "line": 1411
+              "line": 1461
             }
           ],
-          "hash": "8e89f8eccecc5a58fab9f462389833849028b2a932f2ce30593c6a763aab0a38",
+          "hash": "16717bcb5f933091e75353f1586706efa19b577eb5ba876b7d9e6659d4f4c633",
           "importNames": [
             {
               "form": "import",
@@ -2398,6 +2596,7 @@
           ],
           "importsFiles": [
             "src/cloudCheck.ts",
+            "src/colab.ts",
             "src/errors.ts",
             "src/format.ts",
             "src/observability.ts",
@@ -2462,49 +2661,56 @@
             {
               "calls": [
                 {
-                  "line": 589,
+                  "line": 590,
                   "name": "loadProfile",
                   "target": {
                     "file": "src/profiles.ts"
                   }
                 },
                 {
-                  "line": 607,
+                  "line": 608,
                   "name": "loadCloudConfig",
                   "target": {
                     "file": "src/profiles.ts"
                   }
                 },
                 {
-                  "line": 688,
+                  "line": 620,
+                  "name": "loadColabConfig",
+                  "target": {
+                    "file": "src/colab.ts"
+                  }
+                },
+                {
+                  "line": 709,
                   "name": "detectEnvOverrides",
                   "target": {
                     "file": "src/profiles.ts"
                   }
                 },
                 {
-                  "line": 698,
+                  "line": 719,
                   "name": "setClientLogger",
                   "target": {
                     "file": "src/ollama.ts"
                   }
                 },
                 {
-                  "line": 699,
+                  "line": 720,
                   "name": "setClientProfileName",
                   "target": {
                     "file": "src/ollama.ts"
                   }
                 },
                 {
-                  "line": 707,
+                  "line": 730,
                   "name": "normalizeOllamaHost",
                   "target": {
                     "file": "src/ollama.ts"
                   }
                 },
                 {
-                  "line": 716,
+                  "line": 741,
                   "name": "timestamp",
                   "target": {
                     "file": "src/observability.ts"
@@ -2534,7 +2740,7 @@
                       }
                     }
                   ],
-                  "line": 760,
+                  "line": 785,
                   "name": "runPrewarm",
                   "target": {
                     "file": "src/prewarm.ts"
@@ -2549,7 +2755,7 @@
             {
               "calls": [
                 {
-                  "line": 898,
+                  "line": 928,
                   "name": "VERSION",
                   "passed": true,
                   "target": {
@@ -2557,7 +2763,7 @@
                   }
                 },
                 {
-                  "line": 1066,
+                  "line": 1102,
                   "name": "loadProfile",
                   "target": {
                     "file": "src/profiles.ts"
@@ -2565,7 +2771,7 @@
                   "via": "runCliDoctor"
                 },
                 {
-                  "line": 1086,
+                  "line": 1122,
                   "name": "loadCloudConfig",
                   "target": {
                     "file": "src/profiles.ts"
@@ -2573,7 +2779,15 @@
                   "via": "runCliDoctor"
                 },
                 {
-                  "line": 1109,
+                  "line": 1135,
+                  "name": "loadColabConfig",
+                  "target": {
+                    "file": "src/colab.ts"
+                  },
+                  "via": "runCliDoctor"
+                },
+                {
+                  "line": 1158,
                   "name": "handleDoctor",
                   "target": {
                     "file": "src/tools/doctor.ts"
@@ -2581,7 +2795,7 @@
                   "via": "runCliDoctor"
                 },
                 {
-                  "line": 1129,
+                  "line": 1178,
                   "name": "runCloudCheck",
                   "target": {
                     "file": "src/cloudCheck.ts"
@@ -2589,7 +2803,7 @@
                   "via": "runCliDoctor"
                 },
                 {
-                  "line": 1162,
+                  "line": 1212,
                   "name": "shouldGate",
                   "target": {
                     "file": "src/cloudCheck.ts"
@@ -2597,7 +2811,7 @@
                   "via": "runCliDoctor"
                 },
                 {
-                  "line": 1246,
+                  "line": 1296,
                   "name": "formatCloudCheck",
                   "target": {
                     "file": "src/cloudCheck.ts"
@@ -2605,7 +2819,7 @@
                   "via": "runCliDoctor"
                 },
                 {
-                  "line": 1264,
+                  "line": 1314,
                   "name": "formatBytes",
                   "target": {
                     "file": "src/format.ts"
@@ -2613,7 +2827,7 @@
                   "via": "runCliDoctor"
                 },
                 {
-                  "line": 1267,
+                  "line": 1317,
                   "name": "LOG_STATS_MAX_BYTES",
                   "passed": true,
                   "target": {
@@ -2630,56 +2844,63 @@
             {
               "calls": [
                 {
-                  "line": 1066,
+                  "line": 1102,
                   "name": "loadProfile",
                   "target": {
                     "file": "src/profiles.ts"
                   }
                 },
                 {
-                  "line": 1086,
+                  "line": 1122,
                   "name": "loadCloudConfig",
                   "target": {
                     "file": "src/profiles.ts"
                   }
                 },
                 {
-                  "line": 1109,
+                  "line": 1135,
+                  "name": "loadColabConfig",
+                  "target": {
+                    "file": "src/colab.ts"
+                  }
+                },
+                {
+                  "line": 1158,
                   "name": "handleDoctor",
                   "target": {
                     "file": "src/tools/doctor.ts"
                   }
                 },
                 {
-                  "line": 1129,
+                  "line": 1178,
                   "name": "runCloudCheck",
                   "target": {
                     "file": "src/cloudCheck.ts"
                   }
                 },
                 {
-                  "line": 1162,
+                  "line": 1212,
                   "name": "shouldGate",
                   "target": {
                     "file": "src/cloudCheck.ts"
                   }
                 },
                 {
-                  "line": 1246,
+                  "line": 1296,
                   "name": "formatCloudCheck",
                   "target": {
                     "file": "src/cloudCheck.ts"
                   }
                 },
                 {
-                  "line": 1264,
+                  "line": 1314,
                   "name": "formatBytes",
                   "target": {
                     "file": "src/format.ts"
                   }
                 },
                 {
-                  "line": 1267,
+                  "line": 1317,
                   "name": "LOG_STATS_MAX_BYTES",
                   "passed": true,
                   "target": {
@@ -3041,45 +3262,45 @@
             {
               "in": "loadProfile",
               "kind": "throw",
-              "line": 171
+              "line": 205
             },
             {
               "in": "resolvePrewarm",
               "kind": "throw",
-              "line": 239
+              "line": 273
             },
             {
               "in": "validateEnvModel",
               "kind": "throw",
-              "line": 345
+              "line": 379
             },
             {
               "in": "validateNumCtx",
               "kind": "throw",
-              "line": 363
+              "line": 397
             },
             {
               "in": "positiveIntEnv",
               "kind": "throw",
-              "line": 525
+              "line": 559
             },
             {
               "in": "resolveStandbyEscalateTiers",
               "kind": "throw",
-              "line": 583
+              "line": 617
             },
             {
               "in": "resolveStandbyEscalateTiers",
               "kind": "throw",
-              "line": 591
+              "line": 625
             },
             {
               "in": "loadCloudConfig",
               "kind": "throw",
-              "line": 644
+              "line": 678
             }
           ],
-          "hash": "2fdcf165bd27772711251d7ecef9c4df8e81b30b0873eb546a00b6f123e69bc2",
+          "hash": "f617de7b327901a588bcdf3e4d5afb6b6289e557fdb36355bd6434436e1188a9",
           "importOrder": [
             "src/tiers.ts",
             "src/errors.ts"
@@ -3095,7 +3316,7 @@
             "matchesProtectedPath",
             "normalizePath"
           ],
-          "hash": "e0057d1ddd21848205abe01e147b61d0287c83b5cf16dc4787f13f170a0c3713",
+          "hash": "105bb75233bf7eb7b969c8bc418746040ca665d0d345f1a69875d82ce362f5ba",
           "path": "src/protectedPaths.ts"
         },
         {
@@ -6572,7 +6793,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 98,
+      "testedBy": 100,
       "unresolvedSites": 0
     },
     {
@@ -6846,6 +7067,63 @@
             }
           ],
           "path": "tests/cloudEscalation.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "5209c88e06254ac71647006f49381ff065de2e6fdabb253b42bbe147ec6f1f71",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "ColabExecResult",
+                  "type": true
+                },
+                {
+                  "name": "ColabExecutor",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/colab-compute",
+              "specifier": "@mcptoolshop/colab-compute",
+              "typeOnly": true
+            }
+          ],
+          "importsFiles": [
+            "src/colab.ts",
+            "src/errors.ts",
+            "src/profiles.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40mcptoolshop/colab-compute"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "tests/colabProvider.test.ts",
           "testFramework": "vitest"
         },
         {
@@ -7307,7 +7585,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "d48e2055f6dd6a4fb757eddbfdccc27c1275d340484bdede554c96fcacaef8e0",
+          "hash": "ac0d7ff65d71be89e36969da378d178148236a330b9f1164d0eed88dd67ecaf1",
           "importNames": [
             {
               "form": "import",
@@ -7461,6 +7739,108 @@
             }
           ],
           "path": "tests/evals/retrieval.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "7e269b907642e08eed9a0dae8366d18cdccc52b420d6e01c85edaf0891ed31a4",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/protectedPaths.ts",
+            "src/guardrails/writeConfirm.ts",
+            "src/tools/batchProofCheck.ts",
+            "src/corpus/chunker.ts",
+            "src/corpus/lexical.ts",
+            "src/corpus/fusion.ts",
+            "src/embedMath.ts",
+            "src/guardrails/confidence.ts",
+            "src/guardrails/bannedPhrases.ts",
+            "src/guardrails/citations.ts",
+            "src/guardrails/stringifiedArrayGuard.ts",
+            "src/tools/classify.ts",
+            "src/tools/triageLogs.ts",
+            "src/tools/artifactPrune.ts",
+            "src/tools/artifactExportToPath.ts",
+            "src/tools/packs/incidentPack.ts",
+            "src/tools/corpusSearch.ts",
+            "src/tools/_helpers.ts",
+            "src/tools/briefs/common.ts",
+            "src/format.ts",
+            "src/errors.ts"
+          ],
+          "importsFiles": [
+            "src/corpus/chunker.ts",
+            "src/corpus/fusion.ts",
+            "src/corpus/lexical.ts",
+            "src/embedMath.ts",
+            "src/errors.ts",
+            "src/format.ts",
+            "src/guardrails/bannedPhrases.ts",
+            "src/guardrails/citations.ts",
+            "src/guardrails/confidence.ts",
+            "src/guardrails/stringifiedArrayGuard.ts",
+            "src/guardrails/writeConfirm.ts",
+            "src/protectedPaths.ts",
+            "src/tools/_helpers.ts",
+            "src/tools/artifactExportToPath.ts",
+            "src/tools/artifactPrune.ts",
+            "src/tools/batchProofCheck.ts",
+            "src/tools/briefs/common.ts",
+            "src/tools/classify.ts",
+            "src/tools/corpusSearch.ts",
+            "src/tools/packs/incidentPack.ts",
+            "src/tools/triageLogs.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "tests/fuzz.test.ts",
           "testFramework": "vitest"
         },
         {
@@ -7819,7 +8199,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "9122a306f5ce344a7ce298155ddc1a4936dd85428d69b2f2ffe41f5ed58939f2",
+          "hash": "0be904e8f7cfe084c368ac7158c37b25d80d3d5cacb1ad7da0861059d9b5bb66",
           "importNames": [
             {
               "form": "import",
@@ -8226,7 +8606,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "d9ddd0384b7ffff0f8bf45350575bf022f7e7116825a748e247a028222ad255b",
+          "hash": "ea94dd4f05d339328bdf86d0e0aaa8c9fa0b77fe0186fa9468e17337fff2fb9f",
           "importNames": [
             {
               "form": "import",
@@ -8274,7 +8654,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "4c16270440ffda461c5dae07aba1f86f34abf520a42cbeb508d9a12de2ef7a27",
+          "hash": "e9dacaa03b72f30202ae50ecaa5b79778c773fc5da7efcf82879319d33f614e4",
           "importNames": [
             {
               "form": "import",
@@ -11419,14 +11799,17 @@
           "dir": "",
           "job": "lockfile-sync",
           "programs": [
-            "1",
             "cd",
+            "chmod",
+            "cp",
             "echo",
             "grep",
+            "ln",
             "mkdir",
             "node",
             "npm",
             "rm",
+            "tar",
             "wc"
           ],
           "step": "Install the tarball and run the binary (no Ollama, no API key)"
@@ -11644,6 +12027,10 @@
         },
         {
           "job": "lockfile-sync",
+          "path": "package-lock.json"
+        },
+        {
+          "job": "lockfile-sync",
           "path": "package.json"
         },
         {
@@ -11671,12 +12058,12 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 93
+          "files": 94
         },
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 102
+          "files": 104
         }
       ],
       "readers": [
@@ -11827,6 +12214,13 @@
           "via": "scripts/sync-doc-versions.mjs → vitest vitest.config.ts"
         },
         {
+          "job": "verify",
+          "matched": true,
+          "path": "tests/colabProvider.test.ts",
+          "runKind": "executes",
+          "via": "scripts/sync-doc-versions.mjs → vitest vitest.config.ts"
+        },
+        {
           "directory": true,
           "job": "verify",
           "matched": true,
@@ -11874,6 +12268,13 @@
           "job": "verify",
           "matched": true,
           "path": "tests/evals/",
+          "runKind": "executes",
+          "via": "scripts/sync-doc-versions.mjs → vitest vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "tests/fuzz.test.ts",
           "runKind": "executes",
           "via": "scripts/sync-doc-versions.mjs → vitest vitest.config.ts"
         },
@@ -12091,7 +12492,7 @@
           "via": "docker build Dockerfile"
         }
       ],
-      "runsCount": 50,
+      "runsCount": 52,
       "secrets": [
         "OLLAMA_CLOUD"
       ],
@@ -12109,7 +12510,7 @@
       "tests": [
         {
           "config": "vitest.config.ts",
-          "files": 99,
+          "files": 101,
           "job": "verify",
           "runner": "vitest",
           "step": "Run tests",
@@ -12131,7 +12532,7 @@
         },
         {
           "config": "vitest.config.ts",
-          "files": 99,
+          "files": 101,
           "job": "verify",
           "runner": "vitest",
           "step": "Doc markers in sync (sync-docs:check)",
@@ -12245,7 +12646,11 @@
           "branches": [
             "main"
           ],
-          "event": "push"
+          "event": "push",
+          "paths-ignore": [
+            "**/*.md",
+            "LICENSE"
+          ]
         },
         {
           "cron": "0 9 * * 0",
@@ -12412,7 +12817,9 @@
         }
       ],
       "name": "Doc Drift",
-      "permissions": [],
+      "permissions": [
+        "contents:read"
+      ],
       "pushes": false,
       "reach": [
         {
@@ -12428,7 +12835,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 102
+          "files": 104
         },
         {
           "boundary": "src",
@@ -12437,7 +12844,7 @@
             "file": "src/cloudCheck.ts",
             "from": "tests/cloudCheck.test.ts"
           },
-          "files": 91
+          "files": 92
         }
       ],
       "readers": [],
@@ -12498,6 +12905,13 @@
           "via": "scripts/sync-doc-versions.mjs → vitest vitest.config.ts"
         },
         {
+          "job": "drift",
+          "matched": true,
+          "path": "tests/colabProvider.test.ts",
+          "runKind": "executes",
+          "via": "scripts/sync-doc-versions.mjs → vitest vitest.config.ts"
+        },
+        {
           "directory": true,
           "job": "drift",
           "matched": true,
@@ -12545,6 +12959,13 @@
           "job": "drift",
           "matched": true,
           "path": "tests/evals/",
+          "runKind": "executes",
+          "via": "scripts/sync-doc-versions.mjs → vitest vitest.config.ts"
+        },
+        {
+          "job": "drift",
+          "matched": true,
+          "path": "tests/fuzz.test.ts",
           "runKind": "executes",
           "via": "scripts/sync-doc-versions.mjs → vitest vitest.config.ts"
         },
@@ -12755,7 +13176,7 @@
           "via": "scripts/sync-doc-versions.mjs → vitest vitest.config.ts"
         }
       ],
-      "runsCount": 45,
+      "runsCount": 47,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -12771,7 +13192,7 @@
       "tests": [
         {
           "config": "vitest.config.ts",
-          "files": 99,
+          "files": 101,
           "job": "drift",
           "runner": "vitest",
           "step": "Check doc version/count markers (sync-docs:check)",
@@ -13032,12 +13453,12 @@
           "dir": "",
           "job": "npm",
           "programs": [
-            "cd",
             "echo",
-            "mkdir",
-            "npm"
+            "node",
+            "npm",
+            "sed"
           ],
-          "step": "Install npm >=11.5 for OIDC trusted publishing"
+          "step": "Strip _authToken & verify npm >=11.5 for OIDC trusted publishing"
         },
         {
           "dir": "",
@@ -13076,7 +13497,7 @@
             "echo",
             "gh"
           ],
-          "step": "Create GitHub release"
+          "step": "Create & seal GitHub release (draft-first immutable)"
         }
       ],
       "elsewhere": [],
@@ -13135,13 +13556,13 @@
             {
               "ranges": [
                 {
-                  "from": "22",
-                  "range": ">=22.0.0 <23.0.0-0"
+                  "from": "24",
+                  "range": ">=24.0.0 <25.0.0-0"
                 }
               ],
               "step": "1",
               "uses": "actions/setup-node",
-              "version": "22"
+              "version": "24"
             }
           ]
         },
@@ -13190,12 +13611,12 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 93
+          "files": 94
         },
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 102
+          "files": 104
         }
       ],
       "readers": [],
@@ -13280,6 +13701,13 @@
           "via": "vitest vitest.config.ts"
         },
         {
+          "job": "npm",
+          "matched": true,
+          "path": "tests/colabProvider.test.ts",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
           "directory": true,
           "job": "npm",
           "matched": true,
@@ -13327,6 +13755,13 @@
           "job": "npm",
           "matched": true,
           "path": "tests/evals/",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "job": "npm",
+          "matched": true,
+          "path": "tests/fuzz.test.ts",
           "runKind": "executes",
           "via": "vitest vitest.config.ts"
         },
@@ -13544,7 +13979,7 @@
           "via": "docker build Dockerfile"
         }
       ],
-      "runsCount": 47,
+      "runsCount": 49,
       "secrets": [
         "GITHUB_TOKEN"
       ],
@@ -13562,7 +13997,7 @@
       "tests": [
         {
           "config": "vitest.config.ts",
-          "files": 99,
+          "files": 101,
           "job": "npm",
           "runner": "vitest",
           "step": "Verify (typecheck + build + test)",
@@ -13596,6 +14031,75 @@
       "checksCount": 0,
       "commands": [],
       "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "47 13 * * 0",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
       "file": "package.json",
       "kind": "command",
       "landings": [],
@@ -13607,7 +14111,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 92
+          "files": 93
         }
       ],
       "readers": [],
@@ -13650,7 +14154,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 92
+          "files": 93
         }
       ],
       "readers": [],
@@ -13703,8 +14207,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "98934282e2deed30b1f30ecb225962d24081a686",
-    "tracked": 354
+    "commit": "dac4df6f01c1f9e5dd1ee354d8a5ada75b29c48d",
+    "tracked": 358
   },
   "landings": [
     {
@@ -13950,6 +14454,16 @@
         }
       ],
       "target": "hermes.config.example.yaml",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/workflows/ci.yml",
+          "confidence": "config"
+        }
+      ],
+      "target": "package-lock.json",
       "writers": []
     },
     {
@@ -14259,7 +14773,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "2.10.2"
+      "version": "2.10.4"
     },
     {
       "name": "site",
@@ -14272,6 +14786,16 @@
   ],
   "overlaps": [],
   "packageDependencies": [
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "@mcptoolshop/colab-compute",
+      "purl": "pkg:npm/%40mcptoolshop/colab-compute",
+      "range": "^0.1.0",
+      "version": "0.1.0",
+      "versionFrom": "package-lock.json"
+    },
     {
       "field": "dependencies",
       "kind": "registry",
@@ -14298,8 +14822,8 @@
       "manifest": "package.json",
       "name": "@types/node",
       "purl": "pkg:npm/%40types/node",
-      "range": "^22.19.17",
-      "version": "22.19.17",
+      "range": "^26.6.11",
+      "version": "26.6.11",
       "versionFrom": "package-lock.json"
     },
     {
@@ -14316,10 +14840,20 @@
       "field": "devDependencies",
       "kind": "registry",
       "manifest": "package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
       "name": "typescript",
       "purl": "pkg:npm/typescript",
-      "range": "^6.0.3",
-      "version": "6.0.3",
+      "range": "^7.0.2",
+      "version": "7.0.2",
       "versionFrom": "package-lock.json"
     },
     {
@@ -14338,8 +14872,8 @@
       "manifest": "site/package.json",
       "name": "@astrojs/starlight",
       "purl": "pkg:npm/%40astrojs/starlight",
-      "range": "^0.41.3",
-      "version": "0.41.3",
+      "range": "^0.43.2",
+      "version": "0.43.2",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -14348,8 +14882,8 @@
       "manifest": "site/package.json",
       "name": "@mcptoolshop/site-theme",
       "purl": "pkg:npm/%40mcptoolshop/site-theme",
-      "range": "^2.1.0",
-      "version": "2.1.0",
+      "range": "^2.2.0",
+      "version": "2.2.0",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -14358,8 +14892,8 @@
       "manifest": "site/package.json",
       "name": "@tailwindcss/vite",
       "purl": "pkg:npm/%40tailwindcss/vite",
-      "range": "^4.2.0",
-      "version": "4.3.2",
+      "range": "^4.3.5",
+      "version": "4.3.5",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -14368,8 +14902,8 @@
       "manifest": "site/package.json",
       "name": "astro",
       "purl": "pkg:npm/astro",
-      "range": "^7.4.12",
-      "version": "7.4.12",
+      "range": "^7.4.13",
+      "version": "7.4.14",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -14379,7 +14913,7 @@
       "name": "tailwindcss",
       "purl": "pkg:npm/tailwindcss",
       "range": "^4.2.0",
-      "version": "4.3.2",
+      "version": "4.3.5",
       "versionFrom": "site/package-lock.json"
     }
   ],
@@ -14394,11 +14928,11 @@
       "name": "ollama-intern-mcp",
       "purl": "pkg:npm/ollama-intern-mcp",
       "repository": "https://github.com/mcp-tool-shop-org/ollama-intern-mcp",
-      "version": "2.10.2"
+      "version": "2.10.4"
     }
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 102,
+  "testFiles": 104,
   "unassigned": []
 }
