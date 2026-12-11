@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.11.0] - 2026-12-11
+
+### Added
+- **Google Colab Compute Units provider (`INTERN_PROVIDER=colab`, [#120](https://github.com/mcp-tool-shop-org/ollama-intern-mcp/pull/120)):** Integrates `@mcptoolshop/colab-compute@^0.1.0` as an opt-in backend defaulting to `T4` (16 GB VRAM) with `auto` (`T4,L4`) and comma capacity fallback chains (`L4,T4`), optional **`2× T4` horizontal task sharding** (`INTERN_COLAB_WORKERS=2`, auto-degrading cleanly on `HTTP 412`/`503`), zero-billing startup/`doctor` probes, and guaranteed VM teardown on `SIGINT`/`SIGTERM`.
+- **`colab-t4` hardware profile:** Auto-selected when `INTERN_PROVIDER=colab` and `INTERN_PROFILE` is unset (`qwen3:8b` instant/workhorse, `qwen3:14b` deep, `nomic-embed-text` embed, `prewarm: []` so Colab Compute Units are never billed until the first tool call).
+
 ## [2.10.4] - 2026-12-08
 
 ### Security
