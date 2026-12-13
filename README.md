@@ -478,6 +478,27 @@ Every call is logged as one NDJSON line to `~/.ollama-intern/log.ndjson`. Filter
 
 ---
 
+## Progressive Multi-Server Discovery (`@mcptoolshop/tool-compass` v2.6+)
+
+When running `ollama-intern-mcp` (44 tools) alongside `@mcptoolshop/repo-knowledge` (30 tools), `@mcptoolshop/polyglot-mcp`, or creative studio servers (`@storyboard-os/mcp`, `@world-forge/mcp`, `@mcptoolshop/voice-soundboard-mcp`, `@mcptoolshop/sensor-humor`, `@mcptoolshop/ai-jam-sessions`), route through [`@mcptoolshop/tool-compass`](https://github.com/mcp-tool-shop-org/tool-compass) (`v2.6.0+`) to collapse ~80–160+ tools into 13 progressive semantic gateway tools with 2-hop schema inlining:
+
+```bash
+# Engineering Dev Bench preset (intern + repo-knowledge + polyglot-mcp)
+npx ollama-intern-mcp compass > compass_config.json
+
+# Intel AI Boost NPU embedder (npu-serve at 127.0.0.1:11491 — keeps GPU VRAM dedicated to hermes3/qwen3)
+npx ollama-intern-mcp compass --embedder npu --profile dev-rtx5080 > compass_config.json
+
+# Solo mode (collapse ollama-intern-mcp's 44 tools alone) or full 8-server studio preset
+npx ollama-intern-mcp compass --mode solo > compass_config.json
+npx ollama-intern-mcp compass --mode full-studio > compass_config.json
+
+# Print a paste-ready MCP client snippet (claude | antigravity | cursor | vscode)
+npx ollama-intern-mcp compass --client claude --config-path ./compass_config.json
+```
+
+---
+
 ## Hardware profiles
 
 | Profile | Instant | Workhorse | Deep | Embed |

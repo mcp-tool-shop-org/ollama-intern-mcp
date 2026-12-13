@@ -1,26 +1,24 @@
 # ollama-intern-mcp: how it works
 
-Mapped at 2026-12-11 from commit dac4df6 by Atlas 1.28.0.
+Mapped at 2026-12-13 from commit 1861535 by Atlas 1.28.0.
 
 ## What this is
 
-11 parts, mostly TypeScript (201 files), JavaScript (10), CSS (2), Python (2) and Astro (1). Work enters through 9 doors; CI and Doc Drift each reach 4 parts, and CI is followed because it comes first by name. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run ollama-intern-mcp. People import ollama-intern-mcp.
+11 parts, mostly TypeScript (203 files), JavaScript (10), CSS (2), Python (2) and Astro (1). Work enters through 9 doors; CI and Doc Drift each reach 4 parts, and CI is followed because it comes first by name. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run ollama-intern-mcp. People import ollama-intern-mcp.
 
-## What changed since 2026-12-05 (9893428)
+## What changed since 2026-12-11 (dac4df6)
 
-- CI now also runs tests/colabProvider.test.ts and tests/fuzz.test.ts.
-- CodeQL's push trigger now also names `**/*.md` and `LICENSE`.
-- Doc Drift now also runs tests/colabProvider.test.ts and tests/fuzz.test.ts.
-- And 2 more changes to doors.
-- package-lock.json is now read by .github/workflows/ci.yml.
-- In src/index.ts, `main` gained a step, `loadColabConfig`, before `detectEnvOverrides`.
-- 4 files added and 27 changed content, across 5 parts.
+- CI now also runs tests/compass.test.ts.
+- Doc Drift now also runs tests/compass.test.ts.
+- Release now also runs tests/compass.test.ts.
+- src/compass.ts is now read by tests/compass.test.ts.
+- 2 files added and 8 changed content, across 4 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push to main touching 19 paths; or by hand. Runs scripts/gen-tool-docs.mjs, scripts/sync-doc-versions.mjs, src/index.ts and 101 more; builds src/; packs hermes.config.example.yaml, package-lock.json, package.json and 1 more into an image. When run by hand with run_generate true, it also runs scripts/cloud-smoke-generate.mjs.
-2. **Doc Drift.** On a pull request touching 12 paths; on a push to main touching 12 paths; or by hand. Runs scripts/sync-doc-versions.mjs, tests/cli.test.ts, tests/cloudCheck.test.ts and 99 more; checks HANDOFF.md, README.md and SHIP_GATE.md.
-3. **Release.** When a tag matching `v*.*.*` is pushed; or by hand. Runs src/index.ts, tests/cli.test.ts, tests/cloudCheck.test.ts and 99 more; builds src/; packs hermes.config.example.yaml, package-lock.json, package.json and 1 more into an image.
+1. **CI.** On a pull request; on a push to main touching 19 paths; or by hand. Runs scripts/gen-tool-docs.mjs, scripts/sync-doc-versions.mjs, src/index.ts and 102 more; builds src/; packs hermes.config.example.yaml, package-lock.json, package.json and 1 more into an image. When run by hand with run_generate true, it also runs scripts/cloud-smoke-generate.mjs.
+2. **Doc Drift.** On a pull request touching 12 paths; on a push to main touching 12 paths; or by hand. Runs scripts/sync-doc-versions.mjs, tests/cli.test.ts, tests/cloudCheck.test.ts and 100 more; checks HANDOFF.md, README.md and SHIP_GATE.md.
+3. **Release.** When a tag matching `v*.*.*` is pushed; or by hand. Runs src/index.ts, tests/cli.test.ts, tests/cloudCheck.test.ts and 100 more; builds src/; packs hermes.config.example.yaml, package-lock.json, package.json and 1 more into an image.
 4. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 5. **CodeQL.** On a pull request to main; on a push to main except when only **/*.md or LICENSE change; on a schedule (`0 9 * * 0`), Sunday at 09:00 UTC; or by hand. Runs no file this map can see.
 6. **Dependency Review.** On a pull request to main; or by hand. Runs no file this map can see.
@@ -30,7 +28,7 @@ Mapped at 2026-12-11 from commit dac4df6 by Atlas 1.28.0.
 
 ## What happens through CI
 
-1. The workflow runs scripts/gen-tool-docs.mjs and scripts/sync-doc-versions.mjs in scripts, src/index.ts in src, and 101 files in tests; it builds src/ in src; it packs 4 files in the repository root into an image.
+1. The workflow runs scripts/gen-tool-docs.mjs and scripts/sync-doc-versions.mjs in scripts, src/index.ts in src, and 102 files in tests; it builds src/ in src; it packs 4 files in the repository root into an image.
    1. Inside src/index.ts, `main` does, in order: `loadProfile`, `loadCloudConfig`, `loadColabConfig`, `detectEnvOverrides`, `ollama.ts` (3 steps), `timestamp` and `runPrewarm`.
    2. **`runPrewarm`** runs, in order: `resolveTier`, `resolveNumCtx` and `timestamp`.
 2. When run by hand with run_generate true, it also runs scripts/cloud-smoke-generate.mjs.
@@ -43,9 +41,9 @@ Mapped at 2026-12-11 from commit dac4df6 by Atlas 1.28.0.
 
 ## The other doors
 
-**Doc Drift** runs scripts/sync-doc-versions.mjs, tests/cli.test.ts, tests/cloudCheck.test.ts and 99 more, checks HANDOFF.md, README.md and SHIP_GATE.md, and reaches src.
+**Doc Drift** runs scripts/sync-doc-versions.mjs, tests/cli.test.ts, tests/cloudCheck.test.ts and 100 more, checks HANDOFF.md, README.md and SHIP_GATE.md, and reaches src.
 
-**Release** runs src/index.ts, tests/cli.test.ts, tests/cloudCheck.test.ts and 99 more, builds src/, packs hermes.config.example.yaml, package-lock.json, package.json and 1 more into an image, creates a GitHub release on a tag push, and publishes to npm and a container image (on a run by hand, only with dry_run false).
+**Release** runs src/index.ts, tests/cli.test.ts, tests/cloudCheck.test.ts and 100 more, builds src/, packs hermes.config.example.yaml, package-lock.json, package.json and 1 more into an image, creates a GitHub release on a tag push, and publishes to npm and a container image (on a run by hand, only with dry_run false).
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
 

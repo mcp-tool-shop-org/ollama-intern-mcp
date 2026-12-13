@@ -16,6 +16,36 @@ import { copyFile } from "node:fs/promises";
 import { dirname, join, resolve as resolvePath } from "node:path";
 
 import { VERSION } from "./version.js";
+import { runCompassCliArgs } from "./compass.js";
+export {
+  buildInternCompassClientConfig,
+  buildInternCompassConfig,
+  COMPASS_CLIENTS,
+  COMPASS_EMBEDDERS,
+  COMPASS_HELP_TEXT,
+  COMPASS_MODES,
+  COMPASS_RUNNERS,
+  CompassOptionError,
+  INTERN_COMPASS_BACKEND,
+  INTERN_COMPASS_KEYWORDS,
+  INTERN_PROFILES,
+  INTERN_PROVIDERS,
+  runCompassCliArgs,
+  STUDIO_SERVER_IDS,
+} from "./compass.js";
+export type {
+  BuildInternCompassClientOptions,
+  BuildInternCompassConfigOptions,
+  CompassClient,
+  CompassEmbedder,
+  CompassGatewayConfig,
+  CompassMode,
+  CompassRunner,
+  CompassStdioBackend,
+  InternCompassProfile,
+  InternCompassProvider,
+  StudioServerId,
+} from "./compass.js";
 import { loadProfile, loadCloudConfig } from "./profiles.js";
 import type { CloudConfig } from "./profiles.js";
 import {
@@ -946,6 +976,10 @@ async function runCli(argv: string[]): Promise<boolean> {
     process.exit(await runCliInit(args.slice(1)));
   }
 
+  if (first === "compass") {
+    process.exit(runCliCompass(args.slice(1)));
+  }
+
   // Unknown verb — exit 1 with the help pointer so a typo never silently
   // becomes a hung stdio handshake. Future verbs (e.g. `intern logs`)
   // land in the switch above before this fall-through fires.
@@ -985,6 +1019,9 @@ function printHelp(): void {
     `  init             Scaffold hermes.config.yaml in the current directory.`,
     `                   --claude prints a paste-ready Claude Code .mcp.json fragment`,
     `                   (nothing written) with the optional cloud lines + standby note.`,
+    `  compass          Print a Tool Compass (v2.6+) progressive MCP gateway manifest`,
+    `                   (dev-bench, solo, creative-worlds, full-studio; --embedder npu`,
+    `                   on 127.0.0.1:11491) or --client snippet to stdout (nothing written).`,
     `  --version, -V    Print package version and exit.`,
     `  --help, -h       Print this help and exit.`,
     ``,
@@ -1479,6 +1516,18 @@ if (isInvokedAsScript()) {
     });
 }
 
+function runCliCompass(flags: string[] = []): number {
+  const res = runCompassCliArgs(flags);
+  if (res.action === "error") {
+    // eslint-disable-next-line no-console
+    console.error(res.message);
+    return res.exitCode;
+  }
+  // eslint-disable-next-line no-console
+  console.log(res.message);
+  return 0;
+}
+
 // Test seam — export the CLI helpers so tests can verify dispatcher
 // behavior without spawning child processes. Production code paths
 // (the script entry above) continue to call them directly.
@@ -1487,4 +1536,5 @@ export const __cliInternals = {
   printHelp,
   runCliDoctor,
   runCliInit,
+  runCliCompass,
 };
