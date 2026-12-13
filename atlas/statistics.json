@@ -166,7 +166,7 @@
       "confidence": "full",
       "highWater": null,
       "name": "src",
-      "qualifyingSourceCommits": 64,
+      "qualifyingSourceCommits": 65,
       "rebaseline": null
     },
     {
@@ -186,7 +186,7 @@
       "confidence": "full",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 63,
+      "qualifyingSourceCommits": 64,
       "rebaseline": null
     }
   ],
@@ -239,8 +239,8 @@
         "path": ".github/workflows/pages.yml"
       },
       {
-        "commits": 12,
-        "lines": 111,
+        "commits": 11,
+        "lines": 105,
         "path": ".github/workflows/release.yml"
       },
       {
@@ -274,8 +274,8 @@
         "path": "Dockerfile"
       },
       {
-        "commits": 25,
-        "lines": 132,
+        "commits": 26,
+        "lines": 138,
         "path": "HANDOFF.md"
       },
       {
@@ -304,8 +304,8 @@
         "path": "README.ja.md"
       },
       {
-        "commits": 16,
-        "lines": 223,
+        "commits": 17,
+        "lines": 244,
         "path": "README.md"
       },
       {
@@ -329,13 +329,13 @@
         "path": "SECURITY.md"
       },
       {
-        "commits": 26,
-        "lines": 88,
+        "commits": 27,
+        "lines": 90,
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 14,
-        "lines": 897,
+        "commits": 15,
+        "lines": 927,
         "path": "atlas/README.md"
       },
       {
@@ -344,18 +344,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 14,
-        "lines": 4991,
+        "commits": 15,
+        "lines": 5079,
         "path": "atlas/page.json"
       },
       {
-        "commits": 14,
-        "lines": 14865,
+        "commits": 15,
+        "lines": 14975,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 14,
-        "lines": 46262,
+        "commits": 15,
+        "lines": 46587,
         "path": "atlas/structure.json"
       },
       {
@@ -424,8 +424,8 @@
         "path": "site/src/content/docs/handbook/envelope-and-tiers.md"
       },
       {
-        "commits": 1,
-        "lines": 3,
+        "commits": 2,
+        "lines": 13,
         "path": "site/src/content/docs/handbook/getting-started.md"
       },
       {
@@ -694,6 +694,11 @@
         "path": "src/colab.ts"
       },
       {
+        "commits": 1,
+        "lines": 747,
+        "path": "src/compass.ts"
+      },
+      {
         "commits": 2,
         "lines": 18,
         "path": "src/corpus/atomicWrite.ts"
@@ -804,8 +809,8 @@
         "path": "src/guardrails/timeouts.ts"
       },
       {
-        "commits": 22,
-        "lines": 1347,
+        "commits": 23,
+        "lines": 1397,
         "path": "src/index.ts"
       },
       {
@@ -1097,6 +1102,11 @@
         "commits": 1,
         "lines": 494,
         "path": "tests/colabProvider.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 287,
+        "path": "tests/compass.test.ts"
       },
       {
         "commits": 3,
@@ -1419,9 +1429,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-13T20:52:04.647Z",
+  "generatedAt": "2026-12-13T21:22:43.496Z",
   "generatedFrom": {
-    "commit": "1861535e682099257c8f5ec8f8bab3cf969fd4e8"
+    "commit": "74265d094bc93301491fb51fa7e301dbb82e1540"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1435,57 +1445,57 @@
     {
       "a": ".github/workflows/pages.yml",
       "b": ".github/workflows/release.yml",
-      "either": 10,
+      "either": 9,
       "shared": 5,
-      "strength": 0.5
+      "strength": 0.555556
     },
     {
       "a": "HANDOFF.md",
       "b": "SHIP_GATE.md",
-      "either": 23,
-      "shared": 22,
-      "strength": 0.956522
+      "either": 24,
+      "shared": 23,
+      "strength": 0.958333
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 10,
-      "shared": 10,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 10,
-      "shared": 10,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 10,
-      "shared": 10,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 10,
-      "shared": 10,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 10,
-      "shared": 10,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 10,
-      "shared": 10,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     },
     {
@@ -1534,7 +1544,7 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-11T08:40:24-05:00",
+    "headDate": "2026-12-13T16:22:00-05:00",
     "inScopeFiles": 365,
     "pinnedStart": null,
     "priorFloor": "fallen",
@@ -1543,7 +1553,7 @@
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-14T13:40:24.000Z",
+    "since": "2026-06-16T21:22:00.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

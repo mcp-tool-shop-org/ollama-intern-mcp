@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.12.0] - 2026-12-13
+
+### Added
+- **Tool Compass `v2.6.0+` progressive MCP gateway & client snippet CLI (`ollama-intern-mcp compass`, [#122](https://github.com/mcp-tool-shop-org/ollama-intern-mcp/pull/122)):** Pure in-memory gateway and client manifest builders (`src/compass.ts`) collapsing `ollama-intern-mcp`'s 44 tools (and sibling `dev-bench`, `creative-worlds`, or `full-studio` servers) behind `@mcptoolshop/tool-compass`'s 13 semantic gateway tools with 2-hop schema inlining, `--profile`/`--provider`/`--colab-gpu` forwarding, and an Intel AI Boost NPU embedder profile (`--embedder npu` on `http://127.0.0.1:11491`) that leaves GPU VRAM dedicated to `hermes3:8b` / `qwen3`.
+
 ## [2.11.0] - 2026-12-11
 
 ### Added

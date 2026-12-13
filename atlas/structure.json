@@ -369,7 +369,7 @@
           "path": ".npmignore"
         },
         {
-          "hash": "39f12d0f31264889069db5b8d3e8d41a1a5c6088821839840ff739d185f45cfd",
+          "hash": "212b089ddabcfa7ab6456687fd19014774c41d0f40044d57bc105ba61f13d117",
           "path": "CHANGELOG.md"
         },
         {
@@ -381,7 +381,7 @@
           "path": "Dockerfile"
         },
         {
-          "hash": "3bf02e05362670052317dfb9a55bde99b00dc26f089bf5ebfb56039b3b410788",
+          "hash": "0458c3c49eab2ea1d7f8290cd4848e2f31231bfa61a083b77f32dab5eb8fee06",
           "path": "HANDOFF.md"
         },
         {
@@ -433,7 +433,7 @@
           "path": "SECURITY.md"
         },
         {
-          "hash": "1e863a42682b313b614f0c8634570466b61c8efde4bba7d2d83ebf91339d6faa",
+          "hash": "d05acbbfe7a77f0c0f31a1777ada50be661031220fa77991f58abb9867c803e2",
           "path": "SHIP_GATE.md"
         },
         {
@@ -445,11 +445,11 @@
           "path": "hermes.config.example.yaml"
         },
         {
-          "hash": "f04bad169351ac251483b5e4bfedc3e7901fa560ac38f7e6a714d8a3e8067949",
+          "hash": "90edebb1ae06b2272bd01cdfe6dd77cce0528bee889fc3d46852e8be9f8e0c2a",
           "path": "package-lock.json"
         },
         {
-          "hash": "8e25d151e45371d67d226a5a1c67b6ee1abb78fc376c64bfe2af6f90df6b929c",
+          "hash": "692b37a93a8c08da54d83d6a4e371e284a5f96f27fd16f213736a3b6788f5988",
           "path": "package.json"
         },
         {
@@ -14376,7 +14376,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "1861535e682099257c8f5ec8f8bab3cf969fd4e8",
+    "commit": "74265d094bc93301491fb51fa7e301dbb82e1540",
     "tracked": 360
   },
   "landings": [
@@ -14954,7 +14954,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "2.11.0"
+      "version": "2.12.0"
     },
     {
       "name": "site",
@@ -15109,7 +15109,7 @@
       "name": "ollama-intern-mcp",
       "purl": "pkg:npm/ollama-intern-mcp",
       "repository": "https://github.com/mcp-tool-shop-org/ollama-intern-mcp",
-      "version": "2.11.0"
+      "version": "2.12.0"
     }
   ],
   "submodules": [],
