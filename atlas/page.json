@@ -49,69 +49,56 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 4,
+      "added": 2,
       "assigned": 0,
-      "changed": 27,
+      "changed": 8,
       "moved": 0,
-      "parts": 5,
+      "parts": 4,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "door",
-        "sentence": "CI now also runs tests/colabProvider.test.ts and tests/fuzz.test.ts.",
+        "sentence": "CI now also runs tests/compass.test.ts.",
         "subjects": [
           ".github/workflows/ci.yml",
-          "tests/colabProvider.test.ts",
-          "tests/fuzz.test.ts"
+          "tests/compass.test.ts"
         ]
       },
       {
         "kind": "door",
-        "sentence": "CodeQL's push trigger now also names `**/*.md` and `LICENSE`.",
-        "subjects": [
-          ".github/workflows/codeql.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Doc Drift now also runs tests/colabProvider.test.ts and tests/fuzz.test.ts.",
+        "sentence": "Doc Drift now also runs tests/compass.test.ts.",
         "subjects": [
           ".github/workflows/doc-drift.yml",
-          "tests/colabProvider.test.ts",
-          "tests/fuzz.test.ts"
+          "tests/compass.test.ts"
         ]
       },
       {
         "kind": "door",
-        "sentence": "And 2 more changes to doors.",
-        "subjects": []
+        "sentence": "Release now also runs tests/compass.test.ts.",
+        "subjects": [
+          ".github/workflows/release.yml",
+          "tests/compass.test.ts"
+        ]
       },
       {
         "kind": "landing",
-        "sentence": "package-lock.json is now read by .github/workflows/ci.yml.",
+        "sentence": "src/compass.ts is now read by tests/compass.test.ts.",
         "subjects": [
-          "package-lock.json",
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "sequence",
-        "sentence": "In src/index.ts, `main` gained a step, `loadColabConfig`, before `detectEnvOverrides`.",
-        "subjects": [
-          "src/index.ts"
+          "src/compass.ts",
+          "tests/compass.test.ts"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "4 files added and 27 changed content, across 5 parts.",
+        "sentence": "2 files added and 8 changed content, across 4 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "98934282e2deed30b1f30ecb225962d24081a686",
-      "generatedAt": "2026-12-05T19:59:14.502Z"
+      "commit": "dac4df6f01c1f9e5dd1ee354d8a5ada75b29c48d",
+      "generatedAt": "2026-12-11T13:15:51.313Z"
     },
     "unchanged": false
   },
@@ -168,9 +155,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 1,
-  "commit": "dac4df6f01c1f9e5dd1ee354d8a5ada75b29c48d",
+  "commit": "1861535e682099257c8f5ec8f8bab3cf969fd4e8",
   "defaultBranch": "main",
-  "derived": "11 parts, mostly TypeScript (201 files), JavaScript (10), CSS (2), Python (2) and Astro (1). Work enters through 9 doors; CI and Doc Drift each reach 4 parts, and CI is followed because it comes first by name. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run ollama-intern-mcp. People import ollama-intern-mcp.",
+  "derived": "11 parts, mostly TypeScript (203 files), JavaScript (10), CSS (2), Python (2) and Astro (1). Work enters through 9 doors; CI and Doc Drift each reach 4 parts, and CI is followed because it comes first by name. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run ollama-intern-mcp. People import ollama-intern-mcp.",
   "doors": [
     {
       "builds": [
@@ -218,12 +205,12 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 94
+          "files": 95
         },
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 104
+          "files": 105
         }
       ],
       "runs": [
@@ -236,6 +223,7 @@
         "tests/cloudConfig.test.ts",
         "tests/cloudEscalation.test.ts",
         "tests/colabProvider.test.ts",
+        "tests/compass.test.ts",
         "tests/corpus/",
         "tests/coverage.test.ts",
         "tests/doctorCloud.test.ts",
@@ -274,8 +262,8 @@
         "tests/tools/",
         "tests/version.test.ts"
       ],
-      "runsCount": 46,
-      "runsMore": 101,
+      "runsCount": 47,
+      "runsMore": 102,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -313,12 +301,12 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 104
+          "files": 105
         },
         {
           "boundary": "src",
           "depth": 1,
-          "files": 92
+          "files": 95
         }
       ],
       "runs": [
@@ -329,6 +317,7 @@
         "tests/cloudConfig.test.ts",
         "tests/cloudEscalation.test.ts",
         "tests/colabProvider.test.ts",
+        "tests/compass.test.ts",
         "tests/corpus/",
         "tests/coverage.test.ts",
         "tests/doctorCloud.test.ts",
@@ -367,8 +356,8 @@
         "tests/tools/",
         "tests/version.test.ts"
       ],
-      "runsCount": 44,
-      "runsMore": 99,
+      "runsCount": 45,
+      "runsMore": 100,
       "sends": [],
       "stages": [],
       "triggers": [
@@ -404,12 +393,12 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 94
+          "files": 95
         },
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 104
+          "files": 105
         }
       ],
       "runs": [
@@ -420,6 +409,7 @@
         "tests/cloudConfig.test.ts",
         "tests/cloudEscalation.test.ts",
         "tests/colabProvider.test.ts",
+        "tests/compass.test.ts",
         "tests/corpus/",
         "tests/coverage.test.ts",
         "tests/doctorCloud.test.ts",
@@ -458,8 +448,8 @@
         "tests/tools/",
         "tests/version.test.ts"
       ],
-      "runsCount": 44,
-      "runsMore": 99,
+      "runsCount": 45,
+      "runsMore": 100,
       "sends": [
         "creates a GitHub release on a tag push",
         "publishes to npm and a container image (on a run by hand, only with dry_run false)"
@@ -584,7 +574,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 93
+          "files": 94
         }
       ],
       "runs": [
@@ -610,7 +600,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 93
+          "files": 94
         }
       ],
       "runs": [
@@ -648,7 +638,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-11T13:15:51.313Z",
+  "generatedAt": "2026-12-13T20:52:04.647Z",
   "limits": [
     "1 import could not be resolved: `scripts/gen-tool-docs.mjs` imports a path built at run time.",
     "3 writes and 9 reads use paths built at run time and are not named here.",
@@ -791,13 +781,13 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 104,
+  "testFiles": 105,
   "testedBy": {
     "bench": 0,
     "examples": 0,
     "scripts": 1,
     "smoke": 1,
-    "src": 100
+    "src": 101
   },
   "testedCodeParts": 5,
   "unnamedWrites": 3,

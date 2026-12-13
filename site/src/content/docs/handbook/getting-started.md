@@ -71,6 +71,16 @@ Same block, written to:
 - macOS — `~/Library/Application Support/Claude/claude_desktop_config.json`
 - Windows — `%APPDATA%\Claude\claude_desktop_config.json`
 
+### Multi-server setups (`@mcptoolshop/tool-compass` v2.6+)
+
+When combining `ollama-intern-mcp` with `@mcptoolshop/repo-knowledge` (30 tools), `@mcptoolshop/polyglot-mcp`, or creative studio servers, generate a [`@mcptoolshop/tool-compass`](https://github.com/mcp-tool-shop-org/tool-compass) progressive semantic gateway config (collapsing ~80+ tools down to 13 gateway tools with 2-hop schema inlining, plus an optional `--embedder npu` profile on `http://127.0.0.1:11491` so embeddings don't compete for GPU VRAM):
+
+```bash
+npx ollama-intern-mcp compass > compass_config.json
+npx ollama-intern-mcp compass --embedder npu --profile dev-rtx5080 > compass_config.json
+npx ollama-intern-mcp compass --client claude --config-path ./compass_config.json
+```
+
 ## 4. Pull the tier models
 
 The default `dev-rtx5080` profile collapses all three work tiers (Instant / Workhorse / Deep) onto `hermes3:8b`, plus `nomic-embed-text` for the Embed tier. One pull covers everything:

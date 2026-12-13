@@ -369,7 +369,7 @@
           "path": ".npmignore"
         },
         {
-          "hash": "b91a4d446d85be176953c9b291f3f30f08d2cc4288bb1851c762213d6be09411",
+          "hash": "39f12d0f31264889069db5b8d3e8d41a1a5c6088821839840ff739d185f45cfd",
           "path": "CHANGELOG.md"
         },
         {
@@ -381,7 +381,7 @@
           "path": "Dockerfile"
         },
         {
-          "hash": "14421ef83e69806e4d232a04cac249ebca077530dc2cf516673f4d048aa7a3f9",
+          "hash": "3bf02e05362670052317dfb9a55bde99b00dc26f089bf5ebfb56039b3b410788",
           "path": "HANDOFF.md"
         },
         {
@@ -409,7 +409,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "d1bccf0527daf70a404c0ccf6c2a50c675dc176409dd83afd99788b20ea5f71f",
+          "hash": "a1416f420d289c444a2d90a552c1d13e631fbc4deedd56fe12a018e148823936",
           "path": "README.md"
         },
         {
@@ -433,7 +433,7 @@
           "path": "SECURITY.md"
         },
         {
-          "hash": "65bf5a6e4518fd2f181d2d060dd4231c38350e951ff8a613fefa1014562f307f",
+          "hash": "1e863a42682b313b614f0c8634570466b61c8efde4bba7d2d83ebf91339d6faa",
           "path": "SHIP_GATE.md"
         },
         {
@@ -445,11 +445,11 @@
           "path": "hermes.config.example.yaml"
         },
         {
-          "hash": "585f34c2ae4cd6d136d42747a972f4f254fb67db013048b22a8e1926d77e82a5",
+          "hash": "f04bad169351ac251483b5e4bfedc3e7901fa560ac38f7e6a714d8a3e8067949",
           "path": "package-lock.json"
         },
         {
-          "hash": "ee68d0cdeedf1682984200b4e513237aab0a2f623c15149eafc70c1938c8a44b",
+          "hash": "8e25d151e45371d67d226a5a1c67b6ee1abb78fc376c64bfe2af6f90df6b929c",
           "path": "package.json"
         },
         {
@@ -825,7 +825,7 @@
           "path": "site/src/content/docs/handbook/error-codes.md"
         },
         {
-          "hash": "9966c5d63a1a3874ed22857e3b404ff4383b6486b76d4eb48d40cc3d29e62d32",
+          "hash": "5332d5f465e42655c325e18c7d68f51dedc9205de35cface93bcfe41ea828bdb",
           "path": "site/src/content/docs/handbook/getting-started.md"
         },
         {
@@ -1629,6 +1629,87 @@
             }
           ],
           "path": "src/colab.ts"
+        },
+        {
+          "exports": [
+            "buildInternCompassClientConfig",
+            "buildInternCompassConfig",
+            "runCompassCliArgs"
+          ],
+          "failurePaths": [
+            {
+              "in": "buildInternCompassConfig",
+              "kind": "throw",
+              "line": 386
+            },
+            {
+              "in": "buildInternCompassConfig",
+              "kind": "throw",
+              "line": 393
+            },
+            {
+              "in": "buildInternCompassConfig",
+              "kind": "throw",
+              "line": 402
+            },
+            {
+              "in": "buildInternCompassConfig",
+              "kind": "throw",
+              "line": 411
+            },
+            {
+              "in": "buildInternCompassConfig",
+              "kind": "throw",
+              "line": 422
+            },
+            {
+              "in": "buildInternCompassConfig",
+              "kind": "throw",
+              "line": 431
+            },
+            {
+              "in": "buildInternCompassConfig",
+              "kind": "throw",
+              "line": 438
+            },
+            {
+              "in": "buildInternCompassClientConfig",
+              "kind": "throw",
+              "line": 524
+            },
+            {
+              "in": "buildInternCompassClientConfig",
+              "kind": "throw",
+              "line": 531
+            },
+            {
+              "in": "takeValue",
+              "kind": "throw",
+              "line": 639
+            },
+            {
+              "in": "runCompassCliArgs",
+              "kind": "throw",
+              "line": 676
+            },
+            {
+              "in": "runCompassCliArgs",
+              "kind": "throw",
+              "line": 703
+            },
+            {
+              "in": "runCompassCliArgs",
+              "kind": "catch",
+              "line": 737
+            },
+            {
+              "in": "runCompassCliArgs",
+              "kind": "throw",
+              "line": 745
+            }
+          ],
+          "hash": "8786cc32d55d8616831749b8e74fb9102d29b2dd44efb19c2aad45a1b250a611",
+          "path": "src/compass.ts"
         },
         {
           "exports": [
@@ -2494,26 +2575,6 @@
             {
               "in": "main",
               "kind": "catch",
-              "line": 591
-            },
-            {
-              "in": "main",
-              "kind": "throw",
-              "line": 597
-            },
-            {
-              "in": "main",
-              "kind": "catch",
-              "line": 609
-            },
-            {
-              "in": "main",
-              "kind": "throw",
-              "line": 615
-            },
-            {
-              "in": "main",
-              "kind": "catch",
               "line": 621
             },
             {
@@ -2522,52 +2583,72 @@
               "line": 627
             },
             {
+              "in": "main",
+              "kind": "catch",
+              "line": 639
+            },
+            {
+              "in": "main",
+              "kind": "throw",
+              "line": 645
+            },
+            {
+              "in": "main",
+              "kind": "catch",
+              "line": 651
+            },
+            {
+              "in": "main",
+              "kind": "throw",
+              "line": 657
+            },
+            {
               "in": "shutdown",
               "kind": "catch",
-              "line": 841
+              "line": 871
             },
             {
               "in": "runCliDoctor",
               "kind": "catch",
-              "line": 1103
+              "line": 1140
             },
             {
               "in": "runCliDoctor",
               "kind": "throw",
-              "line": 1109
+              "line": 1146
             },
             {
               "in": "runCliDoctor",
               "kind": "catch",
-              "line": 1123
+              "line": 1160
             },
             {
               "in": "runCliDoctor",
               "kind": "throw",
-              "line": 1129
+              "line": 1166
             },
             {
               "in": "runCliDoctor",
               "kind": "catch",
-              "line": 1136
+              "line": 1173
             },
             {
               "in": "runCliDoctor",
               "kind": "throw",
-              "line": 1142
+              "line": 1179
             },
             {
               "in": "runCliInit",
               "kind": "catch",
-              "line": 1429
+              "line": 1466
             },
             {
               "in": "isInvokedAsScript",
               "kind": "catch",
-              "line": 1461
+              "line": 1498
             }
           ],
-          "hash": "16717bcb5f933091e75353f1586706efa19b577eb5ba876b7d9e6659d4f4c633",
+          "hash": "11dbe2bed7afaa3167cfa14818d2e3d3cfcb80cc9481320dfd934de3ab18f408",
           "importNames": [
             {
               "form": "import",
@@ -2597,6 +2678,7 @@
           "importsFiles": [
             "src/cloudCheck.ts",
             "src/colab.ts",
+            "src/compass.ts",
             "src/errors.ts",
             "src/format.ts",
             "src/observability.ts",
@@ -2661,56 +2743,56 @@
             {
               "calls": [
                 {
-                  "line": 590,
+                  "line": 620,
                   "name": "loadProfile",
                   "target": {
                     "file": "src/profiles.ts"
                   }
                 },
                 {
-                  "line": 608,
+                  "line": 638,
                   "name": "loadCloudConfig",
                   "target": {
                     "file": "src/profiles.ts"
                   }
                 },
                 {
-                  "line": 620,
+                  "line": 650,
                   "name": "loadColabConfig",
                   "target": {
                     "file": "src/colab.ts"
                   }
                 },
                 {
-                  "line": 709,
+                  "line": 739,
                   "name": "detectEnvOverrides",
                   "target": {
                     "file": "src/profiles.ts"
                   }
                 },
                 {
-                  "line": 719,
+                  "line": 749,
                   "name": "setClientLogger",
                   "target": {
                     "file": "src/ollama.ts"
                   }
                 },
                 {
-                  "line": 720,
+                  "line": 750,
                   "name": "setClientProfileName",
                   "target": {
                     "file": "src/ollama.ts"
                   }
                 },
                 {
-                  "line": 730,
+                  "line": 760,
                   "name": "normalizeOllamaHost",
                   "target": {
                     "file": "src/ollama.ts"
                   }
                 },
                 {
-                  "line": 741,
+                  "line": 771,
                   "name": "timestamp",
                   "target": {
                     "file": "src/observability.ts"
@@ -2740,7 +2822,7 @@
                       }
                     }
                   ],
-                  "line": 785,
+                  "line": 815,
                   "name": "runPrewarm",
                   "target": {
                     "file": "src/prewarm.ts"
@@ -2755,7 +2837,7 @@
             {
               "calls": [
                 {
-                  "line": 928,
+                  "line": 958,
                   "name": "VERSION",
                   "passed": true,
                   "target": {
@@ -2763,7 +2845,7 @@
                   }
                 },
                 {
-                  "line": 1102,
+                  "line": 1139,
                   "name": "loadProfile",
                   "target": {
                     "file": "src/profiles.ts"
@@ -2771,7 +2853,7 @@
                   "via": "runCliDoctor"
                 },
                 {
-                  "line": 1122,
+                  "line": 1159,
                   "name": "loadCloudConfig",
                   "target": {
                     "file": "src/profiles.ts"
@@ -2779,7 +2861,7 @@
                   "via": "runCliDoctor"
                 },
                 {
-                  "line": 1135,
+                  "line": 1172,
                   "name": "loadColabConfig",
                   "target": {
                     "file": "src/colab.ts"
@@ -2787,7 +2869,7 @@
                   "via": "runCliDoctor"
                 },
                 {
-                  "line": 1158,
+                  "line": 1195,
                   "name": "handleDoctor",
                   "target": {
                     "file": "src/tools/doctor.ts"
@@ -2795,7 +2877,7 @@
                   "via": "runCliDoctor"
                 },
                 {
-                  "line": 1178,
+                  "line": 1215,
                   "name": "runCloudCheck",
                   "target": {
                     "file": "src/cloudCheck.ts"
@@ -2803,7 +2885,7 @@
                   "via": "runCliDoctor"
                 },
                 {
-                  "line": 1212,
+                  "line": 1249,
                   "name": "shouldGate",
                   "target": {
                     "file": "src/cloudCheck.ts"
@@ -2811,7 +2893,7 @@
                   "via": "runCliDoctor"
                 },
                 {
-                  "line": 1296,
+                  "line": 1333,
                   "name": "formatCloudCheck",
                   "target": {
                     "file": "src/cloudCheck.ts"
@@ -2819,7 +2901,7 @@
                   "via": "runCliDoctor"
                 },
                 {
-                  "line": 1314,
+                  "line": 1351,
                   "name": "formatBytes",
                   "target": {
                     "file": "src/format.ts"
@@ -2827,13 +2909,21 @@
                   "via": "runCliDoctor"
                 },
                 {
-                  "line": 1317,
+                  "line": 1354,
                   "name": "LOG_STATS_MAX_BYTES",
                   "passed": true,
                   "target": {
                     "file": "src/tools/logRead.ts"
                   },
                   "via": "runCliDoctor"
+                },
+                {
+                  "line": 1520,
+                  "name": "runCompassCliArgs",
+                  "target": {
+                    "file": "src/compass.ts"
+                  },
+                  "via": "runCliCompass"
                 }
               ],
               "exported": false,
@@ -2844,63 +2934,63 @@
             {
               "calls": [
                 {
-                  "line": 1102,
+                  "line": 1139,
                   "name": "loadProfile",
                   "target": {
                     "file": "src/profiles.ts"
                   }
                 },
                 {
-                  "line": 1122,
+                  "line": 1159,
                   "name": "loadCloudConfig",
                   "target": {
                     "file": "src/profiles.ts"
                   }
                 },
                 {
-                  "line": 1135,
+                  "line": 1172,
                   "name": "loadColabConfig",
                   "target": {
                     "file": "src/colab.ts"
                   }
                 },
                 {
-                  "line": 1158,
+                  "line": 1195,
                   "name": "handleDoctor",
                   "target": {
                     "file": "src/tools/doctor.ts"
                   }
                 },
                 {
-                  "line": 1178,
+                  "line": 1215,
                   "name": "runCloudCheck",
                   "target": {
                     "file": "src/cloudCheck.ts"
                   }
                 },
                 {
-                  "line": 1212,
+                  "line": 1249,
                   "name": "shouldGate",
                   "target": {
                     "file": "src/cloudCheck.ts"
                   }
                 },
                 {
-                  "line": 1296,
+                  "line": 1333,
                   "name": "formatCloudCheck",
                   "target": {
                     "file": "src/cloudCheck.ts"
                   }
                 },
                 {
-                  "line": 1314,
+                  "line": 1351,
                   "name": "formatBytes",
                   "target": {
                     "file": "src/format.ts"
                   }
                 },
                 {
-                  "line": 1317,
+                  "line": 1354,
                   "name": "LOG_STATS_MAX_BYTES",
                   "passed": true,
                   "target": {
@@ -2912,6 +3002,21 @@
               "invokedAtTopLevel": false,
               "isDefaultExport": false,
               "name": "runCliDoctor"
+            },
+            {
+              "calls": [
+                {
+                  "line": 1520,
+                  "name": "runCompassCliArgs",
+                  "target": {
+                    "file": "src/compass.ts"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "runCliCompass"
             }
           ]
         },
@@ -6793,7 +6898,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 100,
+      "testedBy": 101,
       "unresolvedSites": 0
     },
     {
@@ -7124,6 +7229,49 @@
             }
           ],
           "path": "tests/colabProvider.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "f05fd2c03aca2f204984299fcf8dc3ee86e8cc2b48ec327bf15f9826f3254b7f",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "src/index.ts"
+          ],
+          "names": [
+            "src/compass.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "tests/compass.test.ts",
+          "spawns": [
+            "src/index.ts"
+          ],
           "testFramework": "vitest"
         },
         {
@@ -12058,12 +12206,12 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 94
+          "files": 95
         },
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 104
+          "files": 105
         }
       ],
       "readers": [
@@ -12217,6 +12365,13 @@
           "job": "verify",
           "matched": true,
           "path": "tests/colabProvider.test.ts",
+          "runKind": "executes",
+          "via": "scripts/sync-doc-versions.mjs → vitest vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "tests/compass.test.ts",
           "runKind": "executes",
           "via": "scripts/sync-doc-versions.mjs → vitest vitest.config.ts"
         },
@@ -12492,7 +12647,7 @@
           "via": "docker build Dockerfile"
         }
       ],
-      "runsCount": 52,
+      "runsCount": 53,
       "secrets": [
         "OLLAMA_CLOUD"
       ],
@@ -12510,7 +12665,7 @@
       "tests": [
         {
           "config": "vitest.config.ts",
-          "files": 101,
+          "files": 102,
           "job": "verify",
           "runner": "vitest",
           "step": "Run tests",
@@ -12532,7 +12687,7 @@
         },
         {
           "config": "vitest.config.ts",
-          "files": 101,
+          "files": 102,
           "job": "verify",
           "runner": "vitest",
           "step": "Doc markers in sync (sync-docs:check)",
@@ -12835,7 +12990,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 104
+          "files": 105
         },
         {
           "boundary": "src",
@@ -12844,7 +12999,7 @@
             "file": "src/cloudCheck.ts",
             "from": "tests/cloudCheck.test.ts"
           },
-          "files": 92
+          "files": 95
         }
       ],
       "readers": [],
@@ -12908,6 +13063,13 @@
           "job": "drift",
           "matched": true,
           "path": "tests/colabProvider.test.ts",
+          "runKind": "executes",
+          "via": "scripts/sync-doc-versions.mjs → vitest vitest.config.ts"
+        },
+        {
+          "job": "drift",
+          "matched": true,
+          "path": "tests/compass.test.ts",
           "runKind": "executes",
           "via": "scripts/sync-doc-versions.mjs → vitest vitest.config.ts"
         },
@@ -13176,7 +13338,7 @@
           "via": "scripts/sync-doc-versions.mjs → vitest vitest.config.ts"
         }
       ],
-      "runsCount": 47,
+      "runsCount": 48,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -13192,7 +13354,7 @@
       "tests": [
         {
           "config": "vitest.config.ts",
-          "files": 101,
+          "files": 102,
           "job": "drift",
           "runner": "vitest",
           "step": "Check doc version/count markers (sync-docs:check)",
@@ -13611,12 +13773,12 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 94
+          "files": 95
         },
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 104
+          "files": 105
         }
       ],
       "readers": [],
@@ -13704,6 +13866,13 @@
           "job": "npm",
           "matched": true,
           "path": "tests/colabProvider.test.ts",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "job": "npm",
+          "matched": true,
+          "path": "tests/compass.test.ts",
           "runKind": "executes",
           "via": "vitest vitest.config.ts"
         },
@@ -13979,7 +14148,7 @@
           "via": "docker build Dockerfile"
         }
       ],
-      "runsCount": 49,
+      "runsCount": 50,
       "secrets": [
         "GITHUB_TOKEN"
       ],
@@ -13997,7 +14166,7 @@
       "tests": [
         {
           "config": "vitest.config.ts",
-          "files": 101,
+          "files": 102,
           "job": "npm",
           "runner": "vitest",
           "step": "Verify (typecheck + build + test)",
@@ -14111,7 +14280,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 93
+          "files": 94
         }
       ],
       "readers": [],
@@ -14154,7 +14323,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 93
+          "files": 94
         }
       ],
       "readers": [],
@@ -14207,8 +14376,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "dac4df6f01c1f9e5dd1ee354d8a5ada75b29c48d",
-    "tracked": 358
+    "commit": "1861535e682099257c8f5ec8f8bab3cf969fd4e8",
+    "tracked": 360
   },
   "landings": [
     {
@@ -14660,6 +14829,18 @@
     {
       "readers": [
         {
+          "by": "tests/compass.test.ts",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "src/compass.ts",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "scripts/gen-tool-docs.mjs",
           "call": "readFileSync",
           "confidence": "ast"
@@ -14773,7 +14954,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "2.10.4"
+      "version": "2.11.0"
     },
     {
       "name": "site",
@@ -14928,11 +15109,11 @@
       "name": "ollama-intern-mcp",
       "purl": "pkg:npm/ollama-intern-mcp",
       "repository": "https://github.com/mcp-tool-shop-org/ollama-intern-mcp",
-      "version": "2.10.4"
+      "version": "2.11.0"
     }
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 104,
+  "testFiles": 105,
   "unassigned": []
 }
