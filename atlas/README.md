@@ -1,18 +1,14 @@
 # ollama-intern-mcp: how it works
 
-Mapped at 2026-12-13 from commit 1861535 by Atlas 1.28.0.
+Mapped at 2026-12-13 from commit 74265d0 by Atlas 1.28.0.
 
 ## What this is
 
 11 parts, mostly TypeScript (203 files), JavaScript (10), CSS (2), Python (2) and Astro (1). Work enters through 9 doors; CI and Doc Drift each reach 4 parts, and CI is followed because it comes first by name. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run ollama-intern-mcp. People import ollama-intern-mcp.
 
-## What changed since 2026-12-11 (dac4df6)
+## What changed since 2026-12-13 (1861535)
 
-- CI now also runs tests/compass.test.ts.
-- Doc Drift now also runs tests/compass.test.ts.
-- Release now also runs tests/compass.test.ts.
-- src/compass.ts is now read by tests/compass.test.ts.
-- 2 files added and 8 changed content, across 4 parts.
+Nothing structural changed since 2026-12-13; 5 files changed content.
 
 ## What comes in
 

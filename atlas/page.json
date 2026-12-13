@@ -49,58 +49,26 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 2,
+      "added": 0,
       "assigned": 0,
-      "changed": 8,
+      "changed": 5,
       "moved": 0,
-      "parts": 4,
+      "parts": 1,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI now also runs tests/compass.test.ts.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "tests/compass.test.ts"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Doc Drift now also runs tests/compass.test.ts.",
-        "subjects": [
-          ".github/workflows/doc-drift.yml",
-          "tests/compass.test.ts"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Release now also runs tests/compass.test.ts.",
-        "subjects": [
-          ".github/workflows/release.yml",
-          "tests/compass.test.ts"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "src/compass.ts is now read by tests/compass.test.ts.",
-        "subjects": [
-          "src/compass.ts",
-          "tests/compass.test.ts"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "2 files added and 8 changed content, across 4 parts.",
+        "sentence": "Nothing structural changed since 2026-12-13; 5 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "dac4df6f01c1f9e5dd1ee354d8a5ada75b29c48d",
-      "generatedAt": "2026-12-11T13:15:51.313Z"
+      "commit": "1861535e682099257c8f5ec8f8bab3cf969fd4e8",
+      "generatedAt": "2026-12-13T20:52:04.647Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [
     {
@@ -155,7 +123,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 1,
-  "commit": "1861535e682099257c8f5ec8f8bab3cf969fd4e8",
+  "commit": "74265d094bc93301491fb51fa7e301dbb82e1540",
   "defaultBranch": "main",
   "derived": "11 parts, mostly TypeScript (203 files), JavaScript (10), CSS (2), Python (2) and Astro (1). Work enters through 9 doors; CI and Doc Drift each reach 4 parts, and CI is followed because it comes first by name. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run ollama-intern-mcp. People import ollama-intern-mcp.",
   "doors": [
@@ -638,7 +606,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-13T20:52:04.647Z",
+  "generatedAt": "2026-12-13T21:22:43.496Z",
   "limits": [
     "1 import could not be resolved: `scripts/gen-tool-docs.mjs` imports a path built at run time.",
     "3 writes and 9 reads use paths built at run time and are not named here.",
