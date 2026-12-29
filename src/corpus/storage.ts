@@ -8,7 +8,7 @@
  * Claude — search handlers strip them before returning.
  */
 
-import { readFile, readdir, realpath, stat } from "node:fs/promises";
+import { open, readdir, realpath, stat } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
@@ -201,42 +201,52 @@ function invalidateCorpusCacheForPath(path: string): void {
 export async function loadCorpus(name: string): Promise<CorpusFile | null> {
   assertValidCorpusName(name);
   const path = corpusPath(name);
+  let resolvedPath: string;
+  try {
+    resolvedPath = await realpath(path);
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === "ENOENT") {
+      invalidateCorpusCacheForPath(path);
+      return null;
+    }
+    throw err;
+  }
+  const canonicalPath = canonicalFsPath(resolvedPath);
+
+  let fh;
+  try {
+    fh = await open(resolvedPath, "r");
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === "ENOENT") {
+      invalidateCorpusCacheForPath(path);
+      invalidateCorpusCacheForPath(canonicalPath);
+      return null;
+    }
+    throw err;
+  }
+
   let st;
+  let raw: string;
   try {
-    st = await stat(path);
-  } catch (err) {
-    if ((err as NodeJS.ErrnoException).code === "ENOENT") {
-      invalidateCorpusCacheForPath(path);
-      return null;
+    st = await fh.stat();
+    const existing = corpusCache.get(canonicalPath);
+    if (existing && existing.mtimeMs === st.mtimeMs && existing.size === st.size) {
+      // Refresh LRU order.
+      corpusCache.delete(canonicalPath);
+      corpusCache.set(canonicalPath, existing);
+      corpusCacheHits += 1;
+      return existing.corpus;
     }
-    throw err;
-  }
-  let canonicalPath: string;
-  try {
-    canonicalPath = canonicalFsPath(await realpath(path));
-  } catch (err) {
-    if ((err as NodeJS.ErrnoException).code === "ENOENT") {
-      invalidateCorpusCacheForPath(path);
-      return null;
+    if (existing) {
+      corpusCache.delete(canonicalPath);
+      corpusCacheInvalidations += 1;
     }
-    throw err;
-  }
+    corpusCacheMisses += 1;
 
-  const existing = corpusCache.get(canonicalPath);
-  if (existing && existing.mtimeMs === st.mtimeMs && existing.size === st.size) {
-    // Refresh LRU order.
-    corpusCache.delete(canonicalPath);
-    corpusCache.set(canonicalPath, existing);
-    corpusCacheHits += 1;
-    return existing.corpus;
+    raw = await fh.readFile("utf8");
+  } finally {
+    await fh.close();
   }
-  if (existing) {
-    corpusCache.delete(canonicalPath);
-    corpusCacheInvalidations += 1;
-  }
-  corpusCacheMisses += 1;
-
-  const raw = await readFile(path, "utf8");
   let parsed: Partial<CorpusFile> & { schema_version?: number };
   try {
     parsed = JSON.parse(raw) as Partial<CorpusFile> & { schema_version?: number };
