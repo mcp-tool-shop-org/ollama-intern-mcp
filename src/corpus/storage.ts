@@ -19,6 +19,7 @@ import { atomicWriteFile } from "./atomicWrite.js";
 import { withCorpusLock } from "./lock.js";
 import { canonicalCorpusKey, canonicalFsPath } from "./identity.js";
 import type { LexicalIndex } from "./lexical.js";
+import type { NormalizedVectorIndex } from "../embedMath.js";
 
 export const CORPUS_SCHEMA_VERSION = 2;
 /**
@@ -125,6 +126,7 @@ interface CorpusCacheEntry {
   size: number;
   corpus: CorpusFile;
   lexicalIndex: LexicalIndex | null;
+  vectorIndex: NormalizedVectorIndex | null;
 }
 
 const corpusCache = new Map<string, CorpusCacheEntry>();
@@ -188,6 +190,26 @@ export function setCachedLexicalIndex(corpus: CorpusFile, index: LexicalIndex): 
   const entry = cachedCorpusEntries.get(corpus);
   if (entry) {
     entry.lexicalIndex = index;
+  }
+}
+
+/**
+ * Return the lazily cached pre-normalized Float32Array vector matrix attached
+ * to an immutable corpus snapshot returned by {@link loadCorpus}, or null if
+ * `corpus` is not a cached snapshot.
+ */
+export function getCachedVectorIndex(corpus: CorpusFile): NormalizedVectorIndex | null {
+  return cachedCorpusEntries.get(corpus)?.vectorIndex ?? null;
+}
+
+/**
+ * Attach a freshly built pre-normalized Float32Array vector matrix to the cache
+ * entry owning `corpus`. No-op when `corpus` is not an immutable cached snapshot.
+ */
+export function setCachedVectorIndex(corpus: CorpusFile, index: NormalizedVectorIndex): void {
+  const entry = cachedCorpusEntries.get(corpus);
+  if (entry) {
+    entry.vectorIndex = index;
   }
 }
 
@@ -285,6 +307,7 @@ export async function loadCorpus(name: string): Promise<CorpusFile | null> {
     size: st.size,
     corpus: validated,
     lexicalIndex: null,
+    vectorIndex: null,
   };
   corpusCache.set(canonicalPath, entry);
   cachedCorpusEntries.set(validated, entry);

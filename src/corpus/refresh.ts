@@ -35,10 +35,33 @@ import { resolve } from "node:path";
 import type { OllamaClient } from "../ollama.js";
 import { InternError } from "../errors.js";
 import { loadCorpus } from "./storage.js";
-import { loadManifest, saveManifest, getAllowedRootsAsync } from "./manifest.js";
-import { indexCorpus, sha256File } from "./indexer.js";
+import { loadManifest, getAllowedRootsAsync } from "./manifest.js";
+import { indexCorpus, sha256File, type PrefetchedFileInfo } from "./indexer.js";
 import { withCorpusLock } from "./lock.js";
 import { canonicalFsPath, parentDirMissing } from "./identity.js";
+
+const REFRESH_SCAN_CONCURRENCY = 16;
+
+async function mapWithConcurrency<T, R>(
+  items: readonly T[],
+  limit: number,
+  fn: (item: T) => Promise<R>,
+): Promise<R[]> {
+  const results = new Array<R>(items.length);
+  let nextIdx = 0;
+  const workers = Array.from(
+    { length: Math.min(Math.max(1, limit), items.length) },
+    async () => {
+      while (true) {
+        const idx = nextIdx++;
+        if (idx >= items.length) return;
+        results[idx] = await fn(items[idx]);
+      }
+    },
+  );
+  await Promise.all(workers);
+  return results;
+}
 
 export interface RefreshReport {
   name: string;
@@ -188,35 +211,59 @@ async function refreshCorpusUnlocked(params: RefreshParams): Promise<RefreshRepo
     }
   }
 
-  // Classify every manifest path.
+  // Classify every manifest path (single bounded-concurrency read/hash pass).
+  // Retain file content ONLY for added/changed files; unchanged files pass
+  // just { hash, mtime, contentLength } into indexCorpus so it never re-hashes
+  // them or buffers unchanged file bodies in memory.
   const manifestAbs = manifest.paths.map((p) => resolve(p));
   const allowedRoots = await getAllowedRootsAsync();
-  const classifications: PathClassification[] = [];
-  for (const absPath of manifestAbs) {
-    let hash: string;
-    try {
-      hash = (await sha256FileWithEnoentRetry(absPath, allowedRoots)).hash;
-    } catch (err) {
-      // H5: distinguish a genuinely-absent file from a transient read error.
-      // Brief ENOENT is retried (editor atomic-save window). Remaining ENOENT
-      // is "missing" only when the parent directory still exists. Parent-dir
-      // ENOENT (unmounted volume / missing share) is "unreadable": chunks and
-      // intent survive. Any OTHER failure stays "unreadable" as before.
-      const code = (err as NodeJS.ErrnoException).code;
-      const klass =
-        code === "ENOENT" && !(await parentDirMissing(absPath)) ? "missing" : "unreadable";
-      classifications.push({ path: absPath, klass, file_hash: null });
-      continue;
-    }
-    const prior = priorHashByPath.get(canonicalFsPath(absPath));
-    if (prior === undefined) {
-      classifications.push({ path: absPath, klass: "added", file_hash: hash });
-    } else if (prior === hash) {
-      classifications.push({ path: absPath, klass: "unchanged", file_hash: hash });
-    } else {
-      classifications.push({ path: absPath, klass: "changed", file_hash: hash });
-    }
-  }
+  const prefetchedFiles = new Map<string, PrefetchedFileInfo>();
+  const classifications: PathClassification[] = await mapWithConcurrency(
+    manifestAbs,
+    REFRESH_SCAN_CONCURRENCY,
+    async (absPath): Promise<PathClassification> => {
+      let info: { hash: string; mtime: string; content: string };
+      try {
+        info = await sha256FileWithEnoentRetry(absPath, allowedRoots);
+      } catch (err) {
+        // H5: distinguish a genuinely-absent file from a transient read error.
+        // Brief ENOENT is retried (editor atomic-save window). Remaining ENOENT
+        // is "missing" only when the parent directory still exists. Parent-dir
+        // ENOENT (unmounted volume / missing share) is "unreadable": chunks and
+        // intent survive. Any OTHER failure stays "unreadable" as before.
+        const code = (err as NodeJS.ErrnoException).code;
+        const klass =
+          code === "ENOENT" && !(await parentDirMissing(absPath)) ? "missing" : "unreadable";
+        return { path: absPath, klass, file_hash: null };
+      }
+      const key = canonicalFsPath(absPath);
+      const prior = priorHashByPath.get(key);
+      if (prior === undefined) {
+        prefetchedFiles.set(key, {
+          hash: info.hash,
+          mtime: info.mtime,
+          contentLength: info.content.length,
+          content: info.content,
+        });
+        return { path: absPath, klass: "added", file_hash: info.hash };
+      }
+      if (prior === info.hash) {
+        prefetchedFiles.set(key, {
+          hash: info.hash,
+          mtime: info.mtime,
+          contentLength: info.content.length,
+        });
+        return { path: absPath, klass: "unchanged", file_hash: info.hash };
+      }
+      prefetchedFiles.set(key, {
+        hash: info.hash,
+        mtime: info.mtime,
+        contentLength: info.content.length,
+        content: info.content,
+      });
+      return { path: absPath, klass: "changed", file_hash: info.hash };
+    },
+  );
 
   // Paths that were in the corpus but not in the manifest → explicit delete.
   const manifestAbsSet = new Set(manifestAbs.map(canonicalFsPath));
@@ -313,6 +360,10 @@ async function refreshCorpusUnlocked(params: RefreshParams): Promise<RefreshRepo
   ];
 
   // Already hold the corpus lock; indexCorpus re-enters the same key.
+  // Pass pre-validated hashes/contents and preloaded corpus/manifest so
+  // indexCorpus does not double-hash unchanged files or reload/re-validate
+  // the manifest multiple times. indexCorpus also preserves
+  // embed_model_resolved on pure reuse and stamps updated_at/completed_at.
   const indexReport = await indexCorpus({
     name: params.name,
     paths: livePaths,
@@ -320,6 +371,9 @@ async function refreshCorpusUnlocked(params: RefreshParams): Promise<RefreshRepo
     chunk_chars: manifest.chunk_chars,
     chunk_overlap: manifest.chunk_overlap,
     client: params.client,
+    prefetchedFiles,
+    preloadedCorpus: existing,
+    preloadedManifest: manifest,
   });
 
   // Dropped chunks = prior chunks that didn't survive. Since reused chunks
@@ -347,24 +401,6 @@ async function refreshCorpusUnlocked(params: RefreshParams): Promise<RefreshRepo
     priorResolved !== null && currentResolved !== null && priorResolved !== currentResolved
       ? { prior: priorResolved, current: currentResolved }
       : undefined;
-
-  // Note: indexCorpusUnlocked already rewrote the manifest (the indexer
-  // owns manifest writes end-to-end, including failed_paths, completed_at,
-  // and within-refresh drift). We only re-save here to preserve:
-  //   - the embed_model_resolved anchor from BEFORE this run if nothing
-  //     embedded (pure reuse), so the drift anchor isn't lost;
-  //   - our own updated_at bump in the no-retry shape (the indexer already
-  //     sets updated_at too, but being explicit here keeps the contract
-  //     obvious).
-  // The indexer's write is authoritative for everything else, so we
-  // re-load the just-written manifest, apply only the prior-preservation,
-  // and write back.
-  const latestManifest = (await loadManifest(params.name)) ?? manifest;
-  await saveManifest({
-    ...latestManifest,
-    embed_model_resolved: currentResolved ?? priorResolved,
-    updated_at: new Date().toISOString(),
-  });
 
   // Retry accounting: which of the retryExtraPaths actually succeeded
   // (hash now present in the refreshed corpus) and which failed again

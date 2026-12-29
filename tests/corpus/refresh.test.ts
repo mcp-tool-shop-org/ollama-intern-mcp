@@ -9,12 +9,14 @@
  *     zero disk writes to the manifest)
  */
 
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { mkdtemp, rm, writeFile, readFile, unlink, mkdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
+import * as indexerMod from "../../src/corpus/indexer.js";
+import * as manifestMod from "../../src/corpus/manifest.js";
 import { indexCorpus } from "../../src/corpus/indexer.js";
 import { refreshCorpus } from "../../src/corpus/refresh.js";
 import { loadCorpus } from "../../src/corpus/storage.js";
@@ -582,5 +584,36 @@ describe("refreshCorpus — all-ENOENT must not empty corpus+manifest", () => {
     expect(corpusAfter.chunks.length).toBeGreaterThan(0);
     expect(corpusAfter.chunks.length).toBe(corpusBefore.chunks.length);
     void threw;
+  });
+});
+
+describe("refreshCorpus — single-pass hashing & single manifest load", () => {
+  it("hashes unchanged files once and loads the manifest once during a 1-file edit refresh", async () => {
+    const paths: string[] = [];
+    for (let i = 0; i < 20; i++) {
+      paths.push(await writeSource(`doc-${i}.md`, `# Doc ${i}\nbody content ${i}`));
+    }
+    const client = new CountingEmbedMock();
+    await indexCorpus({ name: "singlepass", paths, model: MODEL, client });
+
+    // Edit only 1 file out of 20.
+    await writeFile(paths[5], "# Doc 5\nupdated body content 5", "utf8");
+
+    const hashSpy = vi.spyOn(indexerMod, "sha256File");
+    const manifestSpy = vi.spyOn(manifestMod, "loadManifest");
+    try {
+      const report = await refreshCorpus({ name: "singlepass", model: MODEL, client });
+      expect(report.no_op).toBe(false);
+      expect(report.changed).toEqual([paths[5]]);
+      expect(report.unchanged).toHaveLength(19);
+      expect(report.reused_chunks).toBe(19);
+      expect(report.reembedded_chunks).toBe(1);
+      // Each of the 20 files hashed exactly ONCE (not 40x), and manifest loaded ONCE (not 4x).
+      expect(hashSpy).toHaveBeenCalledTimes(20);
+      expect(manifestSpy).toHaveBeenCalledTimes(1);
+    } finally {
+      hashSpy.mockRestore();
+      manifestSpy.mockRestore();
+    }
   });
 });

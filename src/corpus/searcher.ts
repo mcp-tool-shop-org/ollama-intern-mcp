@@ -29,7 +29,11 @@
  */
 
 import type { OllamaClient } from "../ollama.js";
-import { rankByCosine } from "../embedMath.js";
+import {
+  buildNormalizedVectors,
+  rankByCosine,
+  rankByPreNormalized,
+} from "../embedMath.js";
 import { InternError } from "../errors.js";
 import { embedWithTimeout } from "../guardrails/embedTimeout.js";
 import type { ChunkType } from "./chunker.js";
@@ -44,7 +48,9 @@ import {
 import { applyFactBoost, maxFactBoost, rrfFuse, rrfMaxScore, toRanked, type FusionList } from "./fusion.js";
 import {
   getCachedLexicalIndex,
+  getCachedVectorIndex,
   setCachedLexicalIndex,
+  setCachedVectorIndex,
   type CorpusChunk,
   type CorpusFile,
 } from "./storage.js";
@@ -227,10 +233,17 @@ async function scoreDense(
     throw new Error("Embed returned no vectors for query");
   }
   const queryVec = resp.embeddings[0];
-  const ranked = rankByCosine(
-    queryVec,
-    params.corpus.chunks.map((c: CorpusChunk) => ({ item: c, vec: c.vector })),
-  );
+  let vectorIndex = getCachedVectorIndex(params.corpus);
+  if (!vectorIndex) {
+    vectorIndex = buildNormalizedVectors(params.corpus.chunks.map((c: CorpusChunk) => c.vector));
+    setCachedVectorIndex(params.corpus, vectorIndex);
+  }
+  const ranked = vectorIndex.dims
+    ? rankByCosine(
+        queryVec,
+        params.corpus.chunks.map((c: CorpusChunk) => ({ item: c, vec: c.vector })),
+      )
+    : rankByPreNormalized(queryVec, vectorIndex, params.corpus.chunks);
   // Drop non-positive cosines — they carry no useful similarity signal
   // and would otherwise seed spurious ranks into RRF fusion.
   return ranked.filter((r) => r.score > 0).map((r) => ({ chunkId: r.item.id, score: r.score }));

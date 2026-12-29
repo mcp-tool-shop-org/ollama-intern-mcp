@@ -561,12 +561,19 @@ async function saveManifestUnlocked(manifest: CorpusManifest, lookupName: string
  * there is no manifest yet (first index) or it already lacks the marker. The
  * mutation's own final saveManifest (with completed_at) restores it on success.
  */
-export async function clearCompletedMarker(name: string): Promise<void> {
-  return withCorpusLock(name, () => clearCompletedMarkerUnlocked(name));
+export async function clearCompletedMarker(
+  name: string,
+  preloaded?: CorpusManifest | null,
+): Promise<void> {
+  return withCorpusLock(name, () => clearCompletedMarkerUnlocked(name, preloaded));
 }
 
-async function clearCompletedMarkerUnlocked(name: string): Promise<void> {
-  const prev = await loadManifest(name).catch(() => null);
+async function clearCompletedMarkerUnlocked(
+  name: string,
+  preloaded?: CorpusManifest | null,
+): Promise<void> {
+  const prev =
+    preloaded !== undefined ? preloaded : await loadManifest(name).catch(() => null);
   if (!prev || prev.completed_at === undefined) return;
   const dirty: CorpusManifest = { ...prev };
   delete dirty.completed_at;
