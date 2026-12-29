@@ -1,0 +1,15 @@
+---
+import '@astrojs/starlight/style/markdown.css';
+
+// Wraps Starlight markdown tables in keyboard-scrollable regions (WCAG 2.2 SC 2.1.1).
+// Adds tabindex="0", role="region", and a descriptive aria-label to every <table> wrapper
+// so keyboard-only users can focus and horizontally scroll wide tables.
+const html = await Astro.slots.render('default');
+let tableIndex = 0;
+const enhancedHtml = html.replace(/<table(\b[^>]*)>([\s\S]*?)<\/table>/gi, (match) => {
+  tableIndex += 1;
+  return `<div class="sl-table-scroll" tabindex="0" role="region" aria-label="Scrollable data table ${tableIndex}">${match}</div>`;
+});
+---
+
+<div class="sl-markdown-content" set:html={enhancedHtml} />
