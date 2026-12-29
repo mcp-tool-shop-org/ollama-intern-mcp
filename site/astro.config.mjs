@@ -3,6 +3,39 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import tailwindcss from '@tailwindcss/vite';
 
+/**
+ * Expressive Code plugin that makes every rendered <pre> block keyboard-focusable
+ * and exposed as a labeled scrollable region (WCAG 2.2 SC 2.1.1).
+ */
+function a11yScrollableCodePlugin() {
+  return {
+    name: 'a11y-scrollable-code',
+    hooks: {
+      postprocessRenderedBlock({ codeBlock, renderData }) {
+        const lang = codeBlock?.language ? ` (${codeBlock.language})` : '';
+        const label = codeBlock?.title
+          ? `Code block: ${codeBlock.title}`
+          : `Code block${lang}`;
+
+        const visit = (node) => {
+          if (!node || typeof node !== 'object') return;
+          if (node.type === 'element' && node.tagName === 'pre') {
+            node.properties = node.properties || {};
+            node.properties.tabIndex = 0;
+            node.properties.role = 'region';
+            node.properties.ariaLabel = label;
+          }
+          if (Array.isArray(node.children)) {
+            for (const child of node.children) visit(child);
+          }
+        };
+
+        visit(renderData?.blockAst);
+      },
+    },
+  };
+}
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://mcp-tool-shop-org.github.io',
@@ -43,6 +76,13 @@ export default defineConfig({
           items: [{ autogenerate: { directory: 'handbook' } }],
         },
       ],
+      components: {
+        MarkdownContent: './src/components/MarkdownContent.astro',
+        Search: './src/components/Search.astro',
+      },
+      expressiveCode: {
+        plugins: [a11yScrollableCodePlugin()],
+      },
       customCss: ['./src/styles/starlight-custom.css'],
     }),
   ],

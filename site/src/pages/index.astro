@@ -30,4 +30,55 @@ import { config } from '../site-config';
       {s.kind === 'api' && <ApiList apis={s.apis} />}
     </Section>
   ))}
+
+  <script>
+    // SC 2.1.1: Make overflowing code cards and table wrappers keyboard-focusable scrollable regions.
+    function getScrollLabel(el: HTMLElement, index: number): string {
+      const card = el.closest('[data-copy-card]');
+      const titleEl = card?.querySelector('h3, p.text-xs');
+      const title = titleEl?.textContent?.trim();
+      if (el.matches('div') && el.querySelector(':scope > table')) {
+        return title ? `Scrollable table: ${title}` : `Scrollable data table ${index}`;
+      }
+      return title ? `Scrollable code: ${title}` : `Scrollable code block ${index}`;
+    }
+
+    function syncScrollableRegions(): void {
+      const candidates = Array.from(
+        document.querySelectorAll<HTMLElement>(
+          'pre, [data-copy-card] p.overflow-x-auto, div:has(> table)'
+        )
+      );
+
+      let index = 0;
+      for (const el of candidates) {
+        index += 1;
+        const overflows = el.scrollWidth > el.clientWidth + 1;
+        if (overflows) {
+          if (el.getAttribute('tabindex') !== '0') el.setAttribute('tabindex', '0');
+          if (el.getAttribute('role') !== 'region') el.setAttribute('role', 'region');
+          if (!el.getAttribute('aria-label')) {
+            el.setAttribute('aria-label', getScrollLabel(el, index));
+          }
+          el.dataset.a11yScrollable = 'true';
+        } else if (el.dataset.a11yScrollable === 'true') {
+          el.removeAttribute('tabindex');
+          el.removeAttribute('role');
+          el.removeAttribute('aria-label');
+          delete el.dataset.a11yScrollable;
+        }
+      }
+    }
+
+    syncScrollableRegions();
+    const observer = new ResizeObserver(() => {
+      syncScrollableRegions();
+    });
+    for (const el of document.querySelectorAll<HTMLElement>(
+      'pre, [data-copy-card] p.overflow-x-auto, div:has(> table)'
+    )) {
+      observer.observe(el);
+    }
+    window.addEventListener('resize', syncScrollableRegions);
+  </script>
 </BaseLayout>
