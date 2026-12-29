@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.12.1] - 2026-12-29
+
+### Security
+- **Symlink-aware path containment & protected-path checks ([#128](https://github.com/mcp-tool-shop-org/ollama-intern-mcp/pull/128)):** Added `src/canonicalPath.ts` (`resolveCanonicalRealPath`, `isPathWithinRoot`) and hardened `batch_proof_check`, `protectedPaths.ts`, `artifactWrite.ts`, `artifactExportToPath.ts`, `export.ts`, and `scan.ts` so symlink targets cannot escape allowed roots or overwrite protected paths.
+- **Explicit write confirmation on `ollama_artifact_export_to_path` ([#128](https://github.com/mcp-tool-shop-org/ollama-intern-mcp/pull/128)):** Enforced `confirm_write: true` when writing to protected destinations, refused symlink destination overwrites, and refreshed the tool handbook page via `gen:tool-docs`.
+- **Dependency hygiene ([#127](https://github.com/mcp-tool-shop-org/ollama-intern-mcp/pull/127), [#128](https://github.com/mcp-tool-shop-org/ollama-intern-mcp/pull/128)):** Added `overrides.hono@^4.13.28` in root (`0` high/critical audit vulnerabilities, superseding `#125`) and cleared `site/` audit vulnerabilities (`postcss-selector-parser@^7.2.1`, `css-what@^8.1.0`, `domutils@^4.1.2`).
+
+### Performance
+- **Bounded corpus & lazy BM25 cache + cached root realpaths ([#128](https://github.com/mcp-tool-shop-org/ollama-intern-mcp/pull/128)):** Added a TOCTOU-free `FileHandle`-backed immutable LRU corpus + lazy `LexicalIndex` cache in `src/corpus/storage.ts`, cached canonical root realpaths in `manifest.ts`/`indexer.ts`, and streamlined corpus refresh/search paths.
+
+### Accessibility
+- **Docs site WCAG 2.2 AA ([#127](https://github.com/mcp-tool-shop-org/ollama-intern-mcp/pull/127)):** Upgraded `@mcptoolshop/site-theme` to `2.4.1`, fixed Starlight light-mode contrast, raised control border contrast (`#71717a`), enforced 320px reflow and `>= 24px` targets, added `Search.astro` (`aria-hidden="true"` on decorative `<kbd>`), `MarkdownContent.astro` (page-unique scrollable regions), Expressive Code keyboard focus, and landing `ResizeObserver` scroll regions.
+
 ## [2.12.0] - 2026-12-13
 
 ### Added
