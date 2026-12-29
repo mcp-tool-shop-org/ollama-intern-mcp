@@ -129,7 +129,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "site",
-      "qualifyingSourceCommits": 5,
+      "qualifyingSourceCommits": 6,
       "rebaseline": null
     },
     {
@@ -186,7 +186,7 @@
       "confidence": "full",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 64,
+      "qualifyingSourceCommits": 65,
       "rebaseline": null
     }
   ],
@@ -259,8 +259,8 @@
         "path": ".npmignore"
       },
       {
-        "commits": 19,
-        "lines": 229,
+        "commits": 20,
+        "lines": 234,
         "path": "CHANGELOG.md"
       },
       {
@@ -274,8 +274,8 @@
         "path": "Dockerfile"
       },
       {
-        "commits": 26,
-        "lines": 138,
+        "commits": 28,
+        "lines": 146,
         "path": "HANDOFF.md"
       },
       {
@@ -329,13 +329,13 @@
         "path": "SECURITY.md"
       },
       {
-        "commits": 27,
-        "lines": 90,
+        "commits": 29,
+        "lines": 96,
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 15,
-        "lines": 927,
+        "commits": 16,
+        "lines": 937,
         "path": "atlas/README.md"
       },
       {
@@ -344,18 +344,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 15,
-        "lines": 5079,
+        "commits": 16,
+        "lines": 5129,
         "path": "atlas/page.json"
       },
       {
-        "commits": 15,
-        "lines": 14975,
+        "commits": 16,
+        "lines": 15071,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 15,
-        "lines": 46587,
+        "commits": 16,
+        "lines": 46603,
         "path": "atlas/structure.json"
       },
       {
@@ -379,13 +379,13 @@
         "path": "evals/gold/summarizeDeep.jsonl"
       },
       {
-        "commits": 22,
-        "lines": 2549,
+        "commits": 23,
+        "lines": 2553,
         "path": "package-lock.json"
       },
       {
-        "commits": 22,
-        "lines": 69,
+        "commits": 23,
+        "lines": 71,
         "path": "package.json"
       },
       {
@@ -399,24 +399,34 @@
         "path": "scripts/sync-doc-versions.mjs"
       },
       {
-        "commits": 3,
-        "lines": 26,
+        "commits": 4,
+        "lines": 66,
         "path": "site/astro.config.mjs"
       },
       {
-        "commits": 12,
-        "lines": 14469,
+        "commits": 14,
+        "lines": 14628,
         "path": "site/package-lock.json"
       },
       {
-        "commits": 5,
-        "lines": 25,
+        "commits": 7,
+        "lines": 35,
         "path": "site/package.json"
       },
       {
         "commits": 1,
         "lines": 13,
         "path": "site/public/favicon.svg"
+      },
+      {
+        "commits": 1,
+        "lines": 15,
+        "path": "site/src/components/MarkdownContent.astro"
+      },
+      {
+        "commits": 1,
+        "lines": 483,
+        "path": "site/src/components/Search.astro"
       },
       {
         "commits": 1,
@@ -654,9 +664,24 @@
         "path": "site/src/content/docs/handbook/tools/verify-claims.md"
       },
       {
+        "commits": 1,
+        "lines": 51,
+        "path": "site/src/pages/index.astro"
+      },
+      {
         "commits": 5,
         "lines": 31,
         "path": "site/src/site-config.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 89,
+        "path": "site/src/styles/global.css"
+      },
+      {
+        "commits": 1,
+        "lines": 59,
+        "path": "site/src/styles/starlight-custom.css"
       },
       {
         "commits": 2,
@@ -1254,6 +1279,11 @@
         "path": "tests/signalChainE2E.test.ts"
       },
       {
+        "commits": 1,
+        "lines": 242,
+        "path": "tests/site-a11y.test.ts"
+      },
+      {
         "commits": 2,
         "lines": 120,
         "path": "tests/sources.test.ts"
@@ -1429,9 +1459,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-13T21:22:43.496Z",
+  "generatedAt": "2026-12-29T19:45:10.984Z",
   "generatedFrom": {
-    "commit": "74265d094bc93301491fb51fa7e301dbb82e1540"
+    "commit": "3f49d248b19be8210b0fd78d67023a0be9799fc4"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1452,58 +1482,65 @@
     {
       "a": "HANDOFF.md",
       "b": "SHIP_GATE.md",
-      "either": 24,
-      "shared": 23,
-      "strength": 0.958333
+      "either": 26,
+      "shared": 25,
+      "strength": 0.961538
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 11,
-      "shared": 11,
+      "either": 12,
+      "shared": 12,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 11,
-      "shared": 11,
+      "either": 12,
+      "shared": 12,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 11,
-      "shared": 11,
+      "either": 12,
+      "shared": 12,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 11,
-      "shared": 11,
+      "either": 12,
+      "shared": 12,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 11,
-      "shared": 11,
+      "either": 12,
+      "shared": 12,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 11,
-      "shared": 11,
+      "either": 12,
+      "shared": 12,
       "strength": 1
     },
     {
       "a": "package-lock.json",
       "b": "package.json",
-      "either": 23,
-      "shared": 14,
-      "strength": 0.608696
+      "either": 24,
+      "shared": 15,
+      "strength": 0.625
+    },
+    {
+      "a": "site/package-lock.json",
+      "b": "site/package.json",
+      "either": 11,
+      "shared": 6,
+      "strength": 0.545455
     },
     {
       "a": "src/tools/batchProofCheck.ts",
@@ -1544,16 +1581,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-13T16:22:00-05:00",
-    "inScopeFiles": 365,
+    "headDate": "2026-12-29T14:41:56-05:00",
+    "inScopeFiles": 370,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 146,
+    "qualifyingCommits": 149,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-16T21:22:00.000Z",
+    "since": "2026-07-02T19:41:56.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

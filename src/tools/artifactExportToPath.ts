@@ -29,6 +29,10 @@ export const artifactExportToPathSchema = z.object({
     .min(1)
     .describe("Absolute directories the export may write into. REQUIRED — the caller declares intent; the tool never guesses a default. Empty list is refused."),
   overwrite: z.boolean().optional().describe("If true, replace an existing file at target_path. Default false; existing files refuse the export so re-runs never clobber hand-edits."),
+  confirm_write: z
+    .boolean()
+    .optional()
+    .describe("Explicit confirmation required when target_path (or its symlink target) matches a protected path."),
   extra_artifact_dirs: z
     .array(z.string().min(1))
     .optional()
@@ -51,6 +55,7 @@ export async function handleArtifactExportToPath(
     target_path: input.target_path,
     allowed_roots: input.allowed_roots,
     overwrite: input.overwrite,
+    confirm_write: input.confirm_write,
     extra_artifact_dirs: extraDirs,
     source_json_path: metadata.json_path,
   });

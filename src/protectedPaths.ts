@@ -8,7 +8,8 @@
  * path here, bump PROTECTED_PATHS_VERSION, and the whole system picks it up.
  */
 
-import { posix } from "node:path";
+import { posix, resolve } from "node:path";
+import { resolveCanonicalPathSync } from "./canonicalPath.js";
 
 export const PROTECTED_PATHS_VERSION = 1;
 
@@ -135,9 +136,9 @@ export interface ProtectedMatch {
   rule?: ProtectedPathRule;
 }
 
-export function matchesProtectedPath(
+function matchesProtectedPathLexical(
   path: string,
-  rules: ProtectedPathRule[] = PROTECTED_PATHS,
+  rules: ProtectedPathRule[],
 ): ProtectedMatch {
   const normalized = normalizePath(path);
   // On Win32, drive-relative paths like `C:SECURITY.md` or `C:memory/x.md`
@@ -176,5 +177,41 @@ export function matchesProtectedPath(
       }
     }
   }
+  return { protected: false };
+}
+
+export function matchesProtectedPath(
+  path: string,
+  rules: ProtectedPathRule[] = PROTECTED_PATHS,
+): ProtectedMatch {
+  const lexical = matchesProtectedPathLexical(path, rules);
+  if (lexical.protected) return lexical;
+
+  // Also resolve symlinks/junctions (including dangling symlinks and symlinked
+  // parent directories) so a link under an unprotected directory cannot write
+  // into a protected path without confirm_write.
+  try {
+    const absInput = resolve(path);
+    const canonical = resolveCanonicalPathSync(absInput);
+    if (normalizePath(canonical) !== normalizePath(absInput)) {
+      const resolvedMatch = matchesProtectedPathLexical(canonical, rules);
+      if (resolvedMatch.protected) return resolvedMatch;
+    }
+  } catch (err) {
+    const code = (err as NodeJS.ErrnoException)?.code;
+    // Fail closed on symlink loops so unresolvable links cannot bypass confirm_write.
+    if (code === "ELOOP" || (err instanceof Error && /Too many symlink hops/i.test(err.message))) {
+      return {
+        protected: true,
+        rule: {
+          pattern: "<symlink-loop>",
+          reason: "Path contains an unresolvable symlink loop — requires explicit confirm_write.",
+        },
+      };
+    }
+    // Non-existent / invalid synthetic strings (e.g. fuzz inputs, ADS aliases on POSIX)
+    // already passed the lexical check above.
+  }
+
   return { protected: false };
 }

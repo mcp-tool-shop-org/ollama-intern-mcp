@@ -42,7 +42,12 @@ import {
   type LexicalScore,
 } from "./lexical.js";
 import { applyFactBoost, maxFactBoost, rrfFuse, rrfMaxScore, toRanked, type FusionList } from "./fusion.js";
-import type { CorpusChunk, CorpusFile } from "./storage.js";
+import {
+  getCachedLexicalIndex,
+  setCachedLexicalIndex,
+  type CorpusChunk,
+  type CorpusFile,
+} from "./storage.js";
 
 export type SearchMode = "semantic" | "lexical" | "hybrid" | "fact" | "title_path";
 
@@ -340,7 +345,11 @@ export async function searchCorpus(params: SearchParams): Promise<CorpusHit[]> {
 
   let lexicalIndex: LexicalIndex | null = null;
   if (mode !== "semantic") {
-    lexicalIndex = buildLexicalIndex(params.corpus.chunks, params.corpus.titles ?? {});
+    lexicalIndex = getCachedLexicalIndex(params.corpus);
+    if (!lexicalIndex) {
+      lexicalIndex = buildLexicalIndex(params.corpus.chunks, params.corpus.titles ?? {});
+      setCachedLexicalIndex(params.corpus, lexicalIndex);
+    }
   }
 
   let denseScored: Array<{ chunkId: string; score: number }> | null = null;

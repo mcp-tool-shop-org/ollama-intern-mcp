@@ -35,7 +35,7 @@ import { resolve } from "node:path";
 import type { OllamaClient } from "../ollama.js";
 import { InternError } from "../errors.js";
 import { loadCorpus } from "./storage.js";
-import { loadManifest, saveManifest } from "./manifest.js";
+import { loadManifest, saveManifest, getAllowedRootsAsync } from "./manifest.js";
 import { indexCorpus, sha256File } from "./indexer.js";
 import { withCorpusLock } from "./lock.js";
 import { canonicalFsPath, parentDirMissing } from "./identity.js";
@@ -117,11 +117,12 @@ export interface RefreshParams {
 
 async function sha256FileWithEnoentRetry(
   absPath: string,
+  roots: string[],
 ): Promise<{ hash: string; mtime: string; content: string }> {
   let lastErr: unknown;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      return await sha256File(absPath);
+      return await sha256File(absPath, roots);
     } catch (err) {
       lastErr = err;
       if ((err as NodeJS.ErrnoException).code !== "ENOENT" || attempt === 2) throw err;
@@ -189,11 +190,12 @@ async function refreshCorpusUnlocked(params: RefreshParams): Promise<RefreshRepo
 
   // Classify every manifest path.
   const manifestAbs = manifest.paths.map((p) => resolve(p));
+  const allowedRoots = await getAllowedRootsAsync();
   const classifications: PathClassification[] = [];
   for (const absPath of manifestAbs) {
     let hash: string;
     try {
-      hash = (await sha256FileWithEnoentRetry(absPath)).hash;
+      hash = (await sha256FileWithEnoentRetry(absPath, allowedRoots)).hash;
     } catch (err) {
       // H5: distinguish a genuinely-absent file from a transient read error.
       // Brief ENOENT is retried (editor atomic-save window). Remaining ENOENT

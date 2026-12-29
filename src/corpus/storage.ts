@@ -8,7 +8,7 @@
  * Claude — search handlers strip them before returning.
  */
 
-import { readFile, readdir, stat } from "node:fs/promises";
+import { readFile, readdir, realpath, stat } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
@@ -18,6 +18,7 @@ import { loadManifest } from "./manifest.js";
 import { atomicWriteFile } from "./atomicWrite.js";
 import { withCorpusLock } from "./lock.js";
 import { canonicalCorpusKey, canonicalFsPath } from "./identity.js";
+import type { LexicalIndex } from "./lexical.js";
 
 export const CORPUS_SCHEMA_VERSION = 2;
 /**
@@ -117,10 +118,124 @@ export function assertValidCorpusName(name: string): void {
   }
 }
 
+const CORPUS_CACHE_MAX_ENTRIES = 16;
+
+interface CorpusCacheEntry {
+  mtimeMs: number;
+  size: number;
+  corpus: CorpusFile;
+  lexicalIndex: LexicalIndex | null;
+}
+
+const corpusCache = new Map<string, CorpusCacheEntry>();
+const cachedCorpusEntries = new WeakMap<CorpusFile, CorpusCacheEntry>();
+let corpusCacheHits = 0;
+let corpusCacheMisses = 0;
+let corpusCacheInvalidations = 0;
+
+function freezeCorpusSnapshot(corpus: CorpusFile): CorpusFile {
+  Object.freeze(corpus.stats);
+  Object.freeze(corpus.titles);
+  for (const chunk of corpus.chunks) {
+    Object.freeze(chunk.heading_path);
+    Object.freeze(chunk.vector);
+    Object.freeze(chunk);
+  }
+  Object.freeze(corpus.chunks);
+  return Object.freeze(corpus);
+}
+
+/**
+ * Clear the in-memory corpus + BM25 lexical-index cache (for tests or
+ * explicit cache resets).
+ */
+export function clearCorpusCache(): void {
+  corpusCache.clear();
+  corpusCacheHits = 0;
+  corpusCacheMisses = 0;
+  corpusCacheInvalidations = 0;
+}
+
+/** Read-only snapshot of corpus cache counters (useful for observability/tests). */
+export function getCorpusCacheStats(): {
+  entries: number;
+  hits: number;
+  misses: number;
+  invalidations: number;
+} {
+  return {
+    entries: corpusCache.size,
+    hits: corpusCacheHits,
+    misses: corpusCacheMisses,
+    invalidations: corpusCacheInvalidations,
+  };
+}
+
+/**
+ * Return the lazily cached BM25 LexicalIndex attached to an immutable corpus
+ * snapshot returned by {@link loadCorpus}, or null if `corpus` is not a cached
+ * snapshot (e.g. a filtered subset or a caller-constructed mutable object).
+ */
+export function getCachedLexicalIndex(corpus: CorpusFile): LexicalIndex | null {
+  return cachedCorpusEntries.get(corpus)?.lexicalIndex ?? null;
+}
+
+/**
+ * Attach a freshly built BM25 LexicalIndex to the cache entry owning `corpus`.
+ * No-op when `corpus` is not an immutable cached snapshot.
+ */
+export function setCachedLexicalIndex(corpus: CorpusFile, index: LexicalIndex): void {
+  const entry = cachedCorpusEntries.get(corpus);
+  if (entry) {
+    entry.lexicalIndex = index;
+  }
+}
+
+function invalidateCorpusCacheForPath(path: string): void {
+  const key = canonicalFsPath(path);
+  if (corpusCache.delete(key)) {
+    corpusCacheInvalidations += 1;
+  }
+}
+
 export async function loadCorpus(name: string): Promise<CorpusFile | null> {
   assertValidCorpusName(name);
   const path = corpusPath(name);
-  if (!existsSync(path)) return null;
+  let st;
+  try {
+    st = await stat(path);
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === "ENOENT") {
+      invalidateCorpusCacheForPath(path);
+      return null;
+    }
+    throw err;
+  }
+  let canonicalPath: string;
+  try {
+    canonicalPath = canonicalFsPath(await realpath(path));
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === "ENOENT") {
+      invalidateCorpusCacheForPath(path);
+      return null;
+    }
+    throw err;
+  }
+
+  const existing = corpusCache.get(canonicalPath);
+  if (existing && existing.mtimeMs === st.mtimeMs && existing.size === st.size) {
+    // Refresh LRU order.
+    corpusCache.delete(canonicalPath);
+    corpusCache.set(canonicalPath, existing);
+    corpusCacheHits += 1;
+    return existing.corpus;
+  }
+  if (existing) {
+    corpusCache.delete(canonicalPath);
+    corpusCacheInvalidations += 1;
+  }
+  corpusCacheMisses += 1;
+
   const raw = await readFile(path, "utf8");
   let parsed: Partial<CorpusFile> & { schema_version?: number };
   try {
@@ -154,7 +269,22 @@ export async function loadCorpus(name: string): Promise<CorpusFile | null> {
       false,
     );
   }
-  return validateCorpusShape(name, path, parsed);
+  const validated = freezeCorpusSnapshot(validateCorpusShape(name, path, parsed));
+  const entry: CorpusCacheEntry = {
+    mtimeMs: st.mtimeMs,
+    size: st.size,
+    corpus: validated,
+    lexicalIndex: null,
+  };
+  corpusCache.set(canonicalPath, entry);
+  cachedCorpusEntries.set(validated, entry);
+  // Bounded LRU eviction.
+  while (corpusCache.size > CORPUS_CACHE_MAX_ENTRIES) {
+    const oldestKey = corpusCache.keys().next().value;
+    if (oldestKey === undefined) break;
+    corpusCache.delete(oldestKey);
+  }
+  return validated;
 }
 
 function validateCorpusShape(
@@ -297,6 +427,12 @@ async function saveCorpusUnlocked(corpus: CorpusFile): Promise<void> {
   // halves of "one logical state" (corpus JSON + manifest JSON) get the
   // same durability treatment.
   await atomicWriteFile(path, payload);
+  invalidateCorpusCacheForPath(path);
+  try {
+    invalidateCorpusCacheForPath(await realpath(path));
+  } catch {
+    // Best-effort realpath invalidation — mtimeMs/size guard still catches drift.
+  }
 }
 
 export interface CorpusSummary {

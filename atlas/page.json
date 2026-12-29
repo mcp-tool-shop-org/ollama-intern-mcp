@@ -49,26 +49,82 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 5,
       "assigned": 0,
-      "changed": 5,
+      "changed": 23,
       "moved": 0,
-      "parts": 1,
+      "parts": 4,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "CI now also runs tests/site-a11y.test.ts and tests/stitch-security-perf.test.ts.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "tests/site-a11y.test.ts",
+          "tests/stitch-security-perf.test.ts"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Doc Drift now also runs tests/site-a11y.test.ts and tests/stitch-security-perf.test.ts.",
+        "subjects": [
+          ".github/workflows/doc-drift.yml",
+          "tests/site-a11y.test.ts",
+          "tests/stitch-security-perf.test.ts"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Release now also runs tests/site-a11y.test.ts and tests/stitch-security-perf.test.ts.",
+        "subjects": [
+          ".github/workflows/release.yml",
+          "tests/site-a11y.test.ts",
+          "tests/stitch-security-perf.test.ts"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "site/ is now also read by tests/site-a11y.test.ts.",
+        "subjects": [
+          "site/",
+          "tests/site-a11y.test.ts"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "site/astro.config.mjs is now read by tests/site-a11y.test.ts.",
+        "subjects": [
+          "site/astro.config.mjs",
+          "tests/site-a11y.test.ts"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "site/package.json is now read by tests/site-a11y.test.ts.",
+        "subjects": [
+          "site/package.json",
+          "tests/site-a11y.test.ts"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "And 5 more new writers and readers of places.",
+        "subjects": []
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-13; 5 files changed content.",
+        "sentence": "5 files added and 23 changed content, across 4 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "1861535e682099257c8f5ec8f8bab3cf969fd4e8",
-      "generatedAt": "2026-12-13T20:52:04.647Z"
+      "commit": "74265d094bc93301491fb51fa7e301dbb82e1540",
+      "generatedAt": "2026-12-13T21:22:43.496Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [
     {
@@ -123,9 +179,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 1,
-  "commit": "74265d094bc93301491fb51fa7e301dbb82e1540",
+  "commit": "3f49d248b19be8210b0fd78d67023a0be9799fc4",
   "defaultBranch": "main",
-  "derived": "11 parts, mostly TypeScript (203 files), JavaScript (10), CSS (2), Python (2) and Astro (1). Work enters through 9 doors; CI and Doc Drift each reach 4 parts, and CI is followed because it comes first by name. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run ollama-intern-mcp. People import ollama-intern-mcp.",
+  "derived": "11 parts, mostly TypeScript (206 files), JavaScript (10), Astro (3), CSS (2) and Python (2). Work enters through 9 doors; CI and Doc Drift each reach 4 parts, and CI is followed because it comes first by name. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run ollama-intern-mcp. People import ollama-intern-mcp.",
   "doors": [
     {
       "builds": [
@@ -173,12 +229,12 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 95
+          "files": 96
         },
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 105
+          "files": 107
         }
       ],
       "runs": [
@@ -222,16 +278,18 @@
         "tests/runContext.test.ts",
         "tests/semaphore.test.ts",
         "tests/signalChainE2E.test.ts",
+        "tests/site-a11y.test.ts",
         "tests/sources.test.ts",
         "tests/startupProbe.test.ts",
+        "tests/stitch-security-perf.test.ts",
         "tests/tiers.test.ts",
         "tests/timeoutLogEnrichment.test.ts",
         "tests/toolDocsGen.test.ts",
         "tests/tools/",
         "tests/version.test.ts"
       ],
-      "runsCount": 47,
-      "runsMore": 102,
+      "runsCount": 49,
+      "runsMore": 104,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -269,12 +327,12 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 105
+          "files": 107
         },
         {
           "boundary": "src",
           "depth": 1,
-          "files": 95
+          "files": 96
         }
       ],
       "runs": [
@@ -316,16 +374,18 @@
         "tests/runContext.test.ts",
         "tests/semaphore.test.ts",
         "tests/signalChainE2E.test.ts",
+        "tests/site-a11y.test.ts",
         "tests/sources.test.ts",
         "tests/startupProbe.test.ts",
+        "tests/stitch-security-perf.test.ts",
         "tests/tiers.test.ts",
         "tests/timeoutLogEnrichment.test.ts",
         "tests/toolDocsGen.test.ts",
         "tests/tools/",
         "tests/version.test.ts"
       ],
-      "runsCount": 45,
-      "runsMore": 100,
+      "runsCount": 47,
+      "runsMore": 102,
       "sends": [],
       "stages": [],
       "triggers": [
@@ -361,12 +421,12 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 95
+          "files": 96
         },
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 105
+          "files": 107
         }
       ],
       "runs": [
@@ -408,16 +468,18 @@
         "tests/runContext.test.ts",
         "tests/semaphore.test.ts",
         "tests/signalChainE2E.test.ts",
+        "tests/site-a11y.test.ts",
         "tests/sources.test.ts",
         "tests/startupProbe.test.ts",
+        "tests/stitch-security-perf.test.ts",
         "tests/tiers.test.ts",
         "tests/timeoutLogEnrichment.test.ts",
         "tests/toolDocsGen.test.ts",
         "tests/tools/",
         "tests/version.test.ts"
       ],
-      "runsCount": 45,
-      "runsMore": 100,
+      "runsCount": 47,
+      "runsMore": 102,
       "sends": [
         "creates a GitHub release on a tag push",
         "publishes to npm and a container image (on a run by hand, only with dry_run false)"
@@ -441,7 +503,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 5
+          "files": 7
         }
       ],
       "runs": [
@@ -542,7 +604,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 94
+          "files": 95
         }
       ],
       "runs": [
@@ -568,7 +630,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 94
+          "files": 95
         }
       ],
       "runs": [
@@ -606,14 +668,15 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-13T21:22:43.496Z",
+  "generatedAt": "2026-12-29T19:45:10.984Z",
   "limits": [
     "1 import could not be resolved: `scripts/gen-tool-docs.mjs` imports a path built at run time.",
-    "3 writes and 9 reads use paths built at run time and are not named here.",
+    "6 writes and 10 reads use paths built at run time and are not named here.",
     "1 write goes to places this repository does not track, so it is not listed as generated.",
-    "9 writes and 18 reads go to the home directory (.claude/ and .ollama-intern/) or a path their caller passes, not to this repository.",
-    "8 writes and 13 reads go to a path their caller passes, not to this repository.",
+    "9 writes and 17 reads go to the home directory (.claude/ and .ollama-intern/) or a path their caller passes, not to this repository.",
+    "5 writes and 15 reads go to a path their caller passes, not to this repository.",
     "1 write and 12 reads go to the directory the command is run in, not to this repository.",
+    "1 read goes to the home directory, not to this repository.",
     "1 write goes to a temporary directory, not to this repository.",
     "2 commands are built at run time and not followed, 1 of them in tests.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
@@ -749,16 +812,16 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 105,
+  "testFiles": 107,
   "testedBy": {
     "bench": 0,
     "examples": 0,
     "scripts": 1,
     "smoke": 1,
-    "src": 101
+    "src": 102
   },
   "testedCodeParts": 5,
-  "unnamedWrites": 3,
+  "unnamedWrites": 6,
   "unread": [],
   "unreadFiles": 0,
   "unreadNote": [],

@@ -11,12 +11,13 @@
  * manifest as a side effect; ollama_corpus_refresh reads it.
  */
 
-import { readFile } from "node:fs/promises";
+import { readFile, realpath } from "node:fs/promises";
 import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, isAbsolute, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { InternError } from "../errors.js";
+import { resolveCanonicalPathAsync, resolveCanonicalPathSync } from "../canonicalPath.js";
 import { assertValidCorpusName, rejectWin32NameAlias } from "./storage.js";
 import { atomicWriteFile } from "./atomicWrite.js";
 import { withCorpusLock } from "./lock.js";
@@ -52,28 +53,47 @@ function compareVersions(a: string, b: string): number {
   return 0;
 }
 
+const ROOTS_CACHE_TTL_MS = 5_000;
+let cachedRootsKey: string | null = null;
+let cachedRootsExpiresAt = 0;
+let cachedRootsValue: string[] | null = null;
+
+/** Clear the cached canonicalized allowed-roots list (for tests or env changes). */
+export function clearAllowedRootsCache(): void {
+  cachedRootsKey = null;
+  cachedRootsExpiresAt = 0;
+  cachedRootsValue = null;
+}
+
+function rawAllowedRoots(): { key: string; roots: string[] } {
+  const extra = process.env.INTERN_CORPUS_ALLOWED_ROOTS;
+  const home = homedir();
+  const roots = [home];
+  if (extra) {
+    const envSep = process.platform === "win32" ? ";" : ":";
+    for (const r of extra.split(envSep)) {
+      if (r.trim()) roots.push(r.trim());
+    }
+  }
+  return { key: `${extra ?? ""}\0${home}`, roots };
+}
+
 /**
  * Allowlisted roots a manifest's paths may live under. Defaults to the
  * user's home dir; extendable via INTERN_CORPUS_ALLOWED_ROOTS (colon-
  * separated on POSIX, semicolon-separated on Windows). A malicious
  * manifest that points at /etc/shadow or C:/Windows/... is rejected here.
+ *
+ * Canonicalized results are cached per (INTERN_CORPUS_ALLOWED_ROOTS, homedir)
+ * with a short TTL so multi-file manifest loads and indexing loops do not
+ * call realpathSync() on every root for every file.
  */
 function allowedRoots(): string[] {
-  const extra = process.env.INTERN_CORPUS_ALLOWED_ROOTS;
-  const roots = [homedir()];
-  if (extra) {
-    const sep = process.platform === "win32" ? ";" : ":";
-    for (const r of extra.split(sep)) {
-      if (r.trim()) roots.push(r.trim());
-    }
+  const { key, roots } = rawAllowedRoots();
+  const now = Date.now();
+  if (cachedRootsValue && cachedRootsKey === key && now < cachedRootsExpiresAt) {
+    return cachedRootsValue;
   }
-  // Expand each root to BOTH the literal-normalized form AND its realpath.
-  // On macOS, /var/folders/... and /private/var/folders/... point at the
-  // same directory through the system /var → /private/var symlink. The
-  // input path may or may not exist on disk (synthetic-path amends are a
-  // documented use case), so we can't always realpath the input itself —
-  // matching against either form on the root side closes the asymmetry
-  // without making the input-side realpath load-bearing.
   const out: string[] = [];
   const seen = new Set<string>();
   for (const r of roots) {
@@ -94,10 +114,60 @@ function allowedRoots(): string[] {
       // skip the realpath sibling.
     }
   }
+  Object.freeze(out);
+  cachedRootsKey = key;
+  cachedRootsExpiresAt = now + ROOTS_CACHE_TTL_MS;
+  cachedRootsValue = out;
   return out;
 }
 
-export function assertSafePath(p: string): void {
+/**
+ * Async variant of allowedRoots() for non-blocking manifest loading and
+ * indexing flows. Resolves each root via fs/promises realpath once and
+ * populates the shared TTL cache.
+ */
+export async function getAllowedRootsAsync(): Promise<string[]> {
+  const { key, roots } = rawAllowedRoots();
+  const now = Date.now();
+  if (cachedRootsValue && cachedRootsKey === key && now < cachedRootsExpiresAt) {
+    return cachedRootsValue;
+  }
+  const out: string[] = [];
+  const seen = new Set<string>();
+  for (const r of roots) {
+    const literal = normalize(r);
+    if (!seen.has(literal)) {
+      seen.add(literal);
+      out.push(literal);
+    }
+    try {
+      const real = await realpath(literal);
+      if (!seen.has(real)) {
+        seen.add(real);
+        out.push(real);
+      }
+    } catch {
+      // Root doesn't exist yet; literal form is already included.
+    }
+  }
+  Object.freeze(out);
+  cachedRootsKey = key;
+  cachedRootsExpiresAt = now + ROOTS_CACHE_TTL_MS;
+  cachedRootsValue = out;
+  return out;
+}
+
+export interface AssertSafePathOptions {
+  /** Pre-resolved allowed roots (avoids repeated lookups in multi-file loops). */
+  roots?: string[];
+  /**
+   * True when the caller just obtained `p` via `realpath()` — skips re-running
+   * `realpath` on `p` while still enforcing absolute/no-traversal/containment.
+   */
+  alreadyReal?: boolean;
+}
+
+function validateSafePathLexical(p: string): string {
   if (!isAbsolute(p)) {
     throw new InternError(
       "SCHEMA_INVALID",
@@ -107,8 +177,6 @@ export function assertSafePath(p: string): void {
     );
   }
   const normalized = normalize(p);
-  // Reject any `..` segments that survived normalize (shouldn't happen on
-  // absolute paths, but be defensive).
   const segments = normalized.split(sep);
   if (segments.includes("..")) {
     throw new InternError(
@@ -118,32 +186,10 @@ export function assertSafePath(p: string): void {
       false,
     );
   }
-  // Realpath the input so it compares apples-to-apples with allowedRoots()
-  // (which also realpaths each entry). Without this, macOS rejects valid
-  // paths because /var/folders/... and /private/var/folders/... read as
-  // different strings even though they're the same directory.
-  //
-  // When realpath succeeds, ONLY the resolved path is allow-checked — a
-  // symlink whose lexical path sits under homedir but whose target is
-  // /etc/shadow must not pass. The lexical (normalized) path is used
-  // solely for ENOENT (synthetic-amend / not-yet-created files). Any
-  // other realpath failure (EACCES, ENOTDIR) fails closed.
-  let resolved: string | undefined;
-  try {
-    resolved = realpathSync(normalized);
-  } catch (err) {
-    const code = (err as NodeJS.ErrnoException).code;
-    if (code !== "ENOENT") {
-      throw new InternError(
-        "SCHEMA_INVALID",
-        `Manifest path could not be resolved: ${p} (${code ?? "unknown"})`,
-        "The path must exist and be readable, or be a not-yet-created file (ENOENT) under an allowed root. Fix permissions or the path and retry.",
-        false,
-      );
-    }
-  }
-  const candidate = resolved ?? normalized;
-  const roots = allowedRoots();
+  return normalized;
+}
+
+function checkCandidateAgainstRoots(p: string, candidate: string, roots: string[]): void {
   const ok = roots.some((root) => pathIsUnderRoot(candidate, root));
   if (!ok) {
     throw new InternError(
@@ -153,6 +199,56 @@ export function assertSafePath(p: string): void {
       false,
     );
   }
+}
+
+export function assertSafePath(p: string, opts: AssertSafePathOptions = {}): void {
+  const normalized = validateSafePathLexical(p);
+  let candidate = normalized;
+  if (!opts.alreadyReal) {
+    try {
+      candidate = resolveCanonicalPathSync(normalized);
+    } catch (err) {
+      if (err instanceof InternError) throw err;
+      const code = (err as NodeJS.ErrnoException).code;
+      throw new InternError(
+        "SCHEMA_INVALID",
+        `Manifest path could not be resolved: ${p} (${code ?? "unknown"})`,
+        "The path must exist and be readable, or be a not-yet-created file (ENOENT) under an allowed root. Fix permissions or the path and retry.",
+        false,
+      );
+    }
+  }
+  const roots = opts.roots ?? allowedRoots();
+  checkCandidateAgainstRoots(p, candidate, roots);
+}
+
+/**
+ * Non-blocking async variant of {@link assertSafePath} for manifest loading
+ * and corpus indexing. Preserves full symlink/dangling-symlink resolution
+ * while avoiding event-loop-blocking sync `realpathSync` calls.
+ */
+export async function assertSafePathAsync(
+  p: string,
+  opts: AssertSafePathOptions = {},
+): Promise<void> {
+  const normalized = validateSafePathLexical(p);
+  let candidate = normalized;
+  if (!opts.alreadyReal) {
+    try {
+      candidate = await resolveCanonicalPathAsync(normalized);
+    } catch (err) {
+      if (err instanceof InternError) throw err;
+      const code = (err as NodeJS.ErrnoException).code;
+      throw new InternError(
+        "SCHEMA_INVALID",
+        `Manifest path could not be resolved: ${p} (${code ?? "unknown"})`,
+        "The path must exist and be readable, or be a not-yet-created file (ENOENT) under an allowed root. Fix permissions or the path and retry.",
+        false,
+      );
+    }
+  }
+  const roots = opts.roots ?? (await getAllowedRootsAsync());
+  checkCandidateAgainstRoots(p, candidate, roots);
 }
 
 function pathIsUnderRoot(candidate: string, root: string): boolean {
@@ -331,7 +427,7 @@ export async function loadManifest(name: string): Promise<CorpusManifest | null>
       embed_model_resolved: null,
       completed_at: parsed.updated_at ?? parsed.created_at ?? new Date(0).toISOString(),
     };
-    return validateManifestShape(name, path, migrated);
+    return await validateManifestShape(name, path, migrated);
   }
   if (found !== MANIFEST_SCHEMA_VERSION) {
     throw new InternError(
@@ -354,14 +450,14 @@ export async function loadManifest(name: string): Promise<CorpusManifest | null>
       false,
     );
   }
-  return validateManifestShape(name, path, parsed);
+  return await validateManifestShape(name, path, parsed);
 }
 
-function validateManifestShape(
+async function validateManifestShape(
   name: string,
   filePath: string,
   parsed: Partial<CorpusManifest>,
-): CorpusManifest {
+): Promise<CorpusManifest> {
   const hint = `Re-run ollama_corpus_index({ name: "${name}", paths: [...] }) to rewrite the manifest. File: ${filePath}`;
   if (typeof parsed.name !== "string" || parsed.name.length === 0) {
     throw new InternError("SCHEMA_INVALID", `Manifest for corpus "${name}" is missing a name. File: ${filePath}`, hint, false);
@@ -426,8 +522,9 @@ function validateManifestShape(
       );
     }
   }
+  const roots = await getAllowedRootsAsync();
   for (const p of parsed.paths) {
-    assertSafePath(p);
+    await assertSafePathAsync(p, { roots });
   }
   return parsed as CorpusManifest;
 }

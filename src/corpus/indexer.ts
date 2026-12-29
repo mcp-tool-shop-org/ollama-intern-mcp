@@ -25,7 +25,16 @@ import { createHash } from "node:crypto";
 import type { OllamaClient } from "../ollama.js";
 import { chunkDocument, clampChunkGeometry, DEFAULT_CHUNK, type ChunkOptions, type ChunkType } from "./chunker.js";
 import { CORPUS_SCHEMA_VERSION, loadCorpus, saveCorpus, type CorpusChunk, type CorpusFile } from "./storage.js";
-import { MANIFEST_SCHEMA_VERSION, loadManifest, saveManifest, clearCompletedMarker, type CorpusManifest, type ManifestFailedPath, assertSafePath } from "./manifest.js";
+import {
+  MANIFEST_SCHEMA_VERSION,
+  loadManifest,
+  saveManifest,
+  clearCompletedMarker,
+  type CorpusManifest,
+  type ManifestFailedPath,
+  assertSafePathAsync,
+  getAllowedRootsAsync,
+} from "./manifest.js";
 import { withCorpusLock } from "./lock.js";
 import { InternError, toErrorShape } from "../errors.js";
 import { embedWithTimeout } from "../guardrails/embedTimeout.js";
@@ -156,7 +165,10 @@ export interface IndexReport {
  * after read and fail if size or mtime drifted — that means the file
  * mutated mid-read and the hash doesn't match the returned content.
  */
-export async function sha256File(path: string): Promise<{ hash: string; mtime: string; content: string }> {
+export async function sha256File(
+  path: string,
+  roots?: string[],
+): Promise<{ hash: string; mtime: string; content: string }> {
   // Symlink check FIRST — reject before any size/read or realpath work so
   // a symlink can't bypass the size cap (pointing the symlink at a 100GB
   // file after the stat but before the read) and can't leak even partial
@@ -178,7 +190,7 @@ export async function sha256File(path: string): Promise<{ hash: string; mtime: s
   // where an intermediate symlink was rotated between lstat(path) and
   // realpath(path) to point at e.g. /etc/shadow.
   const realPath = await realpath(path);
-  assertSafePath(realPath);
+  await assertSafePathAsync(realPath, { roots, alreadyReal: true });
   // Pin identity immediately before open. A last-component swap to a
   // symlink/junction after realpath/assertSafePath would otherwise make a
   // follow-on open("r") read a target outside allowed roots (F-cb180768).
@@ -415,10 +427,11 @@ async function indexCorpusBody(params: IndexParams): Promise<IndexReport> {
   }> = [];
 
   const failedPaths: IndexFailedPath[] = [];
+  const allowedRoots = await getAllowedRootsAsync();
   for (const rawPath of params.paths) {
     const absPath = resolve(rawPath);
     try {
-      assertSafePath(absPath);
+      await assertSafePathAsync(absPath, { roots: allowedRoots });
     } catch (err) {
       // NOTE: this path is rejected BEFORE seenPaths.set, so it never
       // reaches manifest.paths and is only ever re-attempted under
@@ -435,7 +448,7 @@ async function indexCorpusBody(params: IndexParams): Promise<IndexReport> {
     seenPaths.set(pathKey, absPath);
     let fileInfo: { hash: string; mtime: string; content: string };
     try {
-      fileInfo = await sha256File(absPath);
+      fileInfo = await sha256File(absPath, allowedRoots);
     } catch (err) {
       // Stage C humanization: capture per-file failure and continue so one
       // bad file in a batch of 1000 does not halt the whole pass. Caller

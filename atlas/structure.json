@@ -381,7 +381,7 @@
           "path": "Dockerfile"
         },
         {
-          "hash": "0458c3c49eab2ea1d7f8290cd4848e2f31231bfa61a083b77f32dab5eb8fee06",
+          "hash": "2867667fd554a93a1379be522e41894522170078d7747a83cfa69f35da305405",
           "path": "HANDOFF.md"
         },
         {
@@ -433,7 +433,7 @@
           "path": "SECURITY.md"
         },
         {
-          "hash": "d05acbbfe7a77f0c0f31a1777ada50be661031220fa77991f58abb9867c803e2",
+          "hash": "4aad9db1729b2d8fb8aa163137d369768144477b204ef0ffc2192725c3322026",
           "path": "SHIP_GATE.md"
         },
         {
@@ -445,11 +445,11 @@
           "path": "hermes.config.example.yaml"
         },
         {
-          "hash": "90edebb1ae06b2272bd01cdfe6dd77cce0528bee889fc3d46852e8be9f8e0c2a",
+          "hash": "c19af13d259ddb1ac07ff1b11afa75f9c63bef4010983a5539b94075a271c553",
           "path": "package-lock.json"
         },
         {
-          "hash": "692b37a93a8c08da54d83d6a4e371e284a5f96f27fd16f213736a3b6788f5988",
+          "hash": "71f3d91187981a4a4225490a35526ec175544e0f66b97b99c8e419eeb2520aae",
           "path": "package.json"
         },
         {
@@ -700,7 +700,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "7da279e17c27e26b1d095208a3999837bf2161a077137fc25798fd06f2370b86",
+          "hash": "c362fa6c0ec5a81143750c90e2e66912a5c1ef34a554825ca10583d86e8feeb8",
           "importNames": [
             {
               "form": "import",
@@ -756,16 +756,61 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "63db944fc39bc04ecd6245c6fe687bd9c100e1d483d745938326966cfad06d19",
+          "hash": "82362f217df267ed5d9059ee51cd3d6dbac85d19f6bb2caf5dc630d64e4ceeb0",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "84cf9324497252ea4b2054fe0ac80ad064f5e5c803b0fb1acd9bcf512abeb908",
+          "hash": "8343e8ee61d9213ebff09765a077da0022afd7a1a47bed202711447fcb00b052",
           "path": "site/package.json"
         },
         {
           "hash": "d7922b4d8a2329791e623d0dda8cd7825f0baaf4bf7c1137578710358fa3dd9c",
           "path": "site/public/favicon.svg"
+        },
+        {
+          "hash": "714401d88a882a6600c831d02cf7f99f968e107186864263d2a621440626f0de",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "sideEffect": true,
+              "specifier": "@astrojs/starlight/style/markdown.css",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            }
+          ],
+          "path": "site/src/components/MarkdownContent.astro"
+        },
+        {
+          "hash": "72dc9bfce60e52b00815dc24d705b72957be717c12e41adc9c61e0d77bf02d5f",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "Icon"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/components",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            }
+          ],
+          "path": "site/src/components/Search.astro"
         },
         {
           "constantOnly": true,
@@ -861,7 +906,7 @@
           "path": "site/src/content/docs/handbook/tools/artifact-diff.md"
         },
         {
-          "hash": "c83d72a883d486fd9292cd2b1065df5764eec2d612347c95132b39e9f5c0bfde",
+          "hash": "898210c005fe5d9e019e6d1de69c518db15c2d34ad27c13360e814f8ebdd5df7",
           "path": "site/src/content/docs/handbook/tools/artifact-export-to-path.md"
         },
         {
@@ -1041,7 +1086,7 @@
           "path": "site/src/content/docs/handbook/with-hermes.md"
         },
         {
-          "hash": "391533713539035d3c92282579d43de0f137067867fdb502d7eaea3c74601d2a",
+          "hash": "840d48ded2dbb0aee88f752395d53e3195ee6bb9f0418427765942412994c9c3",
           "importNames": [
             {
               "form": "import",
@@ -1171,11 +1216,11 @@
           "path": "site/src/site-config.ts"
         },
         {
-          "hash": "29ee8df91833e694bdba973126b34a6177de4cf01dab6d9ef7d3126e8e2b67fb",
+          "hash": "78c14558785a3d4e2a2f3eed2293c6f433868bf79e69ee54d90598d650b5a679",
           "path": "site/src/styles/global.css"
         },
         {
-          "hash": "2a311a0a90b692f20eb2577cd9d486b807b87c41b6ee478dd3341f94f43028da",
+          "hash": "7c75203814882ff98a3e1c3d2b58cab23fe34e3ba62186b34096940e8a7b38c2",
           "path": "site/src/styles/starlight-custom.css"
         },
         {
@@ -1369,15 +1414,79 @@
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 6,
+      "dynamicReads": 7,
       "dynamicSpawns": 1,
       "dynamicSpawnsInTests": 0,
-      "dynamicWrites": 1,
+      "dynamicWrites": 4,
       "entryPoints": [
         "src/index.ts"
       ],
       "externals": 0,
       "files": [
+        {
+          "exports": [
+            "isPathContained",
+            "resolveCanonicalPathAsync",
+            "resolveCanonicalPathSync"
+          ],
+          "failurePaths": [
+            {
+              "in": "resolveCanonicalPathSync",
+              "kind": "catch",
+              "line": 42
+            },
+            {
+              "in": "resolveCanonicalPathSync",
+              "kind": "throw",
+              "line": 45
+            },
+            {
+              "in": "resolveCanonicalPathSync",
+              "kind": "catch",
+              "line": 51
+            },
+            {
+              "in": "resolveCanonicalPathSync",
+              "kind": "throw",
+              "line": 53
+            },
+            {
+              "in": "resolveCanonicalPathSync",
+              "kind": "throw",
+              "line": 59
+            },
+            {
+              "in": "resolveCanonicalPathAsync",
+              "kind": "catch",
+              "line": 97
+            },
+            {
+              "in": "resolveCanonicalPathAsync",
+              "kind": "throw",
+              "line": 100
+            },
+            {
+              "in": "resolveCanonicalPathAsync",
+              "kind": "catch",
+              "line": 105
+            },
+            {
+              "in": "resolveCanonicalPathAsync",
+              "kind": "throw",
+              "line": 107
+            },
+            {
+              "in": "resolveCanonicalPathAsync",
+              "kind": "throw",
+              "line": 113
+            }
+          ],
+          "hash": "0407a4ecd6d61273bc5edd6bfb4d6e12a3297b8686462355ebf8fcc743152b39",
+          "importsFiles": [
+            "src/errors.ts"
+          ],
+          "path": "src/canonicalPath.ts"
+        },
         {
           "entry": "runCloudCheck",
           "entryRule": 4,
@@ -1803,95 +1912,95 @@
             {
               "in": "sha256File",
               "kind": "throw",
-              "line": 168
+              "line": 180
             },
             {
               "in": "sha256File",
               "kind": "throw",
-              "line": 187
+              "line": 199
             },
             {
               "in": "sha256File",
               "kind": "throw",
-              "line": 206
+              "line": 218
             },
             {
               "in": "sha256File",
               "kind": "throw",
-              "line": 214
+              "line": 226
             },
             {
               "in": "sha256File",
               "kind": "throw",
-              "line": 225
+              "line": 237
             },
             {
               "in": "assertChunkGeometry",
               "kind": "throw",
-              "line": 249
+              "line": 261
             },
             {
               "in": "openPinnedRead",
               "kind": "catch",
-              "line": 269
+              "line": 281
             },
             {
               "in": "openPinnedRead",
               "kind": "throw",
-              "line": 272
+              "line": 284
             },
             {
               "in": "openPinnedRead",
               "kind": "throw",
-              "line": 280
+              "line": 292
             },
             {
               "in": "indexCorpusBody",
               "kind": "catch",
-              "line": 339
+              "line": 351
             },
             {
               "in": "indexCorpusBody",
               "kind": "throw",
-              "line": 343
+              "line": 355
             },
             {
               "in": "indexCorpusBody",
               "kind": "throw",
-              "line": 349
+              "line": 361
             },
             {
               "in": "indexCorpusBody",
               "kind": "catch",
-              "line": 422
+              "line": 435
             },
             {
               "in": "indexCorpusBody",
               "kind": "catch",
-              "line": 439
+              "line": 452
             },
             {
               "in": "indexCorpusBody",
               "kind": "throw",
-              "line": 522
+              "line": 535
             },
             {
               "in": "indexCorpusBody",
               "kind": "catch",
-              "line": 603
+              "line": 616
             },
             {
               "in": "indexCorpusBody",
               "kind": "catch",
-              "line": 610
+              "line": 623
             },
             {
               "in": "indexCorpusBody",
               "kind": "throw",
-              "line": 614
+              "line": 627
             }
           ],
-          "hash": "1f9f9e9ee9dc57b35623c8b2f3943c5fa2cd9f4ac70d261b6b44e4340c1d5582",
+          "hash": "2e06229792249ffe1752c3eeed23415b55b54567bbc58affb4f385dd13397930",
           "importOrder": [
             "src/ollama.ts",
             "src/corpus/chunker.ts",
@@ -1943,7 +2052,10 @@
         {
           "exports": [
             "assertSafePath",
+            "assertSafePathAsync",
+            "clearAllowedRootsCache",
             "clearCompletedMarker",
+            "getAllowedRootsAsync",
             "loadManifest",
             "manifestPath",
             "saveManifest"
@@ -1951,103 +2063,130 @@
           "failurePaths": [
             {
               "kind": "catch",
-              "line": 37
+              "line": 38
             },
             {
               "in": "allowedRoots",
               "kind": "catch",
-              "line": 91
+              "line": 111
             },
             {
-              "in": "assertSafePath",
-              "kind": "throw",
-              "line": 102
-            },
-            {
-              "in": "assertSafePath",
-              "kind": "throw",
-              "line": 114
-            },
-            {
-              "in": "assertSafePath",
+              "in": "getAllowedRootsAsync",
               "kind": "catch",
-              "line": 134
-            },
-            {
-              "in": "assertSafePath",
-              "kind": "throw",
-              "line": 137
-            },
-            {
-              "in": "assertSafePath",
-              "kind": "throw",
               "line": 149
             },
             {
+              "in": "validateSafePathLexical",
+              "kind": "throw",
+              "line": 172
+            },
+            {
+              "in": "validateSafePathLexical",
+              "kind": "throw",
+              "line": 182
+            },
+            {
+              "in": "checkCandidateAgainstRoots",
+              "kind": "throw",
+              "line": 195
+            },
+            {
+              "in": "assertSafePath",
+              "kind": "catch",
+              "line": 210
+            },
+            {
+              "in": "assertSafePath",
+              "kind": "throw",
+              "line": 211
+            },
+            {
+              "in": "assertSafePath",
+              "kind": "throw",
+              "line": 213
+            },
+            {
+              "in": "assertSafePathAsync",
+              "kind": "catch",
+              "line": 239
+            },
+            {
+              "in": "assertSafePathAsync",
+              "kind": "throw",
+              "line": 240
+            },
+            {
+              "in": "assertSafePathAsync",
+              "kind": "throw",
+              "line": 242
+            },
+            {
               "in": "loadManifest",
               "kind": "catch",
-              "line": 307
+              "line": 403
             },
             {
               "in": "loadManifest",
               "kind": "throw",
-              "line": 308
+              "line": 404
             },
             {
               "in": "loadManifest",
               "kind": "throw",
-              "line": 337
+              "line": 433
             },
             {
               "in": "loadManifest",
               "kind": "throw",
-              "line": 350
+              "line": 446
             },
             {
               "in": "validateManifestShape",
               "kind": "throw",
-              "line": 367
+              "line": 463
             },
             {
               "in": "validateManifestShape",
               "kind": "throw",
-              "line": 370
+              "line": 466
             },
             {
               "in": "validateManifestShape",
               "kind": "throw",
-              "line": 385
+              "line": 481
             },
             {
               "in": "validateManifestShape",
               "kind": "throw",
-              "line": 393
+              "line": 489
             },
             {
               "in": "validateManifestShape",
               "kind": "throw",
-              "line": 401
+              "line": 497
             },
             {
               "in": "validateManifestShape",
               "kind": "throw",
-              "line": 409
+              "line": 505
             },
             {
               "in": "validateManifestShape",
               "kind": "throw",
-              "line": 421
+              "line": 517
             }
           ],
-          "hash": "5fc252ace576555eb56a864d40526448facbfaf838f1d6a4ae0dfc0322ef9f6e",
+          "hash": "c9fda734bd1389ce850d63aa9daa26bc2a24a0571a317d0cab75983f746e3b41",
           "importOrder": [
             "src/errors.ts",
+            "src/canonicalPath.ts",
             "src/corpus/storage.ts",
             "src/corpus/atomicWrite.ts",
             "src/corpus/lock.ts",
             "src/corpus/identity.ts"
           ],
           "importsFiles": [
+            "src/canonicalPath.ts",
             "src/corpus/atomicWrite.ts",
             "src/corpus/identity.ts",
             "src/corpus/lock.ts",
@@ -2065,50 +2204,50 @@
             {
               "in": "sha256FileWithEnoentRetry",
               "kind": "catch",
-              "line": 125
+              "line": 126
             },
             {
               "in": "sha256FileWithEnoentRetry",
               "kind": "throw",
-              "line": 127
+              "line": 128
             },
             {
               "in": "sha256FileWithEnoentRetry",
               "kind": "throw",
-              "line": 131
+              "line": 132
             },
             {
               "in": "refreshCorpusUnlocked",
               "kind": "throw",
-              "line": 151
+              "line": 152
             },
             {
               "in": "refreshCorpusUnlocked",
               "kind": "throw",
-              "line": 159
+              "line": 160
             },
             {
               "in": "refreshCorpusUnlocked",
               "kind": "catch",
-              "line": 172
+              "line": 173
             },
             {
               "in": "refreshCorpusUnlocked",
               "kind": "throw",
-              "line": 174
+              "line": 175
             },
             {
               "in": "refreshCorpusUnlocked",
               "kind": "catch",
-              "line": 197
+              "line": 199
             },
             {
               "in": "refreshCorpusUnlocked",
               "kind": "throw",
-              "line": 297
+              "line": 299
             }
           ],
-          "hash": "3c53f18e91ee1d3726721af6c3e0f547e85afb55e976cbc8ad388d5b651ba22b",
+          "hash": "9c78973a186d0f438849f6853c02098db1781868e443ffc135360b70414e0328",
           "importOrder": [
             "src/ollama.ts",
             "src/errors.ts",
@@ -2140,15 +2279,15 @@
             {
               "in": "scoreDense",
               "kind": "throw",
-              "line": 222
+              "line": 227
             },
             {
               "in": "searchCorpus",
               "kind": "throw",
-              "line": 329
+              "line": 334
             }
           ],
-          "hash": "da140a9b30193baa54fed3b34fd8402bcef1f64e8c357e91f333904b0bfc0fd9",
+          "hash": "27645d4fcc9b52de9651234e0a981e27918ba0f4ccc095e5ba0f7625f3fcd620",
           "importOrder": [
             "src/ollama.ts",
             "src/embedMath.ts",
@@ -2174,137 +2313,168 @@
         {
           "exports": [
             "assertValidCorpusName",
+            "clearCorpusCache",
             "corpusDir",
             "corpusPath",
+            "getCachedLexicalIndex",
+            "getCorpusCacheStats",
             "isCorpusStale",
             "listCorpora",
             "listCorporaDetailed",
             "loadCorpus",
             "rejectWin32NameAlias",
-            "saveCorpus"
+            "saveCorpus",
+            "setCachedLexicalIndex"
           ],
           "failurePaths": [
             {
               "kind": "catch",
-              "line": 39
+              "line": 40
             },
             {
               "in": "assertValidCorpusName",
               "kind": "throw",
-              "line": 111
+              "line": 112
             },
             {
               "in": "loadCorpus",
               "kind": "catch",
-              "line": 128
-            },
-            {
-              "in": "loadCorpus",
-              "kind": "throw",
-              "line": 129
-            },
-            {
-              "in": "loadCorpus",
-              "kind": "throw",
-              "line": 138
-            },
-            {
-              "in": "loadCorpus",
-              "kind": "throw",
-              "line": 150
-            },
-            {
-              "in": "validateCorpusShape",
-              "kind": "throw",
-              "line": 167
-            },
-            {
-              "in": "validateCorpusShape",
-              "kind": "throw",
-              "line": 175
-            },
-            {
-              "in": "validateCorpusShape",
-              "kind": "throw",
-              "line": 183
-            },
-            {
-              "in": "validateCorpusShape",
-              "kind": "throw",
-              "line": 199
-            },
-            {
-              "in": "validateCorpusShape",
-              "kind": "throw",
               "line": 207
             },
             {
-              "in": "validateCorpusShape",
+              "in": "loadCorpus",
               "kind": "throw",
-              "line": 215
+              "line": 212
+            },
+            {
+              "in": "loadCorpus",
+              "kind": "catch",
+              "line": 217
+            },
+            {
+              "in": "loadCorpus",
+              "kind": "throw",
+              "line": 222
+            },
+            {
+              "in": "loadCorpus",
+              "kind": "catch",
+              "line": 243
+            },
+            {
+              "in": "loadCorpus",
+              "kind": "throw",
+              "line": 244
+            },
+            {
+              "in": "loadCorpus",
+              "kind": "throw",
+              "line": 253
+            },
+            {
+              "in": "loadCorpus",
+              "kind": "throw",
+              "line": 265
             },
             {
               "in": "validateCorpusShape",
               "kind": "throw",
-              "line": 231
+              "line": 297
+            },
+            {
+              "in": "validateCorpusShape",
+              "kind": "throw",
+              "line": 305
+            },
+            {
+              "in": "validateCorpusShape",
+              "kind": "throw",
+              "line": 313
+            },
+            {
+              "in": "validateCorpusShape",
+              "kind": "throw",
+              "line": 329
+            },
+            {
+              "in": "validateCorpusShape",
+              "kind": "throw",
+              "line": 337
+            },
+            {
+              "in": "validateCorpusShape",
+              "kind": "throw",
+              "line": 345
+            },
+            {
+              "in": "validateCorpusShape",
+              "kind": "throw",
+              "line": 361
             },
             {
               "in": "rejectWin32NameAlias",
               "kind": "throw",
-              "line": 256
+              "line": 386
             },
             {
               "in": "rejectWin32NameAlias",
               "kind": "catch",
-              "line": 263
+              "line": 393
             },
             {
               "in": "rejectWin32NameAlias",
               "kind": "throw",
-              "line": 264
+              "line": 394
             },
             {
               "in": "saveCorpusUnlocked",
               "kind": "throw",
-              "line": 279
+              "line": 409
+            },
+            {
+              "in": "saveCorpusUnlocked",
+              "kind": "catch",
+              "line": 433
             },
             {
               "in": "listCorporaDetailed",
               "kind": "catch",
-              "line": 387
+              "line": 523
             },
             {
               "in": "listCorporaDetailed",
               "kind": "throw",
-              "line": 397
+              "line": 533
             },
             {
               "in": "listCorporaDetailed",
               "kind": "catch",
-              "line": 422
+              "line": 558
             },
             {
               "in": "isCorpusStale",
               "kind": "catch",
-              "line": 476
+              "line": 612
             },
             {
               "in": "isCorpusStale",
               "kind": "catch",
-              "line": 507
+              "line": 643
             }
           ],
-          "hash": "068732d5a14193c4f9f73645a27d313d5866f40b589fdb663e20d3da38f2f41b",
+          "hash": "b60ab48c34e447f4791c74fcbd1e2629e0eb8c4acfc0548799949875a3b7cfb5",
           "importOrder": [
             "src/errors.ts",
             "src/corpus/manifest.ts",
             "src/corpus/atomicWrite.ts",
             "src/corpus/lock.ts",
-            "src/corpus/identity.ts"
+            "src/corpus/identity.ts",
+            "src/corpus/lexical.ts"
           ],
           "importsFiles": [
             "src/corpus/atomicWrite.ts",
             "src/corpus/identity.ts",
+            "src/corpus/lexical.ts",
             "src/corpus/lock.ts",
             "src/corpus/manifest.ts",
             "src/errors.ts"
@@ -3421,7 +3591,17 @@
             "matchesProtectedPath",
             "normalizePath"
           ],
-          "hash": "105bb75233bf7eb7b969c8bc418746040ca665d0d345f1a69875d82ce362f5ba",
+          "failurePaths": [
+            {
+              "in": "matchesProtectedPath",
+              "kind": "catch",
+              "line": 200
+            }
+          ],
+          "hash": "b2baaae228b953d355eefacee4e4de87ab1e793d7cf0a4630fa7fc50215d1164",
+          "importsFiles": [
+            "src/canonicalPath.ts"
+          ],
           "path": "src/protectedPaths.ts"
         },
         {
@@ -3684,7 +3864,7 @@
           "exports": [
             "handleArtifactExportToPath"
           ],
-          "hash": "4724d3d67a32b22a9ad487442128b462e1dbae885c9b06f1a488550c646692ce",
+          "hash": "17262966d5277f66be65f67e533ff4c5767bd618b633439e1ddf2b2bcab2c96e",
           "importNames": [
             {
               "form": "import",
@@ -4045,97 +4225,130 @@
             {
               "in": "safeNormalize",
               "kind": "throw",
-              "line": 50
+              "line": 54
             },
             {
               "in": "safeNormalize",
               "kind": "throw",
-              "line": 59
+              "line": 63
+            },
+            {
+              "in": "resolveExportPath",
+              "kind": "catch",
+              "line": 76
+            },
+            {
+              "in": "resolveExportPath",
+              "kind": "throw",
+              "line": 77
+            },
+            {
+              "in": "resolveExportPath",
+              "kind": "throw",
+              "line": 79
             },
             {
               "in": "assertUnderAllowedRoots",
               "kind": "throw",
-              "line": 71
+              "line": 90
             },
             {
               "in": "assertUnderAllowedRoots",
               "kind": "throw",
-              "line": 93
+              "line": 99
             },
             {
               "in": "isExistingDirectory",
               "kind": "catch",
-              "line": 136
+              "line": 142
             },
             {
               "in": "exportArtifactMarkdown",
               "kind": "throw",
-              "line": 153
+              "line": 159
             },
             {
               "in": "exportArtifactMarkdown",
               "kind": "throw",
-              "line": 177
+              "line": 172
             },
             {
               "in": "exportArtifactMarkdown",
               "kind": "throw",
-              "line": 187
+              "line": 203
+            },
+            {
+              "in": "exportArtifactMarkdown",
+              "kind": "throw",
+              "line": 213
+            },
+            {
+              "in": "exportArtifactMarkdown",
+              "kind": "throw",
+              "line": 223
             },
             {
               "in": "exportArtifactMarkdown",
               "kind": "catch",
-              "line": 198
-            },
-            {
-              "in": "exportArtifactMarkdown",
-              "kind": "throw",
-              "line": 199
-            },
-            {
-              "in": "exportArtifactMarkdown",
-              "kind": "catch",
-              "line": 221
-            },
-            {
-              "in": "exportArtifactMarkdown",
-              "kind": "throw",
-              "line": 226
-            },
-            {
-              "in": "exportArtifactMarkdown",
-              "kind": "throw",
-              "line": 228
-            },
-            {
-              "in": "exportArtifactMarkdown",
-              "kind": "throw",
               "line": 233
             },
             {
               "in": "exportArtifactMarkdown",
               "kind": "throw",
-              "line": 235
+              "line": 234
             },
             {
               "in": "exportArtifactMarkdown",
               "kind": "catch",
-              "line": 246
+              "line": 257
             },
             {
               "in": "exportArtifactMarkdown",
               "kind": "throw",
-              "line": 248
+              "line": 262
             },
             {
               "in": "exportArtifactMarkdown",
               "kind": "throw",
-              "line": 250
+              "line": 264
+            },
+            {
+              "in": "exportArtifactMarkdown",
+              "kind": "throw",
+              "line": 269
+            },
+            {
+              "in": "exportArtifactMarkdown",
+              "kind": "throw",
+              "line": 271
+            },
+            {
+              "in": "exportArtifactMarkdown",
+              "kind": "catch",
+              "line": 282
+            },
+            {
+              "in": "exportArtifactMarkdown",
+              "kind": "throw",
+              "line": 284
+            },
+            {
+              "in": "exportArtifactMarkdown",
+              "kind": "throw",
+              "line": 286
             }
           ],
-          "hash": "d2acd297f558fade163d75ffa476f504da167d957b2860c1d57bbb441a43df70",
-          "importsFiles": [
+          "hash": "c4bf468fea6897f0f291a5348212c63e98927981a76802027d191ea18df963d8",
+          "importOrder": [
             "src/errors.ts",
+            "src/guardrails/writeConfirm.ts",
+            "src/canonicalPath.ts",
+            "src/tools/artifacts/scan.ts"
+          ],
+          "importsFiles": [
+            "src/canonicalPath.ts",
+            "src/errors.ts",
+            "src/guardrails/writeConfirm.ts",
             "src/tools/artifacts/scan.ts"
           ],
           "path": "src/tools/artifacts/export.ts"
@@ -4154,82 +4367,99 @@
             {
               "in": "safeNormalizePath",
               "kind": "throw",
-              "line": 77
+              "line": 78
             },
             {
               "in": "safeNormalizePath",
               "kind": "throw",
-              "line": 90
+              "line": 91
+            },
+            {
+              "in": "resolveOrFail",
+              "kind": "catch",
+              "line": 116
+            },
+            {
+              "in": "resolveOrFail",
+              "kind": "throw",
+              "line": 117
+            },
+            {
+              "in": "resolveOrFail",
+              "kind": "throw",
+              "line": 119
             },
             {
               "in": "assertPathUnderAllowedDir",
               "kind": "throw",
-              "line": 118
+              "line": 131
             },
             {
               "in": "safeListDir",
               "kind": "catch",
-              "line": 203
+              "line": 216
             },
             {
               "in": "safeListDir",
               "kind": "catch",
-              "line": 219
+              "line": 232
             },
             {
               "in": "scanAllArtifacts",
               "kind": "catch",
-              "line": 254
+              "line": 267
             },
             {
               "in": "scanAllArtifacts",
               "kind": "catch",
-              "line": 260
+              "line": 273
             },
             {
               "in": "resolveArtifactByIdentity",
               "kind": "throw",
-              "line": 301
+              "line": 314
             },
             {
               "in": "resolveArtifactByIdentity",
               "kind": "throw",
-              "line": 309
+              "line": 322
             },
             {
               "in": "readArtifactAtPath",
               "kind": "throw",
-              "line": 330
+              "line": 343
             },
             {
               "in": "readArtifactAtPath",
               "kind": "throw",
-              "line": 339
+              "line": 352
             },
             {
               "in": "readArtifactAtPath",
               "kind": "catch",
-              "line": 350
+              "line": 363
             },
             {
               "in": "readArtifactAtPath",
               "kind": "throw",
-              "line": 351
+              "line": 364
             },
             {
               "in": "readArtifactAtPath",
               "kind": "throw",
-              "line": 359
+              "line": 372
             }
           ],
-          "hash": "590d8f611af1846c7c1a4211992922de06250b6c3ce158fdfbc56d9efa7362b2",
+          "hash": "2bcd3910bd723babe799c1bbf1969a84ca7ca6e6d12db4a8375005004c930c36",
           "importOrder": [
             "src/errors.ts",
+            "src/canonicalPath.ts",
             "src/tools/packs/incidentPack.ts",
             "src/tools/packs/repoPack.ts",
             "src/tools/packs/changePack.ts"
           ],
           "importsFiles": [
+            "src/canonicalPath.ts",
             "src/errors.ts",
             "src/tools/packs/changePack.ts",
             "src/tools/packs/incidentPack.ts",
@@ -4310,45 +4540,65 @@
             {
               "in": "assertSafeFilePath",
               "kind": "throw",
-              "line": 62
+              "line": 63
             },
             {
               "in": "assertSafeFilePath",
               "kind": "throw",
-              "line": 71
+              "line": 72
+            },
+            {
+              "in": "resolveOrFailClosed",
+              "kind": "catch",
+              "line": 84
+            },
+            {
+              "in": "resolveOrFailClosed",
+              "kind": "throw",
+              "line": 85
+            },
+            {
+              "in": "resolveOrFailClosed",
+              "kind": "throw",
+              "line": 87
             },
             {
               "in": "assertCwdContained",
               "kind": "throw",
-              "line": 121
+              "line": 137
             },
             {
               "in": "assertCwdContained",
               "kind": "throw",
-              "line": 129
+              "line": 148
             },
             {
               "in": "assertCwdWithinOperatorCap",
               "kind": "throw",
-              "line": 150
+              "line": 172
             },
             {
               "in": "assertFileContained",
               "kind": "throw",
-              "line": 170
+              "line": 203
+            },
+            {
+              "in": "assertFileContained",
+              "kind": "throw",
+              "line": 211
             },
             {
               "in": "defaultSpawner",
               "kind": "catch",
-              "line": 276
+              "line": 318
             },
             {
               "in": "specFor",
               "kind": "throw",
-              "line": 369
+              "line": 411
             }
           ],
-          "hash": "3bbe028d8419a8438e9a273667c6d8ba77cbf1454039cc333c098f19893efa39",
+          "hash": "a00f95a648610a04095ed650d95b9282ef48202924bbc2faeaa9198b78e75a0a",
           "importNames": [
             {
               "form": "import",
@@ -4369,9 +4619,11 @@
             "src/guardrails/stringifiedArrayGuard.ts",
             "src/errors.ts",
             "src/runContext.ts",
-            "src/killTree.ts"
+            "src/killTree.ts",
+            "src/canonicalPath.ts"
           ],
           "importsFiles": [
+            "src/canonicalPath.ts",
             "src/envelope.ts",
             "src/errors.ts",
             "src/guardrails/stringifiedArrayGuard.ts",
@@ -4866,7 +5118,7 @@
               "line": 234
             }
           ],
-          "hash": "f2c939c78f2766095b3d0174fdcc66f0517c047cc94892a6be86a5f66b265eff",
+          "hash": "b0a5f1ea81c881717ca1989bb760e8b94bdf6f6e721d21c9529bbb54c4fea643",
           "importNames": [
             {
               "form": "import",
@@ -6072,9 +6324,19 @@
           ],
           "failurePaths": [
             {
-              "in": "safeAbsDir",
+              "in": "resolveDirOrFailClosed",
+              "kind": "catch",
+              "line": 50
+            },
+            {
+              "in": "resolveDirOrFailClosed",
               "kind": "throw",
-              "line": 57
+              "line": 51
+            },
+            {
+              "in": "resolveDirOrFailClosed",
+              "kind": "throw",
+              "line": 53
             },
             {
               "in": "safeAbsDir",
@@ -6082,38 +6344,50 @@
               "line": 65
             },
             {
-              "in": "resolvePackArtifactDir",
+              "in": "safeAbsDir",
               "kind": "throw",
-              "line": 99
+              "line": 73
             },
             {
               "in": "resolvePackArtifactDir",
               "kind": "throw",
-              "line": 108
+              "line": 109
+            },
+            {
+              "in": "resolvePackArtifactDir",
+              "kind": "throw",
+              "line": 120
             },
             {
               "in": "pathExists",
               "kind": "catch",
-              "line": 132
+              "line": 144
             },
             {
               "in": "tryReserve",
               "kind": "catch",
-              "line": 168
+              "line": 180
             },
             {
               "in": "tryReserve",
               "kind": "throw",
-              "line": 170
+              "line": 182
             },
             {
               "in": "resolveUniqueArtifactPaths",
               "kind": "throw",
-              "line": 191
+              "line": 203
             }
           ],
-          "hash": "493f22d59bcd392031a8df780eaded5968f698a58f9352d270d7495841168aba",
+          "hash": "e30efa828851f039269e38e18ecb9d93068a2cc5826e9a8a199e6664b4a91e67",
+          "importOrder": [
+            "src/corpus/atomicWrite.ts",
+            "src/errors.ts",
+            "src/guardrails/writeConfirm.ts",
+            "src/canonicalPath.ts"
+          ],
           "importsFiles": [
+            "src/canonicalPath.ts",
             "src/corpus/atomicWrite.ts",
             "src/errors.ts",
             "src/guardrails/writeConfirm.ts"
@@ -6800,14 +7074,14 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 13,
+          "reads": 15,
           "where": [
             "caller"
           ],
-          "writes": 8
+          "writes": 5
         },
         {
-          "reads": 17,
+          "reads": 16,
           "where": [
             "caller",
             "home:.ollama-intern/"
@@ -6885,6 +7159,13 @@
           "writes": 0
         },
         {
+          "reads": 1,
+          "where": [
+            "home"
+          ],
+          "writes": 0
+        },
+        {
           "reads": 0,
           "where": [
             "temp"
@@ -6892,13 +7173,13 @@
           "writes": 1
         }
       ],
-      "outsideReads": 42,
-      "outsideWrites": 19,
+      "outsideReads": 44,
+      "outsideWrites": 16,
       "role": "code",
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 101,
+      "testedBy": 102,
       "unresolvedSites": 0
     },
     {
@@ -9195,6 +9476,40 @@
           "testFramework": "vitest"
         },
         {
+          "hash": "804c693509f6fbb849d7136aa0b843b62224674bbb3f2c73cd85003a9ccb05db",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "names": [
+            "site/astro.config.mjs"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "tests/site-a11y.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "hash": "bc0616bbf578f62b279e61a065e4ac1e401b0e696e13d97988331a3396469208",
           "importNames": [
             {
@@ -9280,6 +9595,78 @@
             }
           ],
           "path": "tests/startupProbe.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "57a52e4d9405530f9256ac86f4a8f5083bbeb70271c636ec42ce5e3e0b222d45",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 15,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/tools/batchProofCheck.ts",
+            "src/protectedPaths.ts",
+            "src/tools/packs/artifactWrite.ts",
+            "src/tools/artifactExportToPath.ts",
+            "src/corpus/manifest.ts",
+            "src/corpus/storage.ts",
+            "src/corpus/searcher.ts",
+            "src/tools/corpusSearch.ts",
+            "src/tools/corpusAnswer.ts",
+            "src/profiles.ts",
+            "src/observability.ts",
+            "src/ollama.ts",
+            "src/envelope.ts",
+            "src/runContext.ts"
+          ],
+          "importsFiles": [
+            "src/corpus/manifest.ts",
+            "src/corpus/searcher.ts",
+            "src/corpus/storage.ts",
+            "src/envelope.ts",
+            "src/observability.ts",
+            "src/ollama.ts",
+            "src/profiles.ts",
+            "src/protectedPaths.ts",
+            "src/runContext.ts",
+            "src/tools/artifactExportToPath.ts",
+            "src/tools/batchProofCheck.ts",
+            "src/tools/corpusAnswer.ts",
+            "src/tools/corpusSearch.ts",
+            "src/tools/packs/artifactWrite.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "tests/stitch-security-perf.test.ts",
           "testFramework": "vitest"
         },
         {
@@ -12206,12 +12593,12 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 95
+          "files": 96
         },
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 105
+          "files": 107
         }
       ],
       "readers": [
@@ -12592,6 +12979,13 @@
         {
           "job": "verify",
           "matched": true,
+          "path": "tests/site-a11y.test.ts",
+          "runKind": "executes",
+          "via": "scripts/sync-doc-versions.mjs → vitest vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
           "path": "tests/sources.test.ts",
           "runKind": "executes",
           "via": "scripts/sync-doc-versions.mjs → vitest vitest.config.ts"
@@ -12600,6 +12994,13 @@
           "job": "verify",
           "matched": true,
           "path": "tests/startupProbe.test.ts",
+          "runKind": "executes",
+          "via": "scripts/sync-doc-versions.mjs → vitest vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "tests/stitch-security-perf.test.ts",
           "runKind": "executes",
           "via": "scripts/sync-doc-versions.mjs → vitest vitest.config.ts"
         },
@@ -12647,7 +13048,7 @@
           "via": "docker build Dockerfile"
         }
       ],
-      "runsCount": 53,
+      "runsCount": 55,
       "secrets": [
         "OLLAMA_CLOUD"
       ],
@@ -12665,7 +13066,7 @@
       "tests": [
         {
           "config": "vitest.config.ts",
-          "files": 102,
+          "files": 104,
           "job": "verify",
           "runner": "vitest",
           "step": "Run tests",
@@ -12687,7 +13088,7 @@
         },
         {
           "config": "vitest.config.ts",
-          "files": 102,
+          "files": 104,
           "job": "verify",
           "runner": "vitest",
           "step": "Doc markers in sync (sync-docs:check)",
@@ -12990,7 +13391,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 105
+          "files": 107
         },
         {
           "boundary": "src",
@@ -12999,7 +13400,7 @@
             "file": "src/cloudCheck.ts",
             "from": "tests/cloudCheck.test.ts"
           },
-          "files": 95
+          "files": 96
         }
       ],
       "readers": [],
@@ -13290,6 +13691,13 @@
         {
           "job": "drift",
           "matched": true,
+          "path": "tests/site-a11y.test.ts",
+          "runKind": "executes",
+          "via": "scripts/sync-doc-versions.mjs → vitest vitest.config.ts"
+        },
+        {
+          "job": "drift",
+          "matched": true,
           "path": "tests/sources.test.ts",
           "runKind": "executes",
           "via": "scripts/sync-doc-versions.mjs → vitest vitest.config.ts"
@@ -13298,6 +13706,13 @@
           "job": "drift",
           "matched": true,
           "path": "tests/startupProbe.test.ts",
+          "runKind": "executes",
+          "via": "scripts/sync-doc-versions.mjs → vitest vitest.config.ts"
+        },
+        {
+          "job": "drift",
+          "matched": true,
+          "path": "tests/stitch-security-perf.test.ts",
           "runKind": "executes",
           "via": "scripts/sync-doc-versions.mjs → vitest vitest.config.ts"
         },
@@ -13338,7 +13753,7 @@
           "via": "scripts/sync-doc-versions.mjs → vitest vitest.config.ts"
         }
       ],
-      "runsCount": 48,
+      "runsCount": 50,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -13354,7 +13769,7 @@
       "tests": [
         {
           "config": "vitest.config.ts",
-          "files": 102,
+          "files": 104,
           "job": "drift",
           "runner": "vitest",
           "step": "Check doc version/count markers (sync-docs:check)",
@@ -13517,7 +13932,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 5
+          "files": 7
         }
       ],
       "readers": [],
@@ -13773,12 +14188,12 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 95
+          "files": 96
         },
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 105
+          "files": 107
         }
       ],
       "readers": [],
@@ -14093,6 +14508,13 @@
         {
           "job": "npm",
           "matched": true,
+          "path": "tests/site-a11y.test.ts",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "job": "npm",
+          "matched": true,
           "path": "tests/sources.test.ts",
           "runKind": "executes",
           "via": "vitest vitest.config.ts"
@@ -14101,6 +14523,13 @@
           "job": "npm",
           "matched": true,
           "path": "tests/startupProbe.test.ts",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "job": "npm",
+          "matched": true,
+          "path": "tests/stitch-security-perf.test.ts",
           "runKind": "executes",
           "via": "vitest vitest.config.ts"
         },
@@ -14148,7 +14577,7 @@
           "via": "docker build Dockerfile"
         }
       ],
-      "runsCount": 50,
+      "runsCount": 52,
       "secrets": [
         "GITHUB_TOKEN"
       ],
@@ -14166,7 +14595,7 @@
       "tests": [
         {
           "config": "vitest.config.ts",
-          "files": 102,
+          "files": 104,
           "job": "npm",
           "runner": "vitest",
           "step": "Verify (typecheck + build + test)",
@@ -14280,7 +14709,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 94
+          "files": 95
         }
       ],
       "readers": [],
@@ -14323,7 +14752,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 94
+          "files": 95
         }
       ],
       "readers": [],
@@ -14376,8 +14805,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "74265d094bc93301491fb51fa7e301dbb82e1540",
-    "tracked": 360
+    "commit": "3f49d248b19be8210b0fd78d67023a0be9799fc4",
+    "tracked": 365
   },
   "landings": [
     {
@@ -14716,9 +15145,69 @@
           "call": "literal",
           "confidence": "ast",
           "fromTests": true
+        },
+        {
+          "by": "tests/site-a11y.test.ts",
+          "call": "existsSync",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "tests/site-a11y.test.ts",
+          "call": "readdirSync",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "site",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/site-a11y.test.ts",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/astro.config.mjs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/site-a11y.test.ts",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/package.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/site-a11y.test.ts",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/components/MarkdownContent.astro",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/site-a11y.test.ts",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/components/Search.astro",
       "writers": []
     },
     {
@@ -14806,12 +15295,48 @@
     {
       "readers": [
         {
+          "by": "tests/site-a11y.test.ts",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/pages/index.astro",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "scripts/sync-doc-versions.mjs",
           "call": "literal",
           "confidence": "ast"
         }
       ],
       "target": "site/src/site-config.ts",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/site-a11y.test.ts",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/styles/global.css",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/site-a11y.test.ts",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/styles/starlight-custom.css",
       "writers": []
     },
     {
@@ -15063,8 +15588,8 @@
       "manifest": "site/package.json",
       "name": "@mcptoolshop/site-theme",
       "purl": "pkg:npm/%40mcptoolshop/site-theme",
-      "range": "^2.2.0",
-      "version": "2.2.0",
+      "range": "^2.4.1",
+      "version": "2.4.1",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -15114,6 +15639,6 @@
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 105,
+  "testFiles": 107,
   "unassigned": []
 }
