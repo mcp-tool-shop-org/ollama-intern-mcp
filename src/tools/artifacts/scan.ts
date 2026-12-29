@@ -15,8 +15,9 @@
 import { readdir, readFile, stat } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { homedir } from "node:os";
-import { isAbsolute, join, normalize, resolve, sep } from "node:path";
+import { isAbsolute, join, normalize, resolve } from "node:path";
 import { InternError } from "../../errors.js";
+import { isPathContained, resolveCanonicalPathSync } from "../../canonicalPath.js";
 import type { IncidentPackArtifact } from "../packs/incidentPack.js";
 import type { RepoPackArtifact } from "../packs/repoPack.js";
 import type { ChangePackArtifact } from "../packs/changePack.js";
@@ -109,11 +110,23 @@ export function assertPathUnderAllowedDir(absPath: string, extraDirs: string[] =
     ...extraDirs.map(safeNormalizePath),
   ].map((d) => normalize(d));
   const normalized = safeNormalizePath(absPath);
-  const underAllowed = allowed.some((root) => {
-    // Ensure we match at a path boundary, not a prefix substring.
-    const rootWithSep = root.endsWith(sep) ? root : root + sep;
-    return normalized === root || normalized.startsWith(rootWithSep);
-  });
+  const resolveOrFail = (p: string, label: string): string => {
+    try {
+      return resolveCanonicalPathSync(p);
+    } catch (err) {
+      if (err instanceof InternError) throw err;
+      const code = (err as NodeJS.ErrnoException)?.code ?? "unknown";
+      throw new InternError(
+        "SCHEMA_INVALID",
+        `${label} could not be resolved safely (${code}): ${p}`,
+        "Pass a path without symlink loops or unreadable parent directories.",
+        false,
+      );
+    }
+  };
+  const canonicalTarget = resolveOrFail(normalized, "Artifact path");
+  const canonicalAllowed = allowed.map((root) => resolveOrFail(root, "Allowed artifact dir"));
+  const underAllowed = canonicalAllowed.some((root) => isPathContained(canonicalTarget, root));
   if (!underAllowed) {
     throw new InternError(
       "SCHEMA_INVALID",

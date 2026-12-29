@@ -27,7 +27,7 @@ import { callEvent } from "../observability.js";
 import { resolveTier } from "../tiers.js";
 import { embedWithTimeout } from "../guardrails/embedTimeout.js";
 import { loadCorpus, saveCorpus, type CorpusChunk, type CorpusFile } from "../corpus/storage.js";
-import { loadManifest, saveManifest, clearCompletedMarker, assertSafePath } from "../corpus/manifest.js";
+import { loadManifest, saveManifest, clearCompletedMarker, assertSafePathAsync } from "../corpus/manifest.js";
 import { withCorpusLock } from "../corpus/lock.js";
 import { canonicalFsPath } from "../corpus/identity.js";
 import { mintChunkId } from "../corpus/indexer.js";
@@ -128,7 +128,7 @@ export async function handleCorpusAmend(
     // still has to pass the safe-path check.
     const absPath = resolve(input.file_path);
     try {
-      assertSafePath(absPath);
+      await assertSafePathAsync(absPath);
     } catch (err) {
       // Re-wrap as CORPUS_AMEND_FAILED so callers can tell input-shape
       // rejections from generic schema failures. Preserve the original

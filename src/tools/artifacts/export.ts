@@ -18,14 +18,18 @@
  */
 
 import { readFile, writeFile, mkdir, stat } from "node:fs/promises";
-import { dirname, isAbsolute, normalize, relative } from "node:path";
+import { dirname, isAbsolute, normalize } from "node:path";
 import { InternError } from "../../errors.js";
+import { assertWriteAllowed } from "../../guardrails/writeConfirm.js";
+import { isPathContained, resolveCanonicalPathAsync } from "../../canonicalPath.js";
 import { assertPathUnderAllowedDir, type PackArtifact } from "./scan.js";
 
 export interface ExportOptions {
   target_path: string;
   allowed_roots: string[];
   overwrite?: boolean;
+  /** Explicit confirmation required when target_path (or its symlink target) matches a protected path. */
+  confirm_write?: boolean;
   /** Extra read-only search dirs — same allowlist readArtifactAtPath used for json_path. */
   extra_artifact_dirs?: string[];
   /** Scanned JSON path (not the untrusted artifact.json_path block). Sibling .md is derived from this. */
@@ -66,8 +70,23 @@ function safeNormalize(p: string, fieldName: string): string {
   return normalize(p);
 }
 
-function assertUnderAllowedRoots(target: string, allowed: string[]): void {
-  if (allowed.length === 0) {
+async function resolveExportPath(p: string, fieldName: string): Promise<string> {
+  try {
+    return await resolveCanonicalPathAsync(p);
+  } catch (err) {
+    if (err instanceof InternError) throw err;
+    const code = (err as NodeJS.ErrnoException)?.code ?? "unknown";
+    throw new InternError(
+      "SCHEMA_INVALID",
+      `${fieldName} could not be resolved safely (${code}): ${p}`,
+      "Pass a path without symlink loops or unreadable parent directories.",
+      false,
+    );
+  }
+}
+
+function assertUnderAllowedRoots(canonicalTarget: string, canonicalAllowed: string[]): void {
+  if (canonicalAllowed.length === 0) {
     throw new InternError(
       "SCHEMA_INVALID",
       "export refused: allowed_roots is empty.",
@@ -75,25 +94,12 @@ function assertUnderAllowedRoots(target: string, allowed: string[]): void {
       false,
     );
   }
-  // Canonical "is X under Y" check: after normalize(), path.relative()
-  // returns "" for the same path, a subpath for a descendant, or a path
-  // starting with ".." / an absolute path for anything that escapes the
-  // root. The prefix-string comparison this replaces is not safe on
-  // Windows where separators and drive letters can mask escapes.
-  const underOne = allowed.some((root) => {
-    const rel = relative(root, target);
-    if (rel === "") return true;
-    if (rel.startsWith("..")) return false;
-    if (isAbsolute(rel)) return false;
-    // rel splits on either separator on Windows; guard against a leading ".." segment.
-    const firstSeg = rel.split(/[/\\]/)[0];
-    return firstSeg !== "..";
-  });
+  const underOne = canonicalAllowed.some((root) => isPathContained(canonicalTarget, root));
   if (!underOne) {
     throw new InternError(
       "SCHEMA_INVALID",
-      `target_path is not under any allowed_root: ${target}`,
-      `Allowed roots: ${allowed.join(", ")}. Add the target's parent directory to allowed_roots, or pick a different target_path.`,
+      `target_path is not under any allowed_root: ${canonicalTarget}`,
+      `Allowed roots: ${canonicalAllowed.join(", ")}. Add the target's parent directory to allowed_roots, or pick a different target_path.`,
       false,
     );
   }
@@ -158,9 +164,29 @@ export async function exportArtifactMarkdown(
     );
   }
 
-  // Validate and assert allowed_roots.
+  // Validate and assert allowed_roots using canonical real paths (resolves
+  // symlinks, dangling symlinks, and symlinked parent directories).
   const normalizedRoots = opts.allowed_roots.map((r) => safeNormalize(r, "allowed_roots entry"));
-  assertUnderAllowedRoots(normalizedTarget, normalizedRoots);
+  const canonicalTarget = await resolveExportPath(normalizedTarget, "target_path");
+  if (!canonicalTarget.toLowerCase().endsWith(".md")) {
+    throw new InternError(
+      "SCHEMA_INVALID",
+      `target_path resolves to a non-.md file: ${canonicalTarget}`,
+      "Export writes markdown only. Symlinks targeting non-.md files are refused.",
+      false,
+    );
+  }
+  const canonicalRoots = await Promise.all(
+    normalizedRoots.map((r) => resolveExportPath(r, "allowed_roots entry")),
+  );
+  assertUnderAllowedRoots(canonicalTarget, canonicalRoots);
+
+  // Enforce the server-side protected-path write confirmation gate on BOTH
+  // the lexical path and the resolved canonical target.
+  assertWriteAllowed({ target_path: normalizedTarget, confirm_write: opts.confirm_write });
+  if (canonicalTarget !== normalizedTarget) {
+    assertWriteAllowed({ target_path: canonicalTarget, confirm_write: opts.confirm_write });
+  }
 
   // Read the artifact's existing markdown — this is a handoff, not a re-render.
   // Prefer the scanned JSON sibling over the untrusted artifact.markdown_path
@@ -192,9 +218,18 @@ export async function exportArtifactMarkdown(
     );
   }
   assertPathUnderAllowedDir(sourceMdPath, opts.extra_artifact_dirs ?? []);
+  const canonicalSourceMd = await resolveExportPath(sourceMdPath, "markdown_path");
+  if (!canonicalSourceMd.toLowerCase().endsWith(".md")) {
+    throw new InternError(
+      "SCHEMA_INVALID",
+      `markdown_path resolves to a non-.md file: ${canonicalSourceMd}`,
+      "Export reads the artifact markdown sibling of the scanned JSON only.",
+      false,
+    );
+  }
   let sourceMd: string;
   try {
-    sourceMd = await readFile(sourceMdPath, "utf8");
+    sourceMd = await readFile(canonicalSourceMd, "utf8");
   } catch (err) {
     throw new InternError(
       "SOURCE_PATH_NOT_FOUND",
@@ -208,28 +243,29 @@ export async function exportArtifactMarkdown(
   const exportedAt = new Date().toISOString();
   const body = renderProvenance(artifact, exportedAt) + sourceMd;
 
-  // Write atomically. We never pre-check existence (existsSync/stat → write
-  // is a TOCTOU — a file appearing in the gap would defeat the "never
-  // clobber by default" guarantee, CodeQL js/file-system-race). Instead the
-  // exclusive-create flag ('wx') IS the existence check: it fails with
-  // EEXIST rather than overwriting. Any directory diagnosis happens only
-  // AFTER a failed write, so no stat precedes a write on this path.
-  await mkdir(dirname(normalizedTarget), { recursive: true });
+  // Write atomically to the validated canonical target. We never pre-check
+  // existence (existsSync/stat → write is a TOCTOU — a file appearing in the
+  // gap would defeat the "never clobber by default" guarantee, CodeQL
+  // js/file-system-race). Instead the exclusive-create flag ('wx') IS the
+  // existence check: it fails with EEXIST rather than overwriting. Any
+  // directory diagnosis happens only AFTER a failed write, so no stat
+  // precedes a write on this path.
+  await mkdir(dirname(canonicalTarget), { recursive: true });
   let overwrote = false;
   try {
-    await writeFile(normalizedTarget, body, { encoding: "utf8", flag: "wx" });
+    await writeFile(canonicalTarget, body, { encoding: "utf8", flag: "wx" });
   } catch (err) {
     if ((err as NodeJS.ErrnoException).code !== "EEXIST") {
       // 'wx' failed for a reason other than "already exists" — e.g. the
       // path names an existing directory (EISDIR/EPERM on some platforms).
-      if (await isExistingDirectory(normalizedTarget)) {
+      if (await isExistingDirectory(canonicalTarget)) {
         throw directoryTargetError(normalizedTarget);
       }
       throw err;
     }
     // Path already exists.
     if (!opts.overwrite) {
-      if (await isExistingDirectory(normalizedTarget)) {
+      if (await isExistingDirectory(canonicalTarget)) {
         throw directoryTargetError(normalizedTarget);
       }
       throw new InternError(
@@ -242,9 +278,9 @@ export async function exportArtifactMarkdown(
     // Existing entry + overwrite: replace it. Writing to a directory throws
     // EISDIR, which we map to the friendly directory error.
     try {
-      await writeFile(normalizedTarget, body, { encoding: "utf8", flag: "w" });
+      await writeFile(canonicalTarget, body, { encoding: "utf8", flag: "w" });
     } catch (err2) {
-      if (await isExistingDirectory(normalizedTarget)) {
+      if (await isExistingDirectory(canonicalTarget)) {
         throw directoryTargetError(normalizedTarget);
       }
       throw err2;

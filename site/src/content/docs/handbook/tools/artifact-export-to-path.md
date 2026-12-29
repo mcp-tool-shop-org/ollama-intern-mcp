@@ -16,6 +16,7 @@ description: "Writes the artifact's EXISTING markdown to a caller-specified path
 | `target_path` | string | yes | — | Absolute target path. Must end in .md, must live under one of allowed_roots, no '..' segments. |
 | `allowed_roots` | string[] | yes | — | Absolute directories the export may write into. REQUIRED — the caller declares intent; the tool never guesses a default. Empty list is refused. |
 | `overwrite` | boolean | no | — | If true, replace an existing file at target_path. Default false; existing files refuse the export so re-runs never clobber hand-edits. |
+| `confirm_write` | boolean | no | — | Explicit confirmation required when target_path (or its symlink target) matches a protected path. |
 | `extra_artifact_dirs` | string[] | no | — | Extra read-only search dirs for locating the source artifact (same as artifact_read). |
 
 ## Full input schema
@@ -57,6 +58,10 @@ The JSON Schema below is generated from the same zod schema the server validates
     },
     "overwrite": {
       "description": "If true, replace an existing file at target_path. Default false; existing files refuse the export so re-runs never clobber hand-edits.",
+      "type": "boolean"
+    },
+    "confirm_write": {
+      "description": "Explicit confirmation required when target_path (or its symlink target) matches a protected path.",
       "type": "boolean"
     },
     "extra_artifact_dirs": {

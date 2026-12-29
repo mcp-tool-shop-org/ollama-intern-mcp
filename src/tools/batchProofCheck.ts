@@ -21,7 +21,7 @@
 
 import { z } from "zod";
 import { spawn } from "node:child_process";
-import { resolve, relative, isAbsolute } from "node:path";
+import { resolve, isAbsolute } from "node:path";
 import type { Envelope } from "../envelope.js";
 import { buildEnvelope } from "../envelope.js";
 import { callEvent } from "../observability.js";
@@ -29,6 +29,7 @@ import { strictStringArray } from "../guardrails/stringifiedArrayGuard.js";
 import { InternError } from "../errors.js";
 import type { RunContext } from "../runContext.js";
 import { killTree, KILL_GRACE_MS } from "../killTree.js";
+import { isPathContained, resolveCanonicalPathSync } from "../canonicalPath.js";
 
 /**
  * Reject file paths containing shell metacharacters.
@@ -77,25 +78,29 @@ export function assertSafeFilePath(p: string, fieldName = "files"): void {
   }
 }
 
-/**
- * Canonical "is child contained in root" check — mirrors export.ts's
- * allowed_roots gate. After resolving both, path.relative() from root to
- * child must not climb out ("..") and must not be absolute (a different
- * Windows drive resolves to an absolute relative path). Pure path math —
- * does not touch the filesystem.
- */
-function isContained(child: string, root: string): boolean {
-  const rel = relative(resolve(root), resolve(child));
-  return rel === "" || (!rel.startsWith("..") && !isAbsolute(rel));
+function resolveOrFailClosed(p: string, label: string): string {
+  try {
+    return resolveCanonicalPathSync(p);
+  } catch (err) {
+    if (err instanceof InternError) throw err;
+    const code = (err as NodeJS.ErrnoException)?.code ?? "unknown";
+    throw new InternError(
+      "SCHEMA_INVALID",
+      `batch_proof_check: ${label} could not be resolved safely (${code}): ${p}`,
+      "Pass a path without symlink loops or unreadable parent directories.",
+      false,
+    );
+  }
 }
 
 /**
  * H7-res: OPTIONAL operator-declared exec-surface cap. Caller-declared
  * allowed_roots is self-satisfiable — a prompt-injected caller can declare any
  * root and a matching cwd. When the operator sets INTERN_BATCH_PROOF_ALLOWED_ROOTS
- * (mirroring INTERN_CORPUS_ALLOWED_ROOTS), the cwd must ALSO be contained in an
- * operator root, so a caller cannot widen the surface. Returns null (no cap)
- * when unset — caller-declared roots govern, preserving prior behavior.
+ * (mirroring INTERN_CORPUS_ALLOWED_ROOTS), the cwd AND every files[] argument
+ * must ALSO be contained in an operator root (after symlink resolution), so a
+ * caller cannot widen the surface. Returns null (no cap) when unset —
+ * caller-declared roots govern, preserving prior behavior.
  */
 function operatorAllowedRoots(): string[] | null {
   const raw = process.env.INTERN_BATCH_PROOF_ALLOWED_ROOTS;
@@ -108,15 +113,26 @@ function operatorAllowedRoots(): string[] | null {
   return roots.length > 0 ? roots : null;
 }
 
+function canonicalOperatorAllowedRoots(): string[] | null {
+  const opRoots = operatorAllowedRoots();
+  if (!opRoots) return null;
+  return opRoots.map((root) => resolveOrFailClosed(root, "INTERN_BATCH_PROOF_ALLOWED_ROOTS entry"));
+}
+
 /**
  * H7: refuse a caller-supplied cwd that isn't contained in a caller-declared
  * allowed_root. batch_proof_check shells out to eslint/pytest/etc., which
  * execute config + plugins FROM the cwd — an undeclared cwd is an
  * arbitrary-code-execution surface. Throws SCHEMA_INVALID (before any child
  * is spawned) when allowed_roots is missing/empty or the cwd escapes. H7-res:
- * ALSO enforce the operator env cap (a caller can't widen it).
+ * ALSO enforce the operator env cap (a caller can't widen it), after full
+ * symlink resolution.
  */
-function assertCwdContained(cwd: string, allowedRoots: string[] | undefined): void {
+function assertCwdContained(
+  canonicalCwd: string,
+  allowedRoots: string[] | undefined,
+  canonicalOpRoots: string[] | null,
+): string[] {
   if (!allowedRoots || allowedRoots.length === 0) {
     throw new InternError(
       "SCHEMA_INVALID",
@@ -125,16 +141,20 @@ function assertCwdContained(cwd: string, allowedRoots: string[] | undefined): vo
       false,
     );
   }
-  if (!allowedRoots.some((root) => isContained(cwd, root))) {
+  const canonicalAllowedRoots = allowedRoots.map((root) =>
+    resolveOrFailClosed(root, "allowed_roots entry"),
+  );
+  if (!canonicalAllowedRoots.some((root) => isPathContained(canonicalCwd, root))) {
     throw new InternError(
       "SCHEMA_INVALID",
-      `batch_proof_check: cwd is not contained in any allowed_roots: ${cwd}`,
+      `batch_proof_check: cwd is not contained in any allowed_roots: ${canonicalCwd}`,
       `Allowed roots: ${allowedRoots.join(", ")}. Add the cwd's parent to allowed_roots, or pick a cwd inside a declared root.`,
       false,
     );
   }
   // H7-res: the operator cap wins over the (self-satisfiable) caller roots.
-  assertCwdWithinOperatorCap(cwd);
+  assertCwdWithinOperatorCap(canonicalCwd, canonicalOpRoots);
+  return canonicalAllowedRoots;
 }
 
 /**
@@ -144,36 +164,58 @@ function assertCwdContained(cwd: string, allowedRoots: string[] | undefined): vo
  * restricts the exec surface is bypassed by simply omitting the parameter (the
  * jury caught exactly this). No-op when the cap is unset.
  */
-function assertCwdWithinOperatorCap(cwd: string): void {
-  const opRoots = operatorAllowedRoots();
-  if (opRoots && !opRoots.some((root) => isContained(cwd, root))) {
+function assertCwdWithinOperatorCap(
+  canonicalCwd: string,
+  canonicalOpRoots: string[] | null,
+): void {
+  if (canonicalOpRoots && !canonicalOpRoots.some((root) => isPathContained(canonicalCwd, root))) {
     throw new InternError(
       "SCHEMA_INVALID",
-      `batch_proof_check: cwd is outside the operator-declared INTERN_BATCH_PROOF_ALLOWED_ROOTS: ${cwd}`,
-      `The operator restricted proof runs to: ${opRoots.join(", ")}. A caller cannot widen this — pick a cwd inside an operator-allowed root, or ask the operator to adjust INTERN_BATCH_PROOF_ALLOWED_ROOTS.`,
+      `batch_proof_check: cwd is outside the operator-declared INTERN_BATCH_PROOF_ALLOWED_ROOTS: ${canonicalCwd}`,
+      `The operator restricted proof runs to: ${canonicalOpRoots.join(", ")}. A caller cannot widen this — pick a cwd inside an operator-allowed root, or ask the operator to adjust INTERN_BATCH_PROOF_ALLOWED_ROOTS.`,
       false,
     );
   }
 }
 
 /**
- * files[] are appended onto eslint/pytest/ruff argv, so they must sit
- * under the spawn cwd or a caller-declared allowed_root — same
- * containment math as the cwd/export gates. Relative entries resolve
- * against the spawn cwd (not process.cwd()), matching how the child
- * will see them.
+ * files[] are appended onto eslint/pytest/ruff argv, so after resolving
+ * symlinks (including dangling symlinks & symlinked parent directories) they
+ * must sit under:
+ *   1. the canonical spawn cwd or a canonical caller-declared allowed_root, AND
+ *   2. INTERN_BATCH_PROOF_ALLOWED_ROOTS whenever the operator set that cap
+ *      (so an untrusted caller cannot widen allowed_roots or follow a symlink
+ *      outside the operator-allowed surface).
+ * Relative entries resolve against the spawn cwd (not process.cwd()), matching
+ * how the child will see them. Returns the canonicalized target path.
  */
-function assertFileContained(p: string, cwd: string, allowedRoots: string[] | undefined): void {
-  const resolvedFile = isAbsolute(p) ? resolve(p) : resolve(cwd, p);
-  const roots = [cwd, ...(allowedRoots ?? [])];
-  if (!roots.some((root) => isContained(resolvedFile, root))) {
+function assertFileContained(
+  p: string,
+  canonicalCwd: string,
+  canonicalAllowedRoots: string[],
+  canonicalOpRoots: string[] | null,
+): string {
+  const candidate = isAbsolute(p) ? resolve(p) : resolve(canonicalCwd, p);
+  const canonicalFile = resolveOrFailClosed(candidate, "files[] path");
+  assertSafeFilePath(canonicalFile, "files");
+  const roots = [canonicalCwd, ...canonicalAllowedRoots];
+  if (!roots.some((root) => isPathContained(canonicalFile, root))) {
     throw new InternError(
       "SCHEMA_INVALID",
       `batch_proof_check: files[] path is not contained in cwd/allowed_roots: ${p}`,
-      `Resolved to ${resolvedFile}. Allowed roots: ${roots.join(", ")}. Pass a path inside the proof cwd or a declared allowed_root.`,
+      `Resolved to ${canonicalFile}. Allowed roots: ${roots.join(", ")}. Pass a path inside the proof cwd or a declared allowed_root.`,
       false,
     );
   }
+  if (canonicalOpRoots && !canonicalOpRoots.some((root) => isPathContained(canonicalFile, root))) {
+    throw new InternError(
+      "SCHEMA_INVALID",
+      `batch_proof_check: files[] path is outside the operator-declared INTERN_BATCH_PROOF_ALLOWED_ROOTS: ${p}`,
+      `Resolved to ${canonicalFile}. The operator restricted proof runs to: ${canonicalOpRoots.join(", ")}. A caller cannot widen this — pick a file inside an operator-allowed root, or ask the operator to adjust INTERN_BATCH_PROOF_ALLOWED_ROOTS.`,
+      false,
+    );
+  }
+  return canonicalFile;
 }
 
 export const batchProofCheckSchema = z.object({
@@ -463,15 +505,21 @@ export async function handleBatchProofCheck(
   // containment check and spawn. A relative input.cwd would otherwise be
   // re-resolved against process.cwd() at spawn time — so the path validated
   // wouldn't be byte-identical to the path the child actually launches from.
-  const cwd = input.cwd !== undefined ? resolve(input.cwd) : process.cwd();
+  const rawCwd = input.cwd !== undefined ? resolve(input.cwd) : process.cwd();
+  const cwd = resolveOrFailClosed(rawCwd, "cwd");
+  const canonicalOpRoots = canonicalOperatorAllowedRoots();
+  let canonicalAllowedRoots: string[];
   if (input.cwd !== undefined) {
-    assertCwdContained(cwd, input.allowed_roots);
+    canonicalAllowedRoots = assertCwdContained(cwd, input.allowed_roots, canonicalOpRoots);
   } else {
     // H7-res follow-up (jury finding): no caller cwd, but the operator cap (if
     // set) still bounds the exec surface — an operator restricting proof runs
     // must not be bypassed by omitting cwd. The default is the server's own
     // process.cwd(); a cap that excludes it is honored.
-    assertCwdWithinOperatorCap(cwd);
+    assertCwdWithinOperatorCap(cwd, canonicalOpRoots);
+    canonicalAllowedRoots = (input.allowed_roots ?? []).map((root) =>
+      resolveOrFailClosed(root, "allowed_roots entry"),
+    );
   }
   const timeoutMs = input.timeout_ms ?? 60_000;
 
@@ -479,15 +527,17 @@ export async function handleBatchProofCheck(
   // with `shell: true` on Windows (required for npm-shim resolution); cmd.exe
   // would otherwise expand & | ; ^ " > < and friends inside arguments,
   // turning a caller-controlled file path into a command-injection vector.
+  let validatedFiles: string[] | undefined;
   if (input.files) {
+    validatedFiles = [];
     for (const p of input.files) {
       assertSafeFilePath(p, "files");
-      assertFileContained(p, cwd, input.allowed_roots);
+      validatedFiles.push(assertFileContained(p, cwd, canonicalAllowedRoots, canonicalOpRoots));
     }
   }
 
   const checkResults = await Promise.all(
-    input.checks.map((c) => runOne(c, input.files, cwd, timeoutMs)),
+    input.checks.map((c) => runOne(c, validatedFiles, cwd, timeoutMs)),
   );
 
   const result: BatchProofCheckResult = {

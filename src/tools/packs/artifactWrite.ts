@@ -22,11 +22,12 @@
  */
 import { access, mkdir, open } from "node:fs/promises";
 import { homedir } from "node:os";
-import { isAbsolute, join, normalize, relative, resolve } from "node:path";
+import { isAbsolute, join, normalize } from "node:path";
 import { randomBytes } from "node:crypto";
 import { atomicWriteFile } from "../../corpus/atomicWrite.js";
 import { InternError } from "../../errors.js";
 import { assertWriteAllowed } from "../../guardrails/writeConfirm.js";
+import { isPathContained, resolveCanonicalPathSync } from "../../canonicalPath.js";
 
 export interface ArtifactPaths {
   slug: string;
@@ -43,12 +44,19 @@ function hasParentSegment(p: string): boolean {
   return p.split(/[/\\]/).includes("..");
 }
 
-function isUnderRoot(child: string, root: string): boolean {
-  const rel = relative(resolve(root), resolve(child));
-  if (rel === "") return true;
-  if (rel.startsWith("..")) return false;
-  if (isAbsolute(rel)) return false;
-  return rel.split(/[/\\]/)[0] !== "..";
+function resolveDirOrFailClosed(p: string, fieldName: string): string {
+  try {
+    return resolveCanonicalPathSync(p);
+  } catch (err) {
+    if (err instanceof InternError) throw err;
+    const code = (err as NodeJS.ErrnoException)?.code ?? "unknown";
+    throw new InternError(
+      "SCHEMA_INVALID",
+      `${fieldName} could not be resolved safely (${code}): ${p}`,
+      "Pass a directory without symlink loops or unreadable parent directories.",
+      false,
+    );
+  }
 }
 
 /** Absolute, no `..` — same lexical gate as artifact export. */
@@ -90,9 +98,11 @@ export function resolvePackArtifactDir(opts: {
     return opts.defaultDir;
   }
   const dir = safeAbsDir(opts.artifact_dir, "artifact_dir");
+  const canonicalDir = resolveDirOrFailClosed(dir, "artifact_dir");
   const internRoot = internArtifactRoot();
-  if (isUnderRoot(dir, internRoot)) {
-    return dir;
+  const canonicalInternRoot = resolveDirOrFailClosed(internRoot, "INTERN_ARTIFACT_DIR");
+  if (isPathContained(canonicalDir, canonicalInternRoot)) {
+    return canonicalDir;
   }
   const roots = opts.allowed_roots ?? [];
   if (roots.length === 0) {
@@ -103,8 +113,10 @@ export function resolvePackArtifactDir(opts: {
       false,
     );
   }
-  const normalizedRoots = roots.map((r) => safeAbsDir(r, "allowed_roots entry"));
-  if (!normalizedRoots.some((root) => isUnderRoot(dir, root))) {
+  const canonicalRoots = roots.map((r) =>
+    resolveDirOrFailClosed(safeAbsDir(r, "allowed_roots entry"), "allowed_roots entry"),
+  );
+  if (!canonicalRoots.some((root) => isPathContained(canonicalDir, root))) {
     throw new InternError(
       "SCHEMA_INVALID",
       `artifact_dir is not under INTERN_ARTIFACT_DIR or any allowed_root: ${dir}`,
@@ -112,7 +124,7 @@ export function resolvePackArtifactDir(opts: {
       false,
     );
   }
-  return dir;
+  return canonicalDir;
 }
 
 /** Draft confirm_write / protected-path gate on pack write targets. */
