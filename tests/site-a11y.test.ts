@@ -48,9 +48,9 @@ function collectHtmlFiles(dir: string): string[] {
 }
 
 describe("site/package.json — site-theme and security overrides", () => {
-  it("uses @mcptoolshop/site-theme ^2.4.1 and patched transitive overrides", () => {
+  it("uses @mcptoolshop/site-theme ^2.4.2 and patched transitive overrides", () => {
     const pkg = JSON.parse(readFileSync(path.join(SITE_DIR, "package.json"), "utf8"));
-    expect(pkg.dependencies["@mcptoolshop/site-theme"]).toBe("^2.4.1");
+    expect(pkg.dependencies["@mcptoolshop/site-theme"]).toBe("^2.4.2");
     expect(pkg.overrides["postcss-selector-parser"]).toBe("^7.2.1");
     expect(pkg.overrides["css-what"]).toBe("^8.1.0");
     expect(pkg.overrides["domutils"]).toBe("^4.1.2");
@@ -141,6 +141,14 @@ describe("site/src/styles/starlight-custom.css — scoped dark and WCAG AA light
     expect(contrastRatio(light["--sl-color-accent-high"], light["--sl-color-accent-low"])).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(light["--sl-color-text-invert"], light["--sl-color-bg-accent"])).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(light["--sl-color-gray-2"], light["--sl-color-gray-6"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(light["--sl-color-accent-high"], light["--sl-color-bg-inline-code"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(light["--sl-color-white"], "#d4d4d8")).toBeGreaterThanOrEqual(4.5);
+    expect(css).toContain(":root[data-theme='light'] .sl-markdown-content a code:not(:where(.not-content *))");
+    expect(css).toContain("site-search button[data-open-modal] > kbd");
+    expect(css).toContain(".st-table-wrap");
+    expect(css).toContain("display: table;");
+    expect(css).toContain("overflow: visible;");
+    expect(css).toContain("margin-top: 0;");
 
     // Borders / UI boundaries >= 3:1
     for (const bg of [light["--sl-color-bg"], light["--sl-color-bg-nav"], light["--sl-color-bg-sidebar"]]) {
@@ -162,16 +170,18 @@ describe("Starlight overrides and landing page wiring", () => {
     expect(cfg).toContain("node.properties.ariaLabel = label");
   });
 
-  it("wraps handbook tables in focusable scrollable regions in MarkdownContent.astro", () => {
+  it("wraps handbook tables in focusable scrollable regions via site-theme accessible-tables", () => {
     const src = readFileSync(path.join(SITE_DIR, "src/components/MarkdownContent.astro"), "utf8");
-    expect(src).toContain("@astrojs/starlight/style/markdown.css");
-    expect(src).toContain('class="sl-table-scroll" tabindex="0" role="region"');
-    expect(src).toContain("Scrollable data table");
+    expect(src).toContain("@astrojs/starlight/components/MarkdownContent.astro");
+    expect(src).toContain("@mcptoolshop/site-theme/accessible-tables");
+    expect(src).toContain("wrapAccessibleTablesHtml");
   });
 
-  it("marks decorative <kbd> shortcut container aria-hidden in Search.astro", () => {
+  it("removes Search shortcut <kbd> to satisfy WCAG 2.5.3 Label in Name", () => {
     const src = readFileSync(path.join(SITE_DIR, "src/components/Search.astro"), "utf8");
-    expect(src).toMatch(/<kbd[^>]*aria-hidden="true"[^>]*>/);
+    expect(src).toContain("@astrojs/starlight/components/Search.astro");
+    expect(src).toContain("shortcut.remove()");
+    expect(src).toContain("display: none !important;");
   });
 
   it("adds ResizeObserver scrollable-region script to landing page index.astro", () => {
@@ -197,7 +207,7 @@ describe("built site/dist accessibility invariants", () => {
       const html = readFileSync(file, "utf8");
       const searchBtn = html.match(/<button[^>]*data-open-modal[\s\S]*?<\/button>/);
       expect(searchBtn, `missing search button in ${file}`).not.toBeNull();
-      expect(searchBtn![0], `search <kbd> missing aria-hidden in ${file}`).toMatch(/<kbd\b[^>]*aria-hidden="true"/);
+      expect(html, `missing Search <kbd> removal script in ${file}`).toContain("shortcut.remove()");
 
       for (const m of html.matchAll(/<pre\b[^>]*>/g)) {
         preCount += 1;
@@ -208,9 +218,9 @@ describe("built site/dist accessibility invariants", () => {
 
       for (const m of html.matchAll(/<table\b[^>]*>/g)) {
         tableCount += 1;
-        const prefix = html.slice(Math.max(0, m.index! - 120), m.index!);
-        expect(prefix, `<table> missing sl-table-scroll wrapper in ${file}`).toMatch(
-          /class="sl-table-scroll" tabindex="0" role="region" aria-label="Scrollable data table \d+"/,
+        const prefix = html.slice(Math.max(0, m.index! - 200), m.index!);
+        expect(prefix, `<table> missing st-table-wrap wrapper in ${file}`).toMatch(
+          /class="st-table-wrap" tabindex="0" role="group" aria-label="[^"]+"/,
         );
       }
     }
@@ -237,6 +247,6 @@ describe("built site/dist accessibility invariants", () => {
     expect(allCss).toContain("overflow-wrap:anywhere");
     expect(allCss).toContain(":root:not([data-theme=light])");
     expect(allCss).toContain(":root[data-theme=light]");
-    expect(allCss).toContain(".sl-table-scroll");
+    expect(allCss).toContain(".st-table-wrap");
   });
 });
