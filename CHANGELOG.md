@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.12.2] - 2026-12-29
+
+### Security
+- **IPv6 loopback guard hardening ([#131](https://github.com/mcp-tool-shop-org/ollama-intern-mcp/pull/131)):** Tightened Ollama base-URL loopback validation to handle bracketed IPv6 literal forms cleanly without bypassing local-only checks.
+
+### Performance
+- **Single-pass corpus refresh & Float32Array cosine search ([#131](https://github.com/mcp-tool-shop-org/ollama-intern-mcp/pull/131)):** Replaced repeated corpus manifest scans with single-pass refresh (`5.9x` faster) and pre-normalized `Float32Array` cosine search (`36.4x` faster, `~1.50ms`).
+
+### Accessibility & Site
+- **Docs site `@mcptoolshop/site-theme@2.4.2` rollout ([#130](https://github.com/mcp-tool-shop-org/ollama-intern-mcp/pull/130)):** Upgraded `site/` to `@mcptoolshop/site-theme@^2.4.2` and aligned WCAG 2.2 AA mobile navigation, contrast, and focus-ring overrides.
+
 ## [2.12.1] - 2026-12-29
 
 ### Security
