@@ -1,5 +1,10 @@
 import { describe, it, expect } from "vitest";
-import { cosine, rankByCosine } from "../src/embedMath.js";
+import {
+  buildNormalizedVectors,
+  cosine,
+  rankByCosine,
+  rankByPreNormalized,
+} from "../src/embedMath.js";
 import { InternError } from "../src/errors.js";
 
 describe("cosine", () => {
@@ -80,5 +85,70 @@ describe("rankByCosine", () => {
     );
     expect(ranked[0].item).toBe("second");
     expect(ranked[0].originalIndex).toBe(1);
+  });
+});
+
+describe("buildNormalizedVectors + rankByPreNormalized", () => {
+  it("matches cosine/rankByCosine parity on frozen arrays, zero vectors, non-finite values, and extreme magnitudes", () => {
+    const items = ["a", "b", "c", "d", "e"];
+    const vecs = items.map((_, i) =>
+      Object.freeze(
+        i === 0
+          ? [1e200, 1e200, 0]
+          : i === 1
+            ? [0, 0, 0]
+            : i === 2
+              ? [1, 2, 3]
+              : i === 3
+                ? [-1, -2, -3]
+                : [1e-200, 0, 0],
+      ),
+    );
+    const index = buildNormalizedVectors(vecs);
+    expect(index.dims).toBeUndefined();
+    expect(index.data).toBeInstanceOf(Float32Array);
+
+    const query = Object.freeze([1, 2, 3]);
+    const preRanked = rankByPreNormalized(query, index, items);
+    const directRanked = rankByCosine(
+      [...query],
+      items.map((item, i) => ({ item, vec: [...vecs[i]] })),
+    );
+    expect(preRanked.map((r) => r.item)).toEqual(directRanked.map((r) => r.item));
+    for (let i = 0; i < preRanked.length; i++) {
+      expect(preRanked[i].score).toBeCloseTo(directRanked[i].score, 5);
+    }
+
+    // Zero query vector produces 0 scores (or NaN if candidate is non-finite).
+    const zeroQuery = rankByPreNormalized([0, 0, 0], index, items);
+    for (const r of zeroQuery) expect(r.score).toBe(0);
+
+    // Non-finite query vector produces NaN scores.
+    const nanQuery = rankByPreNormalized([NaN, 1, 2], index, items);
+    for (const r of nanQuery) expect(Number.isNaN(r.score)).toBe(true);
+  });
+
+  it("throws EMBED_DIMENSION_MISMATCH for query mismatch and mixed-dimension indices", () => {
+    const uniform = buildNormalizedVectors([
+      [1, 0],
+      [0, 1],
+    ]);
+    expect(() => rankByPreNormalized([1, 0, 0], uniform, ["a", "b"])).toThrow(InternError);
+
+    const mixed = buildNormalizedVectors([
+      [1, 0],
+      [1, 0, 0],
+    ]);
+    expect(mixed.dims).toBeInstanceOf(Int32Array);
+    expect(() => rankByPreNormalized([1, 0], mixed, ["a", "b"])).toThrow(InternError);
+  });
+
+  it("handles empty corpus and zero-dim vectors cleanly", () => {
+    const empty = buildNormalizedVectors([]);
+    expect(rankByPreNormalized([1, 0], empty, [])).toEqual([]);
+
+    const zeroDim = buildNormalizedVectors([[], []]);
+    const res = rankByPreNormalized([], zeroDim, ["x", "y"]);
+    expect(res.map((r) => r.score)).toEqual([0, 0]);
   });
 });

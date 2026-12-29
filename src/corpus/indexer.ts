@@ -64,6 +64,14 @@ export function mintChunkId(
   return `${corpusName}-${pathHash}-${contentHash}-${chunkIndex.toString(16).padStart(6, "0")}`;
 }
 
+export interface PrefetchedFileInfo {
+  hash: string;
+  mtime: string;
+  contentLength: number;
+  /** Present for added/changed files so chunking skips a second disk read. */
+  content?: string;
+}
+
 export interface IndexParams {
   name: string;
   paths: string[];
@@ -71,6 +79,20 @@ export interface IndexParams {
   chunk_chars?: number;
   chunk_overlap?: number;
   client: OllamaClient;
+  /**
+   * Optional pre-validated file metadata/hashes computed by `refreshCorpus`
+   * (keyed by `canonicalFsPath(absPath)`) to avoid double-hashing unchanged files.
+   */
+  prefetchedFiles?: Map<string, PrefetchedFileInfo>;
+  /**
+   * Optional preloaded corpus snapshot from `refreshCorpus` to avoid reloading.
+   */
+  preloadedCorpus?: CorpusFile | null;
+  /**
+   * Optional preloaded manifest from `refreshCorpus` to avoid reloading and
+   * re-validating all declared paths multiple times.
+   */
+  preloadedManifest?: CorpusManifest | null;
   /**
    * Optional progress callback invoked after each input file is processed
    * (success OR failure). `done` counts files that have been handled,
@@ -346,13 +368,17 @@ async function indexCorpusBody(params: IndexParams): Promise<IndexReport> {
   // file fresh under the current schema (which is the whole point of
   // re-indexing after a bump).
   let existing: CorpusFile | null = null;
-  try {
-    existing = await loadCorpus(params.name);
-  } catch (err) {
-    if (err instanceof InternError && err.code === "SCHEMA_INVALID") {
-      existing = null;
-    } else {
-      throw err;
+  if (params.preloadedCorpus !== undefined) {
+    existing = params.preloadedCorpus;
+  } else {
+    try {
+      existing = await loadCorpus(params.name);
+    } catch (err) {
+      if (err instanceof InternError && err.code === "SCHEMA_INVALID") {
+        existing = null;
+      } else {
+        throw err;
+      }
     }
   }
   // Refuse silent embed-model mismatch. Mixing vectors from different
@@ -428,24 +454,65 @@ async function indexCorpusBody(params: IndexParams): Promise<IndexReport> {
 
   const failedPaths: IndexFailedPath[] = [];
   const allowedRoots = await getAllowedRootsAsync();
+  const prefetchedFiles = params.prefetchedFiles;
   for (const rawPath of params.paths) {
     const absPath = resolve(rawPath);
-    try {
-      await assertSafePathAsync(absPath, { roots: allowedRoots });
-    } catch (err) {
-      // NOTE: this path is rejected BEFORE seenPaths.set, so it never
-      // reaches manifest.paths and is only ever re-attempted under
-      // refresh({retry_failed: true}). The manifest write below carries a
-      // prior run's entry forward for exactly this reason (F-99621564).
-      failedPaths.push(toFailedPath(absPath, err));
-      continue;
-    }
     const pathKey = canonicalFsPath(absPath);
+    const prefetched = prefetchedFiles?.get(pathKey);
+    if (!prefetched) {
+      try {
+        await assertSafePathAsync(absPath, { roots: allowedRoots });
+      } catch (err) {
+        // NOTE: this path is rejected BEFORE seenPaths.set, so it never
+        // reaches manifest.paths and is only ever re-attempted under
+        // refresh({retry_failed: true}). The manifest write below carries a
+        // prior run's entry forward for exactly this reason (F-99621564).
+        failedPaths.push(toFailedPath(absPath, err));
+        continue;
+      }
+    }
     // params.paths is a bag: identical strings or win32 case-aliases of the
     // same file must index once (first absolute spelling wins). Reuse/stale
     // maps already compare canonically; the index loop did not (F-2078e84a).
     if (seenPaths.has(pathKey)) continue;
     seenPaths.set(pathKey, absPath);
+
+    if (prefetched) {
+      const reuseKey = `${pathKey}::${prefetched.hash}`;
+      const reused = reusable.get(reuseKey);
+      if (reused && reused.length > 0) {
+        totalChars += prefetched.contentLength;
+        allChunks.push(
+          ...reused.map((c) => ({
+            ...c,
+            id: mintChunkId(params.name, c.path, c.file_hash, c.chunk_index),
+          })),
+        );
+        reusedCount += reused.length;
+        continue;
+      }
+      if (prefetched.content !== undefined) {
+        totalChars += prefetched.contentLength;
+        const { title, chunks } = chunkDocument(prefetched.content, opts);
+        titles[absPath] = title;
+        for (const ck of chunks) {
+          toEmbedMeta.push({
+            path: absPath,
+            file_hash: prefetched.hash,
+            file_mtime: prefetched.mtime,
+            chunk_index: ck.index,
+            char_start: ck.char_start,
+            char_end: ck.char_end,
+            text: ck.text,
+            heading_path: ck.heading_path,
+            chunk_type: ck.chunk_type,
+          });
+          toEmbedTexts.push(ck.text);
+        }
+        continue;
+      }
+    }
+
     let fileInfo: { hash: string; mtime: string; content: string };
     try {
       fileInfo = await sha256File(absPath, allowedRoots);
@@ -608,15 +675,19 @@ async function indexCorpusBody(params: IndexParams): Promise<IndexReport> {
   // a first index. The final saveManifest (with completed_at) restores it.
   // F-9234c173: if saveCorpus throws, restore the previous completed_at so a
   // failed corpus write is not reported as torn (corpus unchanged, marker gone).
-  const prevManifest = await loadManifest(params.name).catch(() => null);
+  const prevManifest =
+    params.preloadedManifest !== undefined
+      ? params.preloadedManifest
+      : await loadManifest(params.name).catch(() => null);
   const prevCompletedAt = prevManifest?.completed_at;
-  await clearCompletedMarker(params.name);
+  await clearCompletedMarker(params.name, prevManifest);
   try {
     await saveCorpus(corpus);
   } catch (err) {
     if (typeof prevCompletedAt === "string") {
       try {
-        const dirty = await loadManifest(params.name);
+        const dirty =
+          prevManifest ?? (await loadManifest(params.name));
         if (dirty) {
           await saveManifest({ ...dirty, completed_at: prevCompletedAt });
         }

@@ -393,14 +393,44 @@ export function normalizeOllamaHost(raw: string | undefined): string {
  * failure returns false (treat as remote) so valid remote hosts never
  * silently lose their auth header.
  */
+function isIpv4Loopback(host: string): boolean {
+  const m = /^127\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(host);
+  if (!m) return false;
+  return Number(m[1]) <= 255 && Number(m[2]) <= 255 && Number(m[3]) <= 255;
+}
+
+function isIpv6Loopback(host: string): boolean {
+  if (host === "::1") return true;
+  // Expanded loopback: 0:0:0:0:0:0:0:1 (with optional leading zeros per group).
+  if (/^(?:0{1,4}:){7}0{0,3}1$/.test(host)) return true;
+  // IPv4-mapped IPv6 loopback: ::ffff:127.x.y.z (dotted) or ::ffff:7fXX:XXXX (hex,
+  // which Node's WHATWG URL parser produces for http://[::ffff:127.0.0.1]).
+  const mappedPrefix = /^(?:::|0{1,4}:0{1,4}:0{1,4}:0{1,4}:0{1,4}:)ffff:(.+)$/.exec(host);
+  if (mappedPrefix) {
+    const tail = mappedPrefix[1];
+    if (isIpv4Loopback(tail)) return true;
+    if (/^7f[0-9a-f]{2}:[0-9a-f]{1,4}$/.test(tail)) return true;
+  }
+  return false;
+}
+
 export function isLoopbackHost(baseUrl: string): boolean {
   try {
-    const { hostname } = new URL(baseUrl);
+    let host = new URL(baseUrl).hostname.toLowerCase();
+    // Strip IPv6 square brackets preserved by Node's URL.hostname (e.g. "[::1]").
+    if (host.startsWith("[") && host.endsWith("]")) {
+      host = host.slice(1, -1);
+    }
+    // Strip trailing FQDN dot (e.g. "localhost.").
+    if (host.endsWith(".")) {
+      host = host.slice(0, -1);
+    }
     return (
-      hostname === "127.0.0.1" ||
-      hostname === "localhost" ||
-      hostname === "::1" ||
-      hostname === "0.0.0.0"
+      host === "localhost" ||
+      host.endsWith(".localhost") ||
+      host === "0.0.0.0" ||
+      isIpv4Loopback(host) ||
+      isIpv6Loopback(host)
     );
   } catch {
     return false;
