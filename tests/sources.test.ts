@@ -57,4 +57,26 @@ describe("loadSources — byte-size cap (M7)", () => {
     expect(thrown).toBeInstanceOf(InternError);
     expect((thrown as InternError).code).toBe("SOURCE_PATH_NOT_FOUND");
   });
+
+  it("preserves input order, handles multi-byte UTF-8 boundaries, and throws first error deterministically", async () => {
+    const p1 = join(dir, "a.txt");
+    const p2 = join(dir, "b.txt");
+    const p3 = join(dir, "c.txt");
+    // Multi-byte UTF-8 (emoji = 4 bytes / 2 UTF-16 units) followed by large tail
+    await writeFile(p1, "🚀".repeat(20) + "A".repeat(200_000), "utf8");
+    await writeFile(p2, "second-file-" + "B".repeat(200_000), "utf8");
+    await writeFile(p3, "third", "utf8");
+
+    const loaded = await loadSources([p1, p2, p3], 10);
+    expect(loaded.map((s) => s.path)).toEqual([p1, p2, p3]);
+    expect(loaded[0]!.body).toBe("🚀".repeat(5)); // 10 UTF-16 code units, zero U+FFFD
+    expect(loaded[0]!.body).not.toContain("\uFFFD");
+    expect(loaded[1]!.body).toBe("second-fil");
+    expect(loaded[2]!.body).toBe("third");
+
+    // Deterministic first-index error precedence across parallel reads
+    await expect(loadSources([join(dir, "missing-first.txt"), p1], 10, 5)).rejects.toMatchObject({
+      code: "SOURCE_PATH_NOT_FOUND",
+    });
+  });
 });
