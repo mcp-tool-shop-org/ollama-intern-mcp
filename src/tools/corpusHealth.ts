@@ -19,13 +19,14 @@ import type { Envelope } from "../envelope.js";
 import { buildEnvelope } from "../envelope.js";
 import { callEvent } from "../observability.js";
 import {
-  listCorpora,
+  listCorpusNames,
   loadCorpus,
   corpusPath,
   corpusDir,
+  type CorpusFile,
   type CorpusSummary,
 } from "../corpus/storage.js";
-import { loadManifest } from "../corpus/manifest.js";
+import { loadManifest, type CorpusManifest } from "../corpus/manifest.js";
 import { InternError } from "../errors.js";
 import type { RunContext } from "../runContext.js";
 
@@ -89,6 +90,30 @@ export interface CorpusHealthResult {
 }
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
+const HEALTH_CORPUS_CONCURRENCY = 8;
+const HEALTH_STAT_CONCURRENCY = 16;
+
+async function mapWithConcurrency<T, R>(
+  items: readonly T[],
+  limit: number,
+  fn: (item: T) => Promise<R>,
+): Promise<R[]> {
+  if (items.length === 0) return [];
+  const results = new Array<R>(items.length);
+  let nextIdx = 0;
+  const workers = Array.from(
+    { length: Math.min(Math.max(1, limit), items.length) },
+    async () => {
+      while (true) {
+        const idx = nextIdx++;
+        if (idx >= items.length) return;
+        results[idx] = await fn(items[idx]);
+      }
+    },
+  );
+  await Promise.all(workers);
+  return results;
+}
 
 function staleDays(fromIso: string | null, nowMs: number): number | null {
   if (!fromIso) return null;
@@ -99,20 +124,13 @@ function staleDays(fromIso: string | null, nowMs: number): number | null {
   return Math.floor(diff / MS_PER_DAY);
 }
 
-async function buildEntry(
-  name: string,
+async function buildEntryFromLoaded(
+  corpus: CorpusFile,
+  manifest: CorpusManifest | null,
+  bytes: number,
   detailed: boolean,
   nowMs: number,
-): Promise<CorpusHealthEntry | null> {
-  // Load both files concurrently; corpus_list-style tolerance — a corpus that
-  // can't load is skipped silently here (callers asking for a specific name
-  // get a loud error from the caller layer).
-  const [corpus, manifest] = await Promise.all([
-    loadCorpus(name).catch(() => null),
-    loadManifest(name).catch(() => null),
-  ]);
-  if (!corpus) return null;
-
+): Promise<CorpusHealthEntry> {
   const warnings: string[] = [];
   const failedPathsCount = manifest?.failed_paths?.length ?? 0;
   const writeComplete =
@@ -146,15 +164,6 @@ async function buildEntry(
     );
   }
 
-  // File size on disk — the authoritative "how big is this corpus" metric.
-  let bytes = 0;
-  try {
-    const st = await stat(corpusPath(name));
-    bytes = st.size;
-  } catch {
-    bytes = 0;
-  }
-
   const staleness = staleDays(corpus.indexed_at, nowMs) ?? 0;
 
   // CorpusSummary keys first, in listCorpora's own order and with its
@@ -179,31 +188,51 @@ async function buildEntry(
 
   if (detailed) {
     // Gather per-path chunk counts from the corpus file itself (chunk_count).
-    // Pair with a current-disk stat for mtime + staleness_days. Files we
-    // can't stat report mtime:null, staleness_days:null — caller sees the gap.
+    // Pair with a current-disk stat (bounded concurrency) for mtime +
+    // staleness_days. Files we can't stat report mtime:null, staleness_days:null.
     const chunkCountByPath = new Map<string, number>();
     for (const c of corpus.chunks) {
       chunkCountByPath.set(c.path, (chunkCountByPath.get(c.path) ?? 0) + 1);
     }
-    const paths: CorpusHealthFileDetail[] = [];
-    for (const [path, chunk_count] of chunkCountByPath) {
-      let mtime: string | null = null;
-      let stale: number | null = null;
-      try {
-        const st = await stat(path);
-        mtime = st.mtime.toISOString();
-        stale = staleDays(mtime, nowMs);
-      } catch {
-        // missing / unreadable → null mtime. Caller can decide whether to
-        // retry_failed or ignore. No throw — this is a health tool.
-      }
-      paths.push({ path, mtime, chunk_count, staleness_days: stale });
-    }
+    const pathPairs = [...chunkCountByPath.entries()];
+    const paths = await mapWithConcurrency(
+      pathPairs,
+      HEALTH_STAT_CONCURRENCY,
+      async ([path, chunk_count]): Promise<CorpusHealthFileDetail> => {
+        let mtime: string | null = null;
+        let stale: number | null = null;
+        try {
+          const st = await stat(path);
+          mtime = st.mtime.toISOString();
+          stale = staleDays(mtime, nowMs);
+        } catch {
+          // missing / unreadable → null mtime. Caller can decide whether to
+          // retry_failed or ignore. No throw — this is a health tool.
+        }
+        return { path, mtime, chunk_count, staleness_days: stale };
+      },
+    );
     paths.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
     entry.paths = paths;
   }
 
   return entry;
+}
+
+async function loadAndBuildEntry(
+  name: string,
+  detailed: boolean,
+  nowMs: number,
+): Promise<CorpusHealthEntry | null> {
+  // Load corpus, manifest, and file size ONCE in parallel; a corpus that
+  // can't load is skipped silently in all-corpora mode.
+  const [corpus, manifest, st] = await Promise.all([
+    loadCorpus(name).catch(() => null),
+    loadManifest(name).catch(() => null),
+    stat(corpusPath(name)).catch(() => null),
+  ]);
+  if (!corpus) return null;
+  return buildEntryFromLoaded(corpus, manifest, st?.size ?? 0, detailed, nowMs);
 }
 
 export async function handleCorpusHealth(
@@ -214,11 +243,15 @@ export async function handleCorpusHealth(
   const detailed = input.detailed === true;
   const nowMs = Date.now();
 
-  let names: string[];
+  let entries: CorpusHealthEntry[];
   if (input.name) {
-    // Single-name mode: fail loud if the named corpus doesn't exist, so a
-    // typo surfaces instead of a surprise empty result.
-    const corpus = await loadCorpus(input.name).catch(() => null);
+    // Single-name mode: load corpus, manifest, and stat ONCE in parallel;
+    // fail loud if the named corpus doesn't exist.
+    const [corpus, manifest, st] = await Promise.all([
+      loadCorpus(input.name).catch(() => null),
+      loadManifest(input.name).catch(() => null),
+      stat(corpusPath(input.name)).catch(() => null),
+    ]);
     if (!corpus) {
       throw new InternError(
         "SCHEMA_INVALID",
@@ -227,16 +260,17 @@ export async function handleCorpusHealth(
         false,
       );
     }
-    names = [input.name];
+    entries = [await buildEntryFromLoaded(corpus, manifest, st?.size ?? 0, detailed, nowMs)];
   } else {
-    const summaries = await listCorpora();
-    names = summaries.map((s) => s.name);
-  }
-
-  const entries: CorpusHealthEntry[] = [];
-  for (const n of names) {
-    const e = await buildEntry(n, detailed, nowMs);
-    if (e) entries.push(e);
+    // All-corpora mode: discover names from directory listing without loading
+    // payloads twice, then load each corpus + manifest + stat once.
+    const names = await listCorpusNames();
+    const loaded = await mapWithConcurrency(
+      names,
+      HEALTH_CORPUS_CONCURRENCY,
+      (n) => loadAndBuildEntry(n, detailed, nowMs),
+    );
+    entries = loaded.filter((e): e is CorpusHealthEntry => e !== null);
   }
   entries.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
 

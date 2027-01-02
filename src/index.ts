@@ -155,7 +155,10 @@ export function createServer(ctx: RunContext): McpServer {
    * If the SDK reshapes `_meta` in a future version the worst outcome here
    * is `progress_token` going absent — never a server crash.
    */
-  type ToolExtraLike = { _meta?: { progressToken?: string | number } };
+  type ToolExtraLike = {
+    _meta?: { progressToken?: string | number };
+    signal?: AbortSignal;
+  };
 
   // The `tool` label is attached in createServer below — we use "mcp" as a
   // coarse bucket on the in-progress event because emitting one event per
@@ -168,6 +171,8 @@ export function createServer(ctx: RunContext): McpServer {
   //     load — that would give every tool the same id).
   //   - `progress_token` is read from MCP's `_meta.progressToken` if the
   //     client supplied one; never invented by the server.
+  //   - `signal` is forwarded from MCP's `extra.signal` so downstream
+  //     runners, timeout guards, and batch loops abort on client cancel.
   //   - `started_at` is captured once so the elapsed-time computation in
   //     the envelope and any downstream timing math agree.
   // The `extra` parameter is optional so wrap remains usable from tests
@@ -178,11 +183,24 @@ export function createServer(ctx: RunContext): McpServer {
     extra?: ToolExtraLike,
   ): Promise<{ content: Array<{ type: "text"; text: string }>; isError?: true }> => {
     notePrewarmInProgressRequest(ctx.logger, tool);
+    if (extra?.signal?.aborted) {
+      const cancelled = new InternError(
+        "OLLAMA_TIMEOUT",
+        `Tool ${tool} cancelled by client.`,
+        "The MCP client aborted the request; re-issue the tool call if you still need the result, or increase the client's request timeout.",
+        true,
+      );
+      return Promise.resolve({
+        content: [{ type: "text" as const, text: JSON.stringify(toErrorShape(cancelled), null, 2) }],
+        isError: true as const,
+      });
+    }
     const correlation: CorrelationContext = {
       run_id: mintRunId(),
       ...(extra?._meta?.progressToken !== undefined
         ? { progress_token: extra._meta.progressToken }
         : {}),
+      ...(extra?.signal ? { signal: extra.signal } : {}),
       started_at: new Date().toISOString(),
     };
     // The handler invocation itself MUST be inside withRunContext so that
@@ -1256,6 +1274,7 @@ async function runCliDoctor(flags: string[] = []): Promise<number> {
           ...r,
           warnings,
           ...(cloudConfigError ? { cloud_config_error: cloudConfigError } : {}),
+          ...(colabConfigError ? { colab_config_error: colabConfigError } : {}),
           // F-34227a72 — the CI-consumable cloud gate. Present only when the
           // operator asked for it, so `doctor --json` is byte-identical to
           // before without the flag.

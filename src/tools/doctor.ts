@@ -21,6 +21,7 @@ import type { Envelope } from "../envelope.js";
 import { buildEnvelope } from "../envelope.js";
 import { callEvent } from "../observability.js";
 import { normalizeOllamaHost } from "../ollama.js";
+import { ColabInternClient, type ColabInternStatus } from "../colab.js";
 import { RoutingOllamaClient } from "../routing.js";
 import type { RunContext } from "../runContext.js";
 
@@ -98,6 +99,8 @@ export interface DoctorResult {
     circuit_state?: string;
     error?: string;
   };
+  /** Present when INTERN_PROVIDER=colab (ColabInternClient active). */
+  colab?: ColabInternStatus;
   recent_errors: Array<{ ts: string; code: string; tool: string }>;
   healthy: boolean;
 }
@@ -302,7 +305,11 @@ export async function handleDoctor(
   ctx: RunContext,
 ): Promise<Envelope<DoctorResult>> {
   const startedAt = Date.now();
-  const host = normalizeOllamaHost(process.env.OLLAMA_HOST);
+  const colabClient = ctx.client instanceof ColabInternClient ? ctx.client : null;
+  const colabStatus = colabClient ? colabClient.status() : undefined;
+  const host = colabClient
+    ? `colab:${colabStatus!.cardChain.join(",")}`
+    : normalizeOllamaHost(process.env.OLLAMA_HOST);
 
   let reachable = false;
   let probeError: string | undefined;
@@ -318,10 +325,19 @@ export async function handleDoctor(
   let pulled: string[] = [];
   let loaded: string[] = [];
   if (reachable) {
-    const state = await fetchModelState(host, 5_000);
-    pulled = state.pulled;
-    loaded = state.loaded;
-    if (state.error && !probeError) probeError = state.error;
+    if (colabClient) {
+      // Non-billing Colab introspection: never probe localhost when Colab is
+      // the configured provider. Returns [] until a worker boots lazily.
+      [pulled, loaded] = await Promise.all([
+        colabClient.listModels(),
+        colabClient.listLoadedModels(),
+      ]);
+    } else {
+      const state = await fetchModelState(host, 5_000);
+      pulled = state.pulled;
+      loaded = state.loaded;
+      if (state.error && !probeError) probeError = state.error;
+    }
   }
 
   const tiers = ctx.tiers;
@@ -343,7 +359,10 @@ export async function handleDoctor(
     return false;
   }
 
-  const missing = required.filter((m) => !isPresent(m, pulled));
+  // On Colab rigs, models are pulled on demand inside the remote VM when a
+  // worker boots lazily — do not emit bogus local `ollama pull` warnings or
+  // fail health because local Ollama is absent.
+  const missing = colabClient ? [] : required.filter((m) => !isPresent(m, pulled));
   const suggested_pulls = missing.map((m) => `ollama pull ${m}`);
 
   // Cloud-primary probe (optional). A 401/403 means reachable-but-bad-key;
@@ -453,6 +472,7 @@ export async function handleDoctor(
         : {}),
     },
     ...(cloudStatus ? { cloud: cloudStatus } : {}),
+    ...(colabStatus ? { colab: colabStatus } : {}),
     recent_errors,
     // healthy = "is this box actually set up?" — local reachable, required
     // models pulled, and (F5, v2.9) no DEFINITIVE cloud misconfiguration.
@@ -469,9 +489,15 @@ export async function handleDoctor(
 
   const warnings: string[] = [];
   if (!reachable) {
-    warnings.push(
-      `Ollama unreachable at ${host} (${probeError ?? "unknown"}). Start it with 'ollama serve' or set OLLAMA_HOST.`,
-    );
+    if (colabClient) {
+      warnings.push(
+        `Colab backend unreachable (${probeError ?? "unknown"}). Run 'colab login' / 'colab usage' or unset INTERN_PROVIDER to use local Ollama.`,
+      );
+    } else {
+      warnings.push(
+        `Ollama unreachable at ${host} (${probeError ?? "unknown"}). Start it with 'ollama serve' or set OLLAMA_HOST.`,
+      );
+    }
   }
   if (cloudStatus && cloudStatus.auth === "failed") {
     warnings.push(

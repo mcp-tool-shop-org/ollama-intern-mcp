@@ -381,7 +381,7 @@
           "path": "Dockerfile"
         },
         {
-          "hash": "34d460dcfed9a183f6dd0a3971cb19ae1eefc9487e1260553a0a5f52e68fb6f1",
+          "hash": "8f5ccda45bc5c6c3b7fa762ce8bd29d903ee877a4522e5b3aea2e5a588522d8b",
           "path": "HANDOFF.md"
         },
         {
@@ -433,7 +433,7 @@
           "path": "SECURITY.md"
         },
         {
-          "hash": "4be9b721be43312a12e514a61ff44292c5f145968c85127c6f515ca7c2d93928",
+          "hash": "a9fed3df11c7e927e3677620a0cfaf88fdebaf9b93427592ff70d97415711037",
           "path": "SHIP_GATE.md"
         },
         {
@@ -1624,75 +1624,80 @@
             {
               "in": "ensureWorkers",
               "kind": "throw",
-              "line": 308
+              "line": 343
             },
             {
               "in": "ensureWorkers",
               "kind": "catch",
-              "line": 323
+              "line": 359
             },
             {
               "in": "ensureWorkers",
               "kind": "throw",
-              "line": 325
+              "line": 360
             },
             {
               "in": "ensureWorkers",
               "kind": "catch",
-              "line": 339
+              "line": 369
             },
             {
               "in": "ensureWorkers",
               "kind": "throw",
-              "line": 354
+              "line": 383
             },
             {
               "in": "generate",
               "kind": "catch",
-              "line": 428
+              "line": 459
             },
             {
               "in": "generate",
               "kind": "throw",
-              "line": 429
+              "line": 461
             },
             {
               "in": "chat",
               "kind": "catch",
-              "line": 452
+              "line": 484
             },
             {
               "in": "chat",
               "kind": "throw",
-              "line": 453
+              "line": 486
             },
             {
               "in": "embed",
               "kind": "catch",
-              "line": 470
+              "line": 503
             },
             {
               "in": "embed",
               "kind": "throw",
-              "line": 471
+              "line": 505
             },
             {
               "in": "residency",
               "kind": "catch",
-              "line": 501
+              "line": 535
             },
             {
               "in": "probe",
               "kind": "catch",
-              "line": 534
+              "line": 568
             },
             {
               "in": "listModels",
               "kind": "catch",
-              "line": 548
+              "line": 582
+            },
+            {
+              "in": "listLoadedModels",
+              "kind": "catch",
+              "line": 593
             }
           ],
-          "hash": "cf3df6737e086643378689d295155bb9798848210fe6998ed60ce74741c22c5d",
+          "hash": "c93ed01466129e6365ff3963cc4a3140398d5d1f9fe1855cf500302976c917f0",
           "importNames": [
             {
               "form": "import",
@@ -1931,95 +1936,100 @@
             {
               "in": "sha256File",
               "kind": "throw",
-              "line": 202
+              "line": 225
             },
             {
               "in": "sha256File",
               "kind": "throw",
-              "line": 221
+              "line": 244
             },
             {
               "in": "sha256File",
               "kind": "throw",
-              "line": 240
+              "line": 263
             },
             {
               "in": "sha256File",
               "kind": "throw",
-              "line": 248
+              "line": 271
             },
             {
               "in": "sha256File",
               "kind": "throw",
-              "line": 259
+              "line": 282
             },
             {
               "in": "assertChunkGeometry",
-              "kind": "throw",
-              "line": 283
-            },
-            {
-              "in": "openPinnedRead",
-              "kind": "catch",
-              "line": 303
-            },
-            {
-              "in": "openPinnedRead",
               "kind": "throw",
               "line": 306
             },
             {
               "in": "openPinnedRead",
+              "kind": "catch",
+              "line": 326
+            },
+            {
+              "in": "openPinnedRead",
               "kind": "throw",
-              "line": 314
+              "line": 329
+            },
+            {
+              "in": "openPinnedRead",
+              "kind": "throw",
+              "line": 337
             },
             {
               "in": "indexCorpusBody",
               "kind": "catch",
-              "line": 376
+              "line": 399
             },
             {
               "in": "indexCorpusBody",
               "kind": "throw",
-              "line": 380
+              "line": 403
             },
             {
               "in": "indexCorpusBody",
               "kind": "throw",
-              "line": 387
+              "line": 410
             },
             {
               "in": "indexCorpusBody",
               "kind": "catch",
-              "line": 465
+              "line": 514
             },
             {
               "in": "indexCorpusBody",
               "kind": "catch",
-              "line": 519
+              "line": 527
+            },
+            {
+              "in": "indexCorpusBody",
+              "kind": "catch",
+              "line": 616
             },
             {
               "in": "indexCorpusBody",
               "kind": "throw",
-              "line": 602
+              "line": 683
             },
             {
               "in": "indexCorpusBody",
               "kind": "catch",
-              "line": 686
+              "line": 767
             },
             {
               "in": "indexCorpusBody",
               "kind": "catch",
-              "line": 694
+              "line": 775
             },
             {
               "in": "indexCorpusBody",
               "kind": "throw",
-              "line": 698
+              "line": 779
             }
           ],
-          "hash": "530e6b85dd473832cc148111733b14ac7ba8d564a622a1177e33d9db5f3c48d1",
+          "hash": "9ca8f901d867641aba9eb30363e57ec2138a1db1316e1e5a8a75d13ec2a11804",
           "importOrder": [
             "src/ollama.ts",
             "src/corpus/chunker.ts",
@@ -2051,7 +2061,7 @@
             "tokenizeHeadings",
             "tokenizePath"
           ],
-          "hash": "ee509d090083467e5267e15432415c03b278bb40ea7ed14e911d1ce51a413d06",
+          "hash": "7e05bb4b3271e8722331c49d4ab07a9943bc72b7aa0c6a97adf580ab82a238a3",
           "importsFiles": [
             "src/corpus/storage.ts"
           ],
@@ -2160,42 +2170,52 @@
               "line": 446
             },
             {
-              "in": "validateManifestShape",
+              "in": "validatePathsWithConcurrency",
+              "kind": "catch",
+              "line": 476
+            },
+            {
+              "in": "validatePathsWithConcurrency",
               "kind": "throw",
-              "line": 463
+              "line": 488
             },
             {
               "in": "validateManifestShape",
               "kind": "throw",
-              "line": 466
+              "line": 499
             },
             {
               "in": "validateManifestShape",
               "kind": "throw",
-              "line": 481
-            },
-            {
-              "in": "validateManifestShape",
-              "kind": "throw",
-              "line": 489
-            },
-            {
-              "in": "validateManifestShape",
-              "kind": "throw",
-              "line": 497
-            },
-            {
-              "in": "validateManifestShape",
-              "kind": "throw",
-              "line": 505
+              "line": 502
             },
             {
               "in": "validateManifestShape",
               "kind": "throw",
               "line": 517
+            },
+            {
+              "in": "validateManifestShape",
+              "kind": "throw",
+              "line": 525
+            },
+            {
+              "in": "validateManifestShape",
+              "kind": "throw",
+              "line": 533
+            },
+            {
+              "in": "validateManifestShape",
+              "kind": "throw",
+              "line": 541
+            },
+            {
+              "in": "validateManifestShape",
+              "kind": "throw",
+              "line": 553
             }
           ],
-          "hash": "f8651fabe0fcfac21febad2f132712e6b6d903bd86691416a0e8cf1a249f7405",
+          "hash": "49e4f6fd27bc0b667187548a03d3eb3d27e7b296269633b8e09c33bfd25f8823",
           "importOrder": [
             "src/errors.ts",
             "src/canonicalPath.ts",
@@ -2341,6 +2361,7 @@
             "isCorpusStale",
             "listCorpora",
             "listCorporaDetailed",
+            "listCorpusNames",
             "loadCorpus",
             "rejectWin32NameAlias",
             "saveCorpus",
@@ -2460,30 +2481,30 @@
             {
               "in": "listCorporaDetailed",
               "kind": "catch",
-              "line": 556
+              "line": 570
             },
             {
               "in": "listCorporaDetailed",
               "kind": "throw",
-              "line": 566
+              "line": 580
             },
             {
               "in": "listCorporaDetailed",
               "kind": "catch",
-              "line": 591
+              "line": 605
             },
             {
               "in": "isCorpusStale",
               "kind": "catch",
-              "line": 645
+              "line": 659
             },
             {
               "in": "isCorpusStale",
               "kind": "catch",
-              "line": 676
+              "line": 690
             }
           ],
-          "hash": "2778c42803e0677850198f3c7c81822b1c20f44bda53bd90f163b65335494f33",
+          "hash": "2b56ad380dcfed30b9b7fb8af9255b595f96e86fe2900fae85e07e9cddceb789",
           "importOrder": [
             "src/errors.ts",
             "src/corpus/manifest.ts",
@@ -2654,31 +2675,43 @@
           "failurePaths": [
             {
               "in": "embedWithTimeout",
+              "kind": "throw",
+              "line": 54
+            },
+            {
+              "in": "embedWithTimeout",
               "kind": "catch",
-              "line": 57
-            },
-            {
-              "in": "embedWithTimeout",
-              "kind": "throw",
-              "line": 68
-            },
-            {
-              "in": "embedWithTimeout",
-              "kind": "throw",
               "line": 75
+            },
+            {
+              "in": "embedWithTimeout",
+              "kind": "throw",
+              "line": 77
+            },
+            {
+              "in": "embedWithTimeout",
+              "kind": "throw",
+              "line": 94
+            },
+            {
+              "in": "embedWithTimeout",
+              "kind": "throw",
+              "line": 101
             }
           ],
-          "hash": "e8f3e80246e184e26008b461caa8cb47bf1a5b4b4da75690d34567f277b29a81",
+          "hash": "6d3c4fe6ba87962e22cc000e9f223edcf4150a4a810047d8ff8d3c115b182fb4",
           "importOrder": [
             "src/ollama.ts",
             "src/errors.ts",
             "src/observability.ts",
-            "src/tiers.ts"
+            "src/tiers.ts",
+            "src/runContext.ts"
           ],
           "importsFiles": [
             "src/errors.ts",
             "src/observability.ts",
             "src/ollama.ts",
+            "src/runContext.ts",
             "src/tiers.ts"
           ],
           "path": "src/guardrails/embedTimeout.ts"
@@ -2718,29 +2751,41 @@
           "failurePaths": [
             {
               "in": "attempt",
-              "kind": "catch",
+              "kind": "throw",
               "line": 71
             },
             {
               "in": "attempt",
-              "kind": "throw",
-              "line": 72
+              "kind": "catch",
+              "line": 95
             },
             {
               "in": "attempt",
               "kind": "throw",
-              "line": 114
+              "line": 97
+            },
+            {
+              "in": "attempt",
+              "kind": "throw",
+              "line": 104
+            },
+            {
+              "in": "attempt",
+              "kind": "throw",
+              "line": 146
             }
           ],
-          "hash": "e16f1e2fca0ab903c11f4c283f7ec24859a7366b0848fbcdaeda35496bca041a",
+          "hash": "f3074dc6fdbd8663bbb199a19d1d35c0d139fd50e7405b5cb2bd7f8b975db453",
           "importOrder": [
             "src/errors.ts",
             "src/tiers.ts",
-            "src/observability.ts"
+            "src/observability.ts",
+            "src/runContext.ts"
           ],
           "importsFiles": [
             "src/errors.ts",
             "src/observability.ts",
+            "src/runContext.ts",
             "src/tiers.ts"
           ],
           "path": "src/guardrails/timeouts.ts"
@@ -2775,16 +2820,6 @@
             {
               "in": "main",
               "kind": "catch",
-              "line": 621
-            },
-            {
-              "in": "main",
-              "kind": "throw",
-              "line": 627
-            },
-            {
-              "in": "main",
-              "kind": "catch",
               "line": 639
             },
             {
@@ -2795,60 +2830,70 @@
             {
               "in": "main",
               "kind": "catch",
-              "line": 651
+              "line": 657
             },
             {
               "in": "main",
               "kind": "throw",
-              "line": 657
+              "line": 663
+            },
+            {
+              "in": "main",
+              "kind": "catch",
+              "line": 669
+            },
+            {
+              "in": "main",
+              "kind": "throw",
+              "line": 675
             },
             {
               "in": "shutdown",
               "kind": "catch",
-              "line": 871
+              "line": 889
             },
             {
               "in": "runCliDoctor",
               "kind": "catch",
-              "line": 1140
+              "line": 1158
             },
             {
               "in": "runCliDoctor",
               "kind": "throw",
-              "line": 1146
+              "line": 1164
             },
             {
               "in": "runCliDoctor",
               "kind": "catch",
-              "line": 1160
+              "line": 1178
             },
             {
               "in": "runCliDoctor",
               "kind": "throw",
-              "line": 1166
+              "line": 1184
             },
             {
               "in": "runCliDoctor",
               "kind": "catch",
-              "line": 1173
+              "line": 1191
             },
             {
               "in": "runCliDoctor",
               "kind": "throw",
-              "line": 1179
+              "line": 1197
             },
             {
               "in": "runCliInit",
               "kind": "catch",
-              "line": 1466
+              "line": 1485
             },
             {
               "in": "isInvokedAsScript",
               "kind": "catch",
-              "line": 1498
+              "line": 1517
             }
           ],
-          "hash": "11dbe2bed7afaa3167cfa14818d2e3d3cfcb80cc9481320dfd934de3ab18f408",
+          "hash": "82b97d2c9339e89e1fd78c614a7534bc11839799b0ea6e54f0637a8406f7c8a4",
           "importNames": [
             {
               "form": "import",
@@ -2943,56 +2988,56 @@
             {
               "calls": [
                 {
-                  "line": 620,
+                  "line": 638,
                   "name": "loadProfile",
                   "target": {
                     "file": "src/profiles.ts"
                   }
                 },
                 {
-                  "line": 638,
+                  "line": 656,
                   "name": "loadCloudConfig",
                   "target": {
                     "file": "src/profiles.ts"
                   }
                 },
                 {
-                  "line": 650,
+                  "line": 668,
                   "name": "loadColabConfig",
                   "target": {
                     "file": "src/colab.ts"
                   }
                 },
                 {
-                  "line": 739,
+                  "line": 757,
                   "name": "detectEnvOverrides",
                   "target": {
                     "file": "src/profiles.ts"
                   }
                 },
                 {
-                  "line": 749,
+                  "line": 767,
                   "name": "setClientLogger",
                   "target": {
                     "file": "src/ollama.ts"
                   }
                 },
                 {
-                  "line": 750,
+                  "line": 768,
                   "name": "setClientProfileName",
                   "target": {
                     "file": "src/ollama.ts"
                   }
                 },
                 {
-                  "line": 760,
+                  "line": 778,
                   "name": "normalizeOllamaHost",
                   "target": {
                     "file": "src/ollama.ts"
                   }
                 },
                 {
-                  "line": 771,
+                  "line": 789,
                   "name": "timestamp",
                   "target": {
                     "file": "src/observability.ts"
@@ -3022,7 +3067,7 @@
                       }
                     }
                   ],
-                  "line": 815,
+                  "line": 833,
                   "name": "runPrewarm",
                   "target": {
                     "file": "src/prewarm.ts"
@@ -3037,7 +3082,7 @@
             {
               "calls": [
                 {
-                  "line": 958,
+                  "line": 976,
                   "name": "VERSION",
                   "passed": true,
                   "target": {
@@ -3045,7 +3090,7 @@
                   }
                 },
                 {
-                  "line": 1139,
+                  "line": 1157,
                   "name": "loadProfile",
                   "target": {
                     "file": "src/profiles.ts"
@@ -3053,7 +3098,7 @@
                   "via": "runCliDoctor"
                 },
                 {
-                  "line": 1159,
+                  "line": 1177,
                   "name": "loadCloudConfig",
                   "target": {
                     "file": "src/profiles.ts"
@@ -3061,7 +3106,7 @@
                   "via": "runCliDoctor"
                 },
                 {
-                  "line": 1172,
+                  "line": 1190,
                   "name": "loadColabConfig",
                   "target": {
                     "file": "src/colab.ts"
@@ -3069,7 +3114,7 @@
                   "via": "runCliDoctor"
                 },
                 {
-                  "line": 1195,
+                  "line": 1213,
                   "name": "handleDoctor",
                   "target": {
                     "file": "src/tools/doctor.ts"
@@ -3077,7 +3122,7 @@
                   "via": "runCliDoctor"
                 },
                 {
-                  "line": 1215,
+                  "line": 1233,
                   "name": "runCloudCheck",
                   "target": {
                     "file": "src/cloudCheck.ts"
@@ -3085,7 +3130,7 @@
                   "via": "runCliDoctor"
                 },
                 {
-                  "line": 1249,
+                  "line": 1267,
                   "name": "shouldGate",
                   "target": {
                     "file": "src/cloudCheck.ts"
@@ -3093,7 +3138,7 @@
                   "via": "runCliDoctor"
                 },
                 {
-                  "line": 1333,
+                  "line": 1352,
                   "name": "formatCloudCheck",
                   "target": {
                     "file": "src/cloudCheck.ts"
@@ -3101,7 +3146,7 @@
                   "via": "runCliDoctor"
                 },
                 {
-                  "line": 1351,
+                  "line": 1370,
                   "name": "formatBytes",
                   "target": {
                     "file": "src/format.ts"
@@ -3109,7 +3154,7 @@
                   "via": "runCliDoctor"
                 },
                 {
-                  "line": 1354,
+                  "line": 1373,
                   "name": "LOG_STATS_MAX_BYTES",
                   "passed": true,
                   "target": {
@@ -3118,7 +3163,7 @@
                   "via": "runCliDoctor"
                 },
                 {
-                  "line": 1520,
+                  "line": 1539,
                   "name": "runCompassCliArgs",
                   "target": {
                     "file": "src/compass.ts"
@@ -3134,63 +3179,63 @@
             {
               "calls": [
                 {
-                  "line": 1139,
+                  "line": 1157,
                   "name": "loadProfile",
                   "target": {
                     "file": "src/profiles.ts"
                   }
                 },
                 {
-                  "line": 1159,
+                  "line": 1177,
                   "name": "loadCloudConfig",
                   "target": {
                     "file": "src/profiles.ts"
                   }
                 },
                 {
-                  "line": 1172,
+                  "line": 1190,
                   "name": "loadColabConfig",
                   "target": {
                     "file": "src/colab.ts"
                   }
                 },
                 {
-                  "line": 1195,
+                  "line": 1213,
                   "name": "handleDoctor",
                   "target": {
                     "file": "src/tools/doctor.ts"
                   }
                 },
                 {
-                  "line": 1215,
+                  "line": 1233,
                   "name": "runCloudCheck",
                   "target": {
                     "file": "src/cloudCheck.ts"
                   }
                 },
                 {
-                  "line": 1249,
+                  "line": 1267,
                   "name": "shouldGate",
                   "target": {
                     "file": "src/cloudCheck.ts"
                   }
                 },
                 {
-                  "line": 1333,
+                  "line": 1352,
                   "name": "formatCloudCheck",
                   "target": {
                     "file": "src/cloudCheck.ts"
                   }
                 },
                 {
-                  "line": 1351,
+                  "line": 1370,
                   "name": "formatBytes",
                   "target": {
                     "file": "src/format.ts"
                   }
                 },
                 {
-                  "line": 1354,
+                  "line": 1373,
                   "name": "LOG_STATS_MAX_BYTES",
                   "passed": true,
                   "target": {
@@ -3206,7 +3251,7 @@
             {
               "calls": [
                 {
-                  "line": 1520,
+                  "line": 1539,
                   "name": "runCompassCliArgs",
                   "target": {
                     "file": "src/compass.ts"
@@ -3682,7 +3727,7 @@
             "setCallId",
             "withRunContext"
           ],
-          "hash": "2a4d0c0607d8d5487712023b4950446118e67463b6520b9a6534682a405bb70d",
+          "hash": "2178fce740789a5f1aa096ef90bc9b4c959db5e3bdcfa10ea391b518327085ca",
           "importOrder": [
             "src/ollama.ts",
             "src/tiers.ts",
@@ -4528,11 +4573,21 @@
             },
             {
               "in": "runBatchInner",
+              "kind": "throw",
+              "line": 221
+            },
+            {
+              "in": "runBatchInner",
               "kind": "catch",
-              "line": 273
+              "line": 283
+            },
+            {
+              "in": "runBatchInner",
+              "kind": "throw",
+              "line": 285
             }
           ],
-          "hash": "368db8ff9d3da0a463acf5a6e907520ef6132568dbc52fe60c7b3de657531b45",
+          "hash": "bd9ad223bf5ed4fa0aa41df22c06d9c44590c0c37079fe68974c029ac4c9b887",
           "importOrder": [
             "src/ollama.ts",
             "src/tiers.ts",
@@ -5318,22 +5373,17 @@
           ],
           "failurePaths": [
             {
-              "in": "buildEntry",
+              "in": "buildEntryFromLoaded",
               "kind": "catch",
-              "line": 154
-            },
-            {
-              "in": "buildEntry",
-              "kind": "catch",
-              "line": 196
+              "line": 208
             },
             {
               "in": "handleCorpusHealth",
               "kind": "throw",
-              "line": 223
+              "line": 256
             }
           ],
-          "hash": "59b2a3aec69b6cb58e8d8f1ba381ffece65c9fee1abc7e2a0f04e84f6ad5cfa9",
+          "hash": "b81f2ffe36e37832d27cab14d65f3c528884676f666babd2e01124efa859000f",
           "importNames": [
             {
               "form": "import",
@@ -5646,40 +5696,40 @@
             {
               "in": "fetchJson",
               "kind": "throw",
-              "line": 140
+              "line": 143
             },
             {
               "in": "fetchModelState",
               "kind": "catch",
-              "line": 159
+              "line": 162
             },
             {
               "in": "fetchCloudRoster",
               "kind": "catch",
-              "line": 220
+              "line": 223
             },
             {
               "in": "readRecentErrors",
               "kind": "catch",
-              "line": 259
+              "line": 262
             },
             {
               "in": "readRecentErrors",
               "kind": "catch",
-              "line": 270
+              "line": 273
             },
             {
               "in": "handleDoctor",
               "kind": "catch",
-              "line": 313
+              "line": 320
             },
             {
               "in": "handleDoctor",
               "kind": "catch",
-              "line": 418
+              "line": 437
             }
           ],
-          "hash": "961baf8dcdf2a254df02bc972a98b4903f86ae477f40a2cf29610933cc26e4ae",
+          "hash": "21c0274879313cd5fae6b91f164b53bdaa53d98fcb89fbf00532b3a8d5442e81",
           "importNames": [
             {
               "form": "import",
@@ -5695,6 +5745,7 @@
             }
           ],
           "importsFiles": [
+            "src/colab.ts",
             "src/envelope.ts",
             "src/observability.ts",
             "src/ollama.ts",
@@ -5713,7 +5764,7 @@
             {
               "calls": [
                 {
-                  "line": 258,
+                  "line": 261,
                   "name": "readLogSuffix",
                   "target": {
                     "file": "src/tools/logRead.ts"
@@ -5728,14 +5779,29 @@
             {
               "calls": [
                 {
-                  "line": 305,
+                  "line": 309,
+                  "name": "status",
+                  "target": null
+                },
+                {
+                  "line": 312,
                   "name": "normalizeOllamaHost",
                   "target": {
                     "file": "src/ollama.ts"
                   }
                 },
                 {
-                  "line": 258,
+                  "line": 332,
+                  "name": "listModels",
+                  "target": null
+                },
+                {
+                  "line": 333,
+                  "name": "listLoadedModels",
+                  "target": null
+                },
+                {
+                  "line": 261,
                   "name": "readLogSuffix",
                   "target": {
                     "file": "src/tools/logRead.ts"
@@ -5743,14 +5809,14 @@
                   "via": "readRecentErrors"
                 },
                 {
-                  "line": 503,
+                  "line": 529,
                   "name": "buildEnvelope",
                   "target": {
                     "file": "src/envelope.ts"
                   }
                 },
                 {
-                  "line": 514,
+                  "line": 540,
                   "name": "callEvent",
                   "target": {
                     "file": "src/observability.ts"
@@ -7104,14 +7170,14 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 18,
+          "reads": 19,
           "where": [
             "caller"
           ],
           "writes": 5
         },
         {
-          "reads": 15,
+          "reads": 16,
           "where": [
             "caller",
             "home:.ollama-intern/"
@@ -7203,13 +7269,13 @@
           "writes": 1
         }
       ],
-      "outsideReads": 47,
+      "outsideReads": 49,
       "outsideWrites": 16,
       "role": "code",
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 102,
+      "testedBy": 103,
       "unresolvedSites": 0
     },
     {
@@ -9704,6 +9770,133 @@
             }
           ],
           "path": "tests/stitch-security-perf.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "e50672aef04f19aa7df6b26b7bf11319b129937562c67883b8ee459f453db4f5",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 17,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 34,
+              "names": [
+                {
+                  "name": "ColabExecResult",
+                  "type": true
+                },
+                {
+                  "name": "ColabExecutor",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/colab-compute",
+              "specifier": "@mcptoolshop/colab-compute",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 35,
+              "names": [
+                {
+                  "name": "Client"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/client/index.js",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 36,
+              "names": [
+                {
+                  "name": "InMemoryTransport"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/inMemory.js",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/corpus/lexical.ts",
+            "src/corpus/manifest.ts",
+            "src/corpus/indexer.ts",
+            "src/corpus/storage.ts",
+            "src/tools/corpusHealth.ts",
+            "src/colab.ts",
+            "src/tools/doctor.ts",
+            "src/index.ts",
+            "src/runContext.ts",
+            "src/guardrails/timeouts.ts",
+            "src/guardrails/embedTimeout.ts",
+            "src/tools/batch.ts",
+            "src/errors.ts",
+            "src/observability.ts",
+            "src/profiles.ts",
+            "src/ollama.ts",
+            "src/envelope.ts"
+          ],
+          "importsFiles": [
+            "src/colab.ts",
+            "src/corpus/indexer.ts",
+            "src/corpus/lexical.ts",
+            "src/corpus/manifest.ts",
+            "src/corpus/storage.ts",
+            "src/envelope.ts",
+            "src/errors.ts",
+            "src/guardrails/embedTimeout.ts",
+            "src/guardrails/timeouts.ts",
+            "src/index.ts",
+            "src/observability.ts",
+            "src/ollama.ts",
+            "src/profiles.ts",
+            "src/runContext.ts",
+            "src/tools/batch.ts",
+            "src/tools/corpusHealth.ts",
+            "src/tools/doctor.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40mcptoolshop/colab-compute"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "tests/stitch-wave-n.test.ts",
           "testFramework": "vitest"
         },
         {
@@ -12635,7 +12828,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 107
+          "files": 108
         }
       ],
       "readers": [
@@ -13044,6 +13237,13 @@
         {
           "job": "verify",
           "matched": true,
+          "path": "tests/stitch-wave-n.test.ts",
+          "runKind": "executes",
+          "via": "scripts/sync-doc-versions.mjs → vitest vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
           "path": "tests/tiers.test.ts",
           "runKind": "executes",
           "via": "scripts/sync-doc-versions.mjs → vitest vitest.config.ts"
@@ -13085,7 +13285,7 @@
           "via": "docker build Dockerfile"
         }
       ],
-      "runsCount": 55,
+      "runsCount": 56,
       "secrets": [
         "OLLAMA_CLOUD"
       ],
@@ -13103,7 +13303,7 @@
       "tests": [
         {
           "config": "vitest.config.ts",
-          "files": 104,
+          "files": 105,
           "job": "verify",
           "runner": "vitest",
           "step": "Run tests",
@@ -13125,7 +13325,7 @@
         },
         {
           "config": "vitest.config.ts",
-          "files": 104,
+          "files": 105,
           "job": "verify",
           "runner": "vitest",
           "step": "Doc markers in sync (sync-docs:check)",
@@ -13428,7 +13628,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 107
+          "files": 108
         },
         {
           "boundary": "src",
@@ -13756,6 +13956,13 @@
         {
           "job": "drift",
           "matched": true,
+          "path": "tests/stitch-wave-n.test.ts",
+          "runKind": "executes",
+          "via": "scripts/sync-doc-versions.mjs → vitest vitest.config.ts"
+        },
+        {
+          "job": "drift",
+          "matched": true,
           "path": "tests/tiers.test.ts",
           "runKind": "executes",
           "via": "scripts/sync-doc-versions.mjs → vitest vitest.config.ts"
@@ -13790,7 +13997,7 @@
           "via": "scripts/sync-doc-versions.mjs → vitest vitest.config.ts"
         }
       ],
-      "runsCount": 50,
+      "runsCount": 51,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -13806,7 +14013,7 @@
       "tests": [
         {
           "config": "vitest.config.ts",
-          "files": 104,
+          "files": 105,
           "job": "drift",
           "runner": "vitest",
           "step": "Check doc version/count markers (sync-docs:check)",
@@ -14257,7 +14464,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 107
+          "files": 108
         }
       ],
       "readers": [],
@@ -14600,6 +14807,13 @@
         {
           "job": "npm",
           "matched": true,
+          "path": "tests/stitch-wave-n.test.ts",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "job": "npm",
+          "matched": true,
           "path": "tests/tiers.test.ts",
           "runKind": "executes",
           "via": "vitest vitest.config.ts"
@@ -14641,7 +14855,7 @@
           "via": "docker build Dockerfile"
         }
       ],
-      "runsCount": 52,
+      "runsCount": 53,
       "secrets": [
         "GITHUB_TOKEN"
       ],
@@ -14659,7 +14873,7 @@
       "tests": [
         {
           "config": "vitest.config.ts",
-          "files": 104,
+          "files": 105,
           "job": "npm",
           "runner": "vitest",
           "step": "Verify (typecheck + build + test)",
@@ -14869,8 +15083,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "34c92320bd821ea61002b7cf170fc27f62a36f97",
-    "tracked": 365
+    "commit": "c4f7e3c5af2c28c43c99ba547a955dd9b0da0aca",
+    "tracked": 366
   },
   "landings": [
     {
@@ -15715,6 +15929,6 @@
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 107,
+  "testFiles": 108,
   "unassigned": []
 }

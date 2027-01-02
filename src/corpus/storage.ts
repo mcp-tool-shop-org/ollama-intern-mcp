@@ -532,19 +532,33 @@ export interface CorpusListing {
  * invalid manifest surfaces as write_complete:false rather than being
  * swallowed as a missing legacy marker), now applied to the payload half.
  */
-export async function listCorporaDetailed(): Promise<CorpusListing> {
+/**
+ * List valid corpus names present on disk in `corpusDir()` without loading
+ * any corpus payload, manifest, or file stats.
+ */
+export async function listCorpusNames(): Promise<string[]> {
   const dir = corpusDir();
-  if (!existsSync(dir)) return { summaries: [], skipped: [] };
+  if (!existsSync(dir)) return [];
   const entries = await readdir(dir);
-  const summaries: CorpusSummary[] = [];
-  const skipped: CorpusSkip[] = [];
+  const names: string[] = [];
   for (const entry of entries) {
-    // Skip the manifest sibling files — listCorpora is the "primary file
-    // per corpus" view, and we derive manifest info by loading alongside.
     if (!entry.endsWith(".json")) continue;
     if (entry.endsWith(".manifest.json")) continue;
     const name = entry.slice(0, -".json".length);
     if (!NAME_RX.test(name)) continue;
+    names.push(name);
+  }
+  return names;
+}
+
+export async function listCorporaDetailed(): Promise<CorpusListing> {
+  const dir = corpusDir();
+  if (!existsSync(dir)) return { summaries: [], skipped: [] };
+  const names = await listCorpusNames();
+  const summaries: CorpusSummary[] = [];
+  const skipped: CorpusSkip[] = [];
+  for (const name of names) {
+    const entry = `${name}.json`;
     try {
       const full = join(dir, entry);
       const [corpus, st] = await Promise.all([loadCorpus(name), stat(full)]);

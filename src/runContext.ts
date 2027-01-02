@@ -82,6 +82,12 @@ export interface CorrelationContext {
   /** ISO-8601 timestamp marking when the context was opened. */
   started_at: string;
   /**
+   * Optional client-cancellation AbortSignal supplied by the MCP SDK
+   * (`extra.signal`). Propagated via ALS so runners, timeout wrappers,
+   * embed calls, and batch loops abort promptly when the client cancels.
+   */
+  signal?: AbortSignal;
+  /**
    * Runner-level `call_id` for the current HTTP-attempt. Set by
    * `runTool` (or `runBatch`'s per-item branch) right before the wire
    * call begins via `setCallId()`. Nested events (pack steps, guardrail
