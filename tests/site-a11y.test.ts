@@ -201,18 +201,21 @@ describe("Starlight overrides and landing page wiring", () => {
     expect(cfg).toContain("node.properties.ariaLabel = label");
   });
 
-  it("wraps handbook tables in focusable scrollable regions via site-theme accessible-tables", () => {
+  it("wraps handbook tables in focusable scrollable regions and deduplicates code-block region labels (08216a37)", () => {
     const src = readFileSync(path.join(SITE_DIR, "src/components/MarkdownContent.astro"), "utf8");
     expect(src).toContain("@astrojs/starlight/components/MarkdownContent.astro");
     expect(src).toContain("@mcptoolshop/site-theme/accessible-tables");
     expect(src).toContain("wrapAccessibleTablesHtml");
+    expect(src).toContain("dedupeCodeRegionLabels");
   });
 
-  it("removes Search shortcut <kbd> to satisfy WCAG 2.5.3 Label in Name", () => {
+  it("removes Search shortcut <kbd> and mounts a visible search input label (1468907c)", () => {
     const src = readFileSync(path.join(SITE_DIR, "src/components/Search.astro"), "utf8");
     expect(src).toContain("@astrojs/starlight/components/Search.astro");
     expect(src).toContain("shortcut.remove()");
     expect(src).toContain("display: none !important;");
+    expect(src).toContain("data-st-search-label");
+    expect(src).toContain("Search documentation");
   });
 
   it("adds ResizeObserver scrollable-region script to landing page index.astro", () => {
@@ -240,12 +243,19 @@ describe("built site/dist accessibility invariants", () => {
       expect(searchBtn, `missing search button in ${file}`).not.toBeNull();
       expect(html, `missing Search <kbd> removal script in ${file}`).toContain("shortcut.remove()");
 
+      const pageRegionLabels: string[] = [];
       for (const m of html.matchAll(/<pre\b[^>]*>/g)) {
         preCount += 1;
         expect(m[0], `<pre> missing tabindex in ${file}`).toMatch(/tabindex="0"/);
         expect(m[0], `<pre> missing role="region" in ${file}`).toMatch(/role="region"/);
-        expect(m[0], `<pre> missing aria-label in ${file}`).toMatch(/aria-label="[^"]+"/);
+        const labelMatch = m[0].match(/aria-label="([^"]+)"/);
+        expect(labelMatch, `<pre> missing aria-label in ${file}`).not.toBeNull();
+        if (labelMatch) pageRegionLabels.push(labelMatch[1]);
       }
+      expect(
+        new Set(pageRegionLabels).size,
+        `duplicate <pre role="region"> aria-label in ${file}`,
+      ).toBe(pageRegionLabels.length);
 
       for (const m of html.matchAll(/<table\b[^>]*>/g)) {
         tableCount += 1;
