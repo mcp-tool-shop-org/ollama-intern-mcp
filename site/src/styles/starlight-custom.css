@@ -1,11 +1,14 @@
-/* SC 1.4.3: Scope dark emerald tokens strictly to dark theme so light mode never inherits #34d399 text. */
+/* SC 1.4.3 & SC 1.4.11: Scope dark emerald and >= 3:1 control border tokens strictly to dark theme so light mode never inherits them. */
 :root:not([data-theme='light']) {
   --sl-color-accent-low: #022c22;
   --sl-color-accent: #34d399;
   --sl-color-accent-high: #6ee7b7;
   --sl-color-text-accent: #6ee7b7;
   --sl-color-bg-accent: #34d399;
-  --sl-color-hairline-light: #71717a;
+  /* Preserve dark inline-code background when raising --sl-color-gray-5 for >= 3:1 control borders. */
+  --sl-color-bg-inline-code: #2b2e37;
+  --sl-color-gray-5: #7c808c;
+  --sl-color-hairline-light: #7c808c;
 }
 
 /* SC 1.4.3 & SC 1.4.11: Complete WCAG 2.2 AA light theme tokens (>= 4.5:1 text, >= 3:1 borders). */
@@ -86,4 +89,30 @@ site-search button[data-open-modal] > kbd {
 .sl-markdown-content :not(pre) > code {
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+/* WCAG 2.2 SC 1.4.11: Ensure Starlight interactive control borders meet >= 3:1 contrast in dark and light themes. */
+site-search button[data-open-modal],
+#starlight__search .pagefind-ui__search-input,
+mobile-starlight-toc .toggle,
+.pagination-links a {
+  border-color: var(--sl-color-gray-5);
+}
+
+/* WCAG 2.2 SC 2.4.11 / SC 2.5.8: Position focused skip link below the fixed header so it never obscures the site title. */
+a.sl-skip-link:focus,
+a.sl-skip-link:focus-visible {
+  position: fixed;
+  top: calc(var(--sl-nav-height) + 0.5rem);
+  inset-inline-start: 0.75rem;
+  z-index: var(--sl-z-index-skiplink);
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  min-width: 24px;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  max-width: calc(100vw - 1.5rem);
+  outline: 2px solid var(--sl-color-white);
+  outline-offset: 2px;
 }

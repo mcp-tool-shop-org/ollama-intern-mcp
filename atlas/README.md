@@ -1,28 +1,23 @@
 # ollama-intern-mcp: how it works
 
-Mapped at 2026-12-29 from commit 3f49d24 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 34c9232 by Atlas 1.28.0.
 
 ## What this is
 
 11 parts, mostly TypeScript (206 files), JavaScript (10), Astro (3), CSS (2) and Python (2). Work enters through 9 doors; CI and Doc Drift each reach 4 parts, and CI is followed because it comes first by name. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run ollama-intern-mcp. People import ollama-intern-mcp.
 
-## What changed since 2026-12-13 (74265d0)
+## What changed since 2026-12-29 (3f49d24)
 
-- CI now also runs tests/site-a11y.test.ts and tests/stitch-security-perf.test.ts.
-- Doc Drift now also runs tests/site-a11y.test.ts and tests/stitch-security-perf.test.ts.
-- Release now also runs tests/site-a11y.test.ts and tests/stitch-security-perf.test.ts.
-- site/ is now also read by tests/site-a11y.test.ts.
-- site/astro.config.mjs is now read by tests/site-a11y.test.ts.
-- site/package.json is now read by tests/site-a11y.test.ts.
-- And 5 more new writers and readers of places.
-- 5 files added and 23 changed content, across 4 parts.
+- Deploy site to GitHub Pages now also starts on a pull request touching 2 paths.
+- .github/workflows/pages.yml is now read by tests/releaseWorkflowGate.test.ts.
+- 26 files changed content, across 5 parts.
 
 ## What comes in
 
 1. **CI.** On a pull request; on a push to main touching 19 paths; or by hand. Runs scripts/gen-tool-docs.mjs, scripts/sync-doc-versions.mjs, src/index.ts and 104 more; builds src/; packs hermes.config.example.yaml, package-lock.json, package.json and 1 more into an image. When run by hand with run_generate true, it also runs scripts/cloud-smoke-generate.mjs.
 2. **Doc Drift.** On a pull request touching 12 paths; on a push to main touching 12 paths; or by hand. Runs scripts/sync-doc-versions.mjs, tests/cli.test.ts, tests/cloudCheck.test.ts and 102 more; checks HANDOFF.md, README.md and SHIP_GATE.md.
 3. **Release.** When a tag matching `v*.*.*` is pushed; or by hand. Runs src/index.ts, tests/cli.test.ts, tests/cloudCheck.test.ts and 102 more; builds src/; packs hermes.config.example.yaml, package-lock.json, package.json and 1 more into an image.
-4. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
+4. **Deploy site to GitHub Pages.** On a pull request touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 5. **CodeQL.** On a pull request to main; on a push to main except when only **/*.md or LICENSE change; on a schedule (`0 9 * * 0`), Sunday at 09:00 UTC; or by hand. Runs no file this map can see.
 6. **Dependency Review.** On a pull request to main; or by hand. Runs no file this map can see.
 7. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`47 13 * * 0`), Sunday at 13:47 UTC; or by hand. Runs no file this map can see.
@@ -48,7 +43,7 @@ Mapped at 2026-12-29 from commit 3f49d24 by Atlas 1.28.0.
 
 **Release** runs src/index.ts, tests/cli.test.ts, tests/cloudCheck.test.ts and 102 more, builds src/, packs hermes.config.example.yaml, package-lock.json, package.json and 1 more into an image, creates a GitHub release on a tag push, and publishes to npm and a container image (on a run by hand, only with dry_run false).
 
-**Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+**Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site on a push to main or by hand.
 
 **CodeQL** runs no file this map can see and scans code with CodeQL.
 
@@ -70,14 +65,14 @@ Mapped at 2026-12-29 from commit 3f49d24 by Atlas 1.28.0.
 ## What tends to change together
 
 - **src/tools/packs/changePack.ts** and **src/tools/packs/repoPack.ts** changed together in 5 of 5 commits, inside the src part.
+- **src/corpus/manifest.ts** and **src/corpus/storage.ts** changed together in 5 of 7 commits, inside the src part.
+- **src/corpus/manifest.ts** and **src/corpus/refresh.ts** changed together in 4 of 7 commits, inside the src part.
+- **src/corpus/refresh.ts** and **src/corpus/storage.ts** changed together in 4 of 7 commits, inside the src part.
 - **src/tools/codeReview.ts** and **src/tools/packs/changePack.ts** changed together in 4 of 7 commits, inside the src part.
-- **src/tools/codeReview.ts** and **src/tools/packs/repoPack.ts** changed together in 4 of 7 commits, inside the src part.
-
-1 file changed together with its own test, as expected.
 
 Confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
-Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do.
+Window: 180 days; a pair counts from 3 shared commits, since 2 source files reach 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 
@@ -115,10 +110,10 @@ Beside the path, src/index.ts also calls src/colab.ts, src/ollama.ts, src/observ
 - 1 import could not be resolved: `scripts/gen-tool-docs.mjs` imports a path built at run time.
 - 6 writes and 10 reads use paths built at run time and are not named here.
 - 1 write goes to places this repository does not track, so it is not listed as generated.
-- 9 writes and 17 reads go to the home directory (.claude/ and .ollama-intern/) or a path their caller passes, not to this repository.
-- 5 writes and 15 reads go to a path their caller passes, not to this repository.
+- 9 writes and 16 reads go to the home directory (.claude/ and .ollama-intern/) or a path their caller passes, not to this repository.
+- 5 writes and 18 reads go to a path their caller passes, not to this repository.
 - 1 write and 12 reads go to the directory the command is run in, not to this repository.
-- 1 read goes to the home directory, not to this repository.
+- 2 reads go to the home directory, not to this repository.
 - 1 write goes to a temporary directory, not to this repository.
 - 2 commands are built at run time and not followed, 1 of them in tests.
 - Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.

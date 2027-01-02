@@ -90,3 +90,18 @@ div:has(> table):focus-visible,
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
+
+/* WCAG 2.2 SC 2.4.11 / SC 2.5.8: Keep focused landing skip link in flow above header so it never obscures the site title. */
+body > a[href="#main"]:focus,
+body > a[href="#main"]:focus-visible {
+  position: relative;
+  top: auto;
+  left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  min-width: 24px;
+  margin: 0.75rem 1rem 0;
+  max-width: calc(100% - 2rem);
+}

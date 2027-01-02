@@ -69,4 +69,26 @@ describe("ci.yml — the committed lockfile is gated by an npm ci job (M14)", ()
       "ci.yml must run `npm ci` in some job so a package.json/lockfile desync fails CI before a tag",
     ).toMatch(/^\s*run:\s*npm ci\b/m);
   });
+
+  it("restricts push runs to main and only cancels in-progress runs on pull_request", async () => {
+    const src = await readFile(new URL("../.github/workflows/ci.yml", import.meta.url), "utf8");
+    expect(src).toMatch(/^\s*push:\s*\r?\n\s*branches:\s*\[main\]/m);
+    expect(src).toMatch(
+      /^\s*cancel-in-progress:\s*\$\{\{\s*github\.event_name\s*==\s*'pull_request'\s*\}\}/m,
+    );
+  });
+});
+
+describe("pages.yml — PR build checks and non-cancelling main deploys", () => {
+  it("runs build on pull_request, disables cancel-in-progress, and gates deploy to main", async () => {
+    const src = await readFile(new URL("../.github/workflows/pages.yml", import.meta.url), "utf8");
+    expect(src).toMatch(/^\s*pull_request:/m);
+    expect(src).toMatch(/^\s*cancel-in-progress:\s*false\s*$/m);
+
+    const deploy = jobBlock(src, "deploy");
+    expect(deploy, "pages.yml must define a deploy job").not.toBe("");
+    expect(deploy).toMatch(
+      /^\s*if:\s*github\.ref\s*==\s*'refs\/heads\/main'\s*&&\s*github\.event_name\s*!=\s*'pull_request'\s*$/m,
+    );
+  });
 });

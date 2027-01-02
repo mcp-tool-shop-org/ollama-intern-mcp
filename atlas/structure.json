@@ -29,7 +29,7 @@
           "path": ".github/pull_request_template.md"
         },
         {
-          "hash": "607e02a07f8739cf4c0ea7e3ed570e24029c4c497d74230ab7fa795a3a48a92c",
+          "hash": "941530c68a10c46bd921a5e21bcb052521f0f56e722b897e26beba56a021c994",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -45,7 +45,7 @@
           "path": ".github/workflows/doc-drift.yml"
         },
         {
-          "hash": "fa59d90c6f7367e04b3172e4d19eca31a4018373f4a0116e24e1b6eb93c750ba",
+          "hash": "d341221f75dc414c2216dd96eafc1d630bc5e70ae630e22f44511ee96e21146c",
           "path": ".github/workflows/pages.yml"
         },
         {
@@ -369,7 +369,7 @@
           "path": ".npmignore"
         },
         {
-          "hash": "212b089ddabcfa7ab6456687fd19014774c41d0f40044d57bc105ba61f13d117",
+          "hash": "b0a08fa6f43898a246f880d1cfa32edfb25ced89943b1cc5f06205997644aabf",
           "path": "CHANGELOG.md"
         },
         {
@@ -381,7 +381,7 @@
           "path": "Dockerfile"
         },
         {
-          "hash": "2867667fd554a93a1379be522e41894522170078d7747a83cfa69f35da305405",
+          "hash": "34d460dcfed9a183f6dd0a3971cb19ae1eefc9487e1260553a0a5f52e68fb6f1",
           "path": "HANDOFF.md"
         },
         {
@@ -433,7 +433,7 @@
           "path": "SECURITY.md"
         },
         {
-          "hash": "4aad9db1729b2d8fb8aa163137d369768144477b204ef0ffc2192725c3322026",
+          "hash": "4be9b721be43312a12e514a61ff44292c5f145968c85127c6f515ca7c2d93928",
           "path": "SHIP_GATE.md"
         },
         {
@@ -445,11 +445,11 @@
           "path": "hermes.config.example.yaml"
         },
         {
-          "hash": "c19af13d259ddb1ac07ff1b11afa75f9c63bef4010983a5539b94075a271c553",
+          "hash": "02bf0b178cb0c9a45d8cecebf55e4144bf9ce01778fa86bf4520e0a8db65e54b",
           "path": "package-lock.json"
         },
         {
-          "hash": "71f3d91187981a4a4225490a35526ec175544e0f66b97b99c8e419eeb2520aae",
+          "hash": "8ba93a4d008ff4b5947ae881478b3ff3ef6d786542902f889b7ae6ead63a657d",
           "path": "package.json"
         },
         {
@@ -756,11 +756,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "82362f217df267ed5d9059ee51cd3d6dbac85d19f6bb2caf5dc630d64e4ceeb0",
+          "hash": "fe1bde255817862d2efd23b91e6621983eb17949ccfeb334adf4dc03b708e1e6",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "8343e8ee61d9213ebff09765a077da0022afd7a1a47bed202711447fcb00b052",
+          "hash": "e64bcbfa904d19c213b69af62778299077333a8b190149d26cdc32054825297b",
           "path": "site/package.json"
         },
         {
@@ -768,15 +768,30 @@
           "path": "site/public/favicon.svg"
         },
         {
-          "hash": "714401d88a882a6600c831d02cf7f99f968e107186864263d2a621440626f0de",
+          "hash": "c99fcb2deb18aefc10f5dea9998860b9647d00f8664789de57856de4b98a22b7",
           "importNames": [
             {
               "form": "import",
-              "line": 2,
-              "names": [],
+              "line": 10,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
               "purl": "pkg:npm/%40astrojs/starlight",
-              "sideEffect": true,
-              "specifier": "@astrojs/starlight/style/markdown.css",
+              "specifier": "@astrojs/starlight/components/MarkdownContent.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "wrapAccessibleTablesHtml"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/accessible-tables",
               "typeOnly": false
             }
           ],
@@ -784,23 +799,27 @@
             {
               "manifest": "site/package.json",
               "purl": "pkg:npm/%40astrojs/starlight"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
             }
           ],
           "path": "site/src/components/MarkdownContent.astro"
         },
         {
-          "hash": "72dc9bfce60e52b00815dc24d705b72957be717c12e41adc9c61e0d77bf02d5f",
+          "hash": "162d4923bfef0a7becac195418ada3878b4865cd056379cae5b3e90323ff6d85",
           "importNames": [
             {
               "form": "import",
-              "line": 2,
+              "line": 11,
               "names": [
                 {
-                  "name": "Icon"
+                  "name": "default"
                 }
               ],
               "purl": "pkg:npm/%40astrojs/starlight",
-              "specifier": "@astrojs/starlight/components",
+              "specifier": "@astrojs/starlight/components/Search.astro",
               "typeOnly": false
             }
           ],
@@ -1216,11 +1235,11 @@
           "path": "site/src/site-config.ts"
         },
         {
-          "hash": "78c14558785a3d4e2a2f3eed2293c6f433868bf79e69ee54d90598d650b5a679",
+          "hash": "7412685bfa2cd926e77fbe517e27cb6709c3e2bce31ade253bb913a352f4927c",
           "path": "site/src/styles/global.css"
         },
         {
-          "hash": "7c75203814882ff98a3e1c3d2b58cab23fe34e3ba62186b34096940e8a7b38c2",
+          "hash": "af28bbc234b38bad1462ecd790741e7abdf832112fc7fe6ebe2ea122e81323e8",
           "path": "site/src/styles/starlight-custom.css"
         },
         {
@@ -1912,95 +1931,95 @@
             {
               "in": "sha256File",
               "kind": "throw",
-              "line": 180
+              "line": 202
             },
             {
               "in": "sha256File",
               "kind": "throw",
-              "line": 199
+              "line": 221
             },
             {
               "in": "sha256File",
               "kind": "throw",
-              "line": 218
+              "line": 240
             },
             {
               "in": "sha256File",
               "kind": "throw",
-              "line": 226
+              "line": 248
             },
             {
               "in": "sha256File",
               "kind": "throw",
-              "line": 237
+              "line": 259
             },
             {
               "in": "assertChunkGeometry",
               "kind": "throw",
-              "line": 261
+              "line": 283
             },
             {
               "in": "openPinnedRead",
               "kind": "catch",
-              "line": 281
+              "line": 303
             },
             {
               "in": "openPinnedRead",
               "kind": "throw",
-              "line": 284
+              "line": 306
             },
             {
               "in": "openPinnedRead",
               "kind": "throw",
-              "line": 292
+              "line": 314
             },
             {
               "in": "indexCorpusBody",
               "kind": "catch",
-              "line": 351
+              "line": 376
             },
             {
               "in": "indexCorpusBody",
               "kind": "throw",
-              "line": 355
+              "line": 380
             },
             {
               "in": "indexCorpusBody",
               "kind": "throw",
-              "line": 361
+              "line": 387
             },
             {
               "in": "indexCorpusBody",
               "kind": "catch",
-              "line": 435
+              "line": 465
             },
             {
               "in": "indexCorpusBody",
               "kind": "catch",
-              "line": 452
+              "line": 519
             },
             {
               "in": "indexCorpusBody",
               "kind": "throw",
-              "line": 535
+              "line": 602
             },
             {
               "in": "indexCorpusBody",
               "kind": "catch",
-              "line": 616
+              "line": 686
             },
             {
               "in": "indexCorpusBody",
               "kind": "catch",
-              "line": 623
+              "line": 694
             },
             {
               "in": "indexCorpusBody",
               "kind": "throw",
-              "line": 627
+              "line": 698
             }
           ],
-          "hash": "2e06229792249ffe1752c3eeed23415b55b54567bbc58affb4f385dd13397930",
+          "hash": "530e6b85dd473832cc148111733b14ac7ba8d564a622a1177e33d9db5f3c48d1",
           "importOrder": [
             "src/ollama.ts",
             "src/corpus/chunker.ts",
@@ -2176,7 +2195,7 @@
               "line": 517
             }
           ],
-          "hash": "c9fda734bd1389ce850d63aa9daa26bc2a24a0571a317d0cab75983f746e3b41",
+          "hash": "f8651fabe0fcfac21febad2f132712e6b6d903bd86691416a0e8cf1a249f7405",
           "importOrder": [
             "src/errors.ts",
             "src/canonicalPath.ts",
@@ -2204,32 +2223,17 @@
             {
               "in": "sha256FileWithEnoentRetry",
               "kind": "catch",
-              "line": 126
+              "line": 149
             },
             {
               "in": "sha256FileWithEnoentRetry",
               "kind": "throw",
-              "line": 128
+              "line": 151
             },
             {
               "in": "sha256FileWithEnoentRetry",
               "kind": "throw",
-              "line": 132
-            },
-            {
-              "in": "refreshCorpusUnlocked",
-              "kind": "throw",
-              "line": 152
-            },
-            {
-              "in": "refreshCorpusUnlocked",
-              "kind": "throw",
-              "line": 160
-            },
-            {
-              "in": "refreshCorpusUnlocked",
-              "kind": "catch",
-              "line": 173
+              "line": 155
             },
             {
               "in": "refreshCorpusUnlocked",
@@ -2238,16 +2242,31 @@
             },
             {
               "in": "refreshCorpusUnlocked",
+              "kind": "throw",
+              "line": 183
+            },
+            {
+              "in": "refreshCorpusUnlocked",
               "kind": "catch",
-              "line": 199
+              "line": 196
             },
             {
               "in": "refreshCorpusUnlocked",
               "kind": "throw",
-              "line": 299
+              "line": 198
+            },
+            {
+              "in": "refreshCorpusUnlocked",
+              "kind": "catch",
+              "line": 228
+            },
+            {
+              "in": "refreshCorpusUnlocked",
+              "kind": "throw",
+              "line": 346
             }
           ],
-          "hash": "9c78973a186d0f438849f6853c02098db1781868e443ffc135360b70414e0328",
+          "hash": "93e1f59f6093bb9df7c7bc8d4bebaf7502b9962eee5cfcab31cca720e009fa5a",
           "importOrder": [
             "src/ollama.ts",
             "src/errors.ts",
@@ -2279,15 +2298,15 @@
             {
               "in": "scoreDense",
               "kind": "throw",
-              "line": 227
+              "line": 233
             },
             {
               "in": "searchCorpus",
               "kind": "throw",
-              "line": 334
+              "line": 347
             }
           ],
-          "hash": "27645d4fcc9b52de9651234e0a981e27918ba0f4ccc095e5ba0f7625f3fcd620",
+          "hash": "95272e9aa7ad4a518d4e4d6b3c42ad51b38d42bc06b9f3e0e7d2c333859923d6",
           "importOrder": [
             "src/ollama.ts",
             "src/embedMath.ts",
@@ -2317,6 +2336,7 @@
             "corpusDir",
             "corpusPath",
             "getCachedLexicalIndex",
+            "getCachedVectorIndex",
             "getCorpusCacheStats",
             "isCorpusStale",
             "listCorpora",
@@ -2324,152 +2344,154 @@
             "loadCorpus",
             "rejectWin32NameAlias",
             "saveCorpus",
-            "setCachedLexicalIndex"
+            "setCachedLexicalIndex",
+            "setCachedVectorIndex"
           ],
           "failurePaths": [
             {
               "kind": "catch",
-              "line": 40
+              "line": 41
             },
             {
               "in": "assertValidCorpusName",
               "kind": "throw",
-              "line": 112
+              "line": 113
             },
             {
               "in": "loadCorpus",
               "kind": "catch",
-              "line": 207
+              "line": 229
             },
             {
               "in": "loadCorpus",
               "kind": "throw",
-              "line": 212
+              "line": 234
             },
             {
               "in": "loadCorpus",
               "kind": "catch",
-              "line": 217
+              "line": 241
             },
             {
               "in": "loadCorpus",
               "kind": "throw",
-              "line": 222
+              "line": 247
             },
             {
               "in": "loadCorpus",
               "kind": "catch",
-              "line": 243
+              "line": 275
             },
             {
               "in": "loadCorpus",
               "kind": "throw",
-              "line": 244
+              "line": 276
             },
             {
               "in": "loadCorpus",
               "kind": "throw",
-              "line": 253
+              "line": 285
             },
             {
               "in": "loadCorpus",
-              "kind": "throw",
-              "line": 265
-            },
-            {
-              "in": "validateCorpusShape",
               "kind": "throw",
               "line": 297
             },
             {
               "in": "validateCorpusShape",
               "kind": "throw",
-              "line": 305
+              "line": 330
             },
             {
               "in": "validateCorpusShape",
               "kind": "throw",
-              "line": 313
+              "line": 338
             },
             {
               "in": "validateCorpusShape",
               "kind": "throw",
-              "line": 329
+              "line": 346
             },
             {
               "in": "validateCorpusShape",
               "kind": "throw",
-              "line": 337
+              "line": 362
             },
             {
               "in": "validateCorpusShape",
               "kind": "throw",
-              "line": 345
+              "line": 370
             },
             {
               "in": "validateCorpusShape",
               "kind": "throw",
-              "line": 361
+              "line": 378
             },
             {
-              "in": "rejectWin32NameAlias",
-              "kind": "throw",
-              "line": 386
-            },
-            {
-              "in": "rejectWin32NameAlias",
-              "kind": "catch",
-              "line": 393
-            },
-            {
-              "in": "rejectWin32NameAlias",
+              "in": "validateCorpusShape",
               "kind": "throw",
               "line": 394
             },
             {
+              "in": "rejectWin32NameAlias",
+              "kind": "throw",
+              "line": 419
+            },
+            {
+              "in": "rejectWin32NameAlias",
+              "kind": "catch",
+              "line": 426
+            },
+            {
+              "in": "rejectWin32NameAlias",
+              "kind": "throw",
+              "line": 427
+            },
+            {
               "in": "saveCorpusUnlocked",
               "kind": "throw",
-              "line": 409
+              "line": 442
             },
             {
               "in": "saveCorpusUnlocked",
               "kind": "catch",
-              "line": 433
+              "line": 466
             },
             {
               "in": "listCorporaDetailed",
               "kind": "catch",
-              "line": 523
+              "line": 556
             },
             {
               "in": "listCorporaDetailed",
               "kind": "throw",
-              "line": 533
+              "line": 566
             },
             {
               "in": "listCorporaDetailed",
               "kind": "catch",
-              "line": 558
+              "line": 591
             },
             {
               "in": "isCorpusStale",
               "kind": "catch",
-              "line": 612
+              "line": 645
             },
             {
               "in": "isCorpusStale",
               "kind": "catch",
-              "line": 643
+              "line": 676
             }
           ],
-          "hash": "b60ab48c34e447f4791c74fcbd1e2629e0eb8c4acfc0548799949875a3b7cfb5",
+          "hash": "2778c42803e0677850198f3c7c81822b1c20f44bda53bd90f163b65335494f33",
           "importOrder": [
             "src/errors.ts",
             "src/corpus/manifest.ts",
             "src/corpus/atomicWrite.ts",
             "src/corpus/lock.ts",
             "src/corpus/identity.ts",
-            "src/corpus/lexical.ts"
+            "src/corpus/lexical.ts",
+            "src/embedMath.ts"
           ],
           "importsFiles": [
             "src/corpus/atomicWrite.ts",
@@ -2477,6 +2499,7 @@
             "src/corpus/lexical.ts",
             "src/corpus/lock.ts",
             "src/corpus/manifest.ts",
+            "src/embedMath.ts",
             "src/errors.ts"
           ],
           "path": "src/corpus/storage.ts"
@@ -2493,17 +2516,24 @@
         },
         {
           "exports": [
+            "buildNormalizedVectors",
             "cosine",
-            "rankByCosine"
+            "rankByCosine",
+            "rankByPreNormalized"
           ],
           "failurePaths": [
             {
               "in": "cosine",
               "kind": "throw",
               "line": 18
+            },
+            {
+              "in": "throwDimensionMismatch",
+              "kind": "throw",
+              "line": 85
             }
           ],
-          "hash": "3bfa7d115113060966a44d89e0c56245aae4c8da8eeb562331b2418603845224",
+          "hash": "e7684384f60fdb5704b1018e181823c2cd7652c1c8e2ea2486a7800f3ff71873",
           "importsFiles": [
             "src/errors.ts"
           ],
@@ -3299,67 +3329,37 @@
             {
               "in": "isLoopbackHost",
               "kind": "catch",
-              "line": 405
+              "line": 435
             },
             {
               "in": "residency",
               "kind": "catch",
-              "line": 487
+              "line": 517
             },
             {
               "in": "post",
               "kind": "catch",
-              "line": 552
+              "line": 582
             },
             {
               "in": "post",
               "kind": "throw",
-              "line": 558
+              "line": 588
             },
             {
               "in": "post",
               "kind": "throw",
-              "line": 565
+              "line": 595
             },
             {
               "in": "postWithRetry",
               "kind": "catch",
-              "line": 591
+              "line": 621
             },
             {
               "in": "postWithRetry",
               "kind": "throw",
-              "line": 594
-            },
-            {
-              "in": "postWithRetry",
-              "kind": "throw",
-              "line": 596
-            },
-            {
-              "in": "postWithRetry",
-              "kind": "throw",
-              "line": 604
-            },
-            {
-              "in": "postWithRetry",
-              "kind": "catch",
-              "line": 607
-            },
-            {
-              "in": "postWithRetry",
-              "kind": "throw",
-              "line": 609
-            },
-            {
-              "in": "postWithRetry",
-              "kind": "throw",
-              "line": 611
-            },
-            {
-              "in": "postWithRetry",
-              "kind": "throw",
-              "line": 618
+              "line": 624
             },
             {
               "in": "postWithRetry",
@@ -3367,39 +3367,54 @@
               "line": 626
             },
             {
-              "in": "postOnce",
+              "in": "postWithRetry",
               "kind": "throw",
-              "line": 668
+              "line": 634
             },
             {
-              "in": "postOnce",
-              "kind": "throw",
-              "line": 692
-            },
-            {
-              "in": "postOnce",
-              "kind": "throw",
-              "line": 699
-            },
-            {
-              "in": "postOnce",
-              "kind": "throw",
-              "line": 709
-            },
-            {
-              "in": "postOnce",
-              "kind": "throw",
-              "line": 716
-            },
-            {
-              "in": "postOnce",
-              "kind": "throw",
-              "line": 727
-            },
-            {
-              "in": "postOnce",
+              "in": "postWithRetry",
               "kind": "catch",
-              "line": 744
+              "line": 637
+            },
+            {
+              "in": "postWithRetry",
+              "kind": "throw",
+              "line": 639
+            },
+            {
+              "in": "postWithRetry",
+              "kind": "throw",
+              "line": 641
+            },
+            {
+              "in": "postWithRetry",
+              "kind": "throw",
+              "line": 648
+            },
+            {
+              "in": "postWithRetry",
+              "kind": "throw",
+              "line": 656
+            },
+            {
+              "in": "postOnce",
+              "kind": "throw",
+              "line": 698
+            },
+            {
+              "in": "postOnce",
+              "kind": "throw",
+              "line": 722
+            },
+            {
+              "in": "postOnce",
+              "kind": "throw",
+              "line": 729
+            },
+            {
+              "in": "postOnce",
+              "kind": "throw",
+              "line": 739
             },
             {
               "in": "postOnce",
@@ -3407,17 +3422,32 @@
               "line": 746
             },
             {
+              "in": "postOnce",
+              "kind": "throw",
+              "line": 757
+            },
+            {
+              "in": "postOnce",
+              "kind": "catch",
+              "line": 774
+            },
+            {
+              "in": "postOnce",
+              "kind": "throw",
+              "line": 776
+            },
+            {
               "in": "probe",
               "kind": "catch",
-              "line": 775
+              "line": 805
             },
             {
               "in": "get",
               "kind": "throw",
-              "line": 816
+              "line": 846
             }
           ],
-          "hash": "7cb42e2cc96548092174bf359e7d4e1098c949b29c38c9bde96360b722703caa",
+          "hash": "cbc99a8a4b4e98b252f3f8cda5e59f0aa300296f264e0dd05a6359b71a6cd67f",
           "importOrder": [
             "src/semaphore.ts",
             "src/errors.ts",
@@ -7074,14 +7104,14 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 15,
+          "reads": 18,
           "where": [
             "caller"
           ],
           "writes": 5
         },
         {
-          "reads": 16,
+          "reads": 15,
           "where": [
             "caller",
             "home:.ollama-intern/"
@@ -7159,7 +7189,7 @@
           "writes": 0
         },
         {
-          "reads": 1,
+          "reads": 2,
           "where": [
             "home"
           ],
@@ -7173,7 +7203,7 @@
           "writes": 1
         }
       ],
-      "outsideReads": 44,
+      "outsideReads": 47,
       "outsideWrites": 16,
       "role": "code",
       "testRunners": [
@@ -7310,7 +7340,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "812a8eef1f5a60118333cc11e5861e5f1161130070c1d0bf020adef1bc74430c",
+          "hash": "51054dbb354cff412e7e74661a6141e4664714af36bf89f5e749abe64b67838f",
           "importNames": [
             {
               "form": "import",
@@ -7339,10 +7369,14 @@
           ],
           "importOrder": [
             "src/ollama.ts",
+            "src/cloudCheck.ts",
+            "src/observability.ts",
             "src/errors.ts"
           ],
           "importsFiles": [
+            "src/cloudCheck.ts",
             "src/errors.ts",
+            "src/observability.ts",
             "src/ollama.ts"
           ],
           "packages": [
@@ -7767,7 +7801,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "82515bf417b9980f6eb5255fd2657bc04d8458de7638b51ac6e1fc561f3e61de",
+          "hash": "8921a4ae965e70ccac6dcedfe2ad1e50a41cf451472e25533668478c567af84e",
           "importNames": [
             {
               "form": "import",
@@ -7787,6 +7821,9 @@
                 },
                 {
                   "name": "afterEach"
+                },
+                {
+                  "name": "vi"
                 }
               ],
               "purl": "pkg:npm/vitest",
@@ -7796,9 +7833,9 @@
           ],
           "importOrder": [
             "src/corpus/indexer.ts",
+            "src/corpus/manifest.ts",
             "src/corpus/refresh.ts",
             "src/corpus/storage.ts",
-            "src/corpus/manifest.ts",
             "src/ollama.ts",
             "src/envelope.ts"
           ],
@@ -8014,7 +8051,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "ac0d7ff65d71be89e36969da378d178148236a330b9f1164d0eed88dd67ecaf1",
+          "hash": "26b1d76bb97e9e9980608daddf8771e1d7d238d738a496c950cb1521d1abb8e2",
           "importNames": [
             {
               "form": "import",
@@ -9150,7 +9187,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "cf2a31ca12db629f710efe162a5eb7ba41c8c0814e035761e809852d79cb4972",
+          "hash": "cb17c8cdbc2c40bb01d3e0f4d05cd717ef672f278cf8ccdbb2ea64ba89e8bedc",
           "importNames": [
             {
               "form": "import",
@@ -9476,7 +9513,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "804c693509f6fbb849d7136aa0b843b62224674bbb3f2c73cd85003a9ccb05db",
+          "hash": "b14dc58b11c86ff1d73a3c85cc0235658d38800fb40cb62c6ec569c9123739bb",
           "importNames": [
             {
               "form": "import",
@@ -9598,7 +9635,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "57a52e4d9405530f9256ac86f4a8f5083bbeb70271c636ec42ce5e3e0b222d45",
+          "hash": "ef6afbc0a76c7c6f9028ec95451679e3bffbb1f1bc2fca0303157b99d193e1b0",
           "importNames": [
             {
               "form": "import",
@@ -13869,6 +13906,26 @@
       ],
       "elsewhere": [],
       "file": ".github/workflows/pages.yml",
+      "gated": [
+        {
+          "jobs": [
+            "build",
+            "deploy"
+          ],
+          "pushes": false,
+          "sends": [
+            "deploysPages"
+          ],
+          "stages": [],
+          "when": {
+            "branches": [
+              "main"
+            ],
+            "byHand": true,
+            "event": "push"
+          }
+        }
+      ],
       "jobs": [
         {
           "basis": "declared",
@@ -13956,7 +14013,7 @@
       "runsCount": 2,
       "secrets": [],
       "sends": {
-        "deploysPages": true,
+        "deploysPages": false,
         "dispatchesTo": [],
         "opensIssues": false,
         "opensIssuesOnFailure": false,
@@ -13967,6 +14024,13 @@
       },
       "stages": [],
       "triggers": [
+        {
+          "event": "pull_request",
+          "paths": [
+            ".github/workflows/pages.yml",
+            "site/**"
+          ]
+        },
         {
           "branches": [
             "main"
@@ -14805,7 +14869,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "3f49d248b19be8210b0fd78d67023a0be9799fc4",
+    "commit": "34c92320bd821ea61002b7cf170fc27f62a36f97",
     "tracked": 365
   },
   "landings": [
@@ -14842,6 +14906,18 @@
         }
       ],
       "target": ".github/workflows/ci.yml",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/releaseWorkflowGate.test.ts",
+          "call": "readFile",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": ".github/workflows/pages.yml",
       "writers": []
     },
     {
@@ -15479,7 +15555,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "2.12.0"
+      "version": "2.12.2"
     },
     {
       "name": "site",
@@ -15588,8 +15664,8 @@
       "manifest": "site/package.json",
       "name": "@mcptoolshop/site-theme",
       "purl": "pkg:npm/%40mcptoolshop/site-theme",
-      "range": "^2.4.1",
-      "version": "2.4.1",
+      "range": "^2.4.2",
+      "version": "2.4.2",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -15634,7 +15710,7 @@
       "name": "ollama-intern-mcp",
       "purl": "pkg:npm/ollama-intern-mcp",
       "repository": "https://github.com/mcp-tool-shop-org/ollama-intern-mcp",
-      "version": "2.12.0"
+      "version": "2.12.2"
     }
   ],
   "submodules": [],
