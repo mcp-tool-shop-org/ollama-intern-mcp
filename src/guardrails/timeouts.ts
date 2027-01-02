@@ -13,6 +13,7 @@ import { InternError } from "../errors.js";
 import { TIER_FALLBACK, TIER_TIMEOUT_MS, type Tier } from "../tiers.js";
 import type { Logger } from "../observability.js";
 import { timestamp } from "../observability.js";
+import { getRunContext } from "../runContext.js";
 
 export interface RunWithTimeoutInput<T> {
   tool: string;
@@ -23,6 +24,11 @@ export interface RunWithTimeoutInput<T> {
   allowFallback?: boolean;
   /** Override timeouts per tier. Production leaves this undefined; tests inject short values. */
   timeoutOverrideMs?: Partial<Record<Tier, number>>;
+  /**
+   * Optional client-cancellation signal. Defaults to `getRunContext()?.signal`
+   * (propagated from MCP `extra.signal` via AsyncLocalStorage).
+   */
+  signal?: AbortSignal;
   /**
    * Optional resolver so the terminal TIER_TIMEOUT error can include the
    * concrete model that actually timed out. Left undefined, the error
@@ -49,18 +55,36 @@ export interface RunWithTimeoutResult<T> {
  *   1. log a "timeout" event
  *   2. if TIER_FALLBACK[tier] exists and allowFallback, log a "fallback" event and retry
  *   3. if no fallback or fallback also times out, throw TIER_TIMEOUT
+ *
+ * If the client cancels (via `input.signal` or ALS `getRunContext()?.signal`),
+ * abort immediately without logging a spurious tier timeout or falling back.
  */
 export async function runWithTimeoutAndFallback<T>(
   input: RunWithTimeoutInput<T>,
 ): Promise<RunWithTimeoutResult<T>> {
   const allowFallback = input.allowFallback ?? true;
+  const clientSignal = input.signal ?? getRunContext()?.signal;
   return attempt(input.tier, undefined);
 
   async function attempt(tier: Tier, fallbackFrom: Tier | undefined): Promise<RunWithTimeoutResult<T>> {
+    if (clientSignal?.aborted) {
+      throw new InternError(
+        "OLLAMA_TIMEOUT",
+        `Tool ${input.tool} cancelled by client.`,
+        "The MCP client aborted the request; re-issue the tool call if you still need the result, or increase the client's request timeout.",
+        true,
+      );
+    }
     const controller = new AbortController();
     const timeoutMs = input.timeoutOverrideMs?.[tier] ?? TIER_TIMEOUT_MS[tier];
     const startedAt = Date.now();
     let timedOut = false;
+    let cancelledByClient = false;
+    const onClientAbort = () => {
+      cancelledByClient = true;
+      controller.abort(clientSignal?.reason);
+    };
+    clientSignal?.addEventListener("abort", onClientAbort, { once: true });
     const timer = setTimeout(() => {
       timedOut = true;
       controller.abort();
@@ -69,6 +93,14 @@ export async function runWithTimeoutAndFallback<T>(
       const value = await input.run(tier, controller.signal);
       return { value, actualTier: tier, ...(fallbackFrom ? { fallbackFrom } : {}) };
     } catch (err) {
+      if (cancelledByClient || clientSignal?.aborted) {
+        throw new InternError(
+          "OLLAMA_TIMEOUT",
+          `Tool ${input.tool} cancelled by client.`,
+          "The MCP client aborted the request; re-issue the tool call if you still need the result, or increase the client's request timeout.",
+          true,
+        );
+      }
       if (!timedOut) throw err;
       const model = input.modelFor ? input.modelFor(tier) : undefined;
       await input.logger.log({
@@ -130,6 +162,7 @@ export async function runWithTimeoutAndFallback<T>(
       return attempt(next, fallbackFrom ?? tier);
     } finally {
       clearTimeout(timer);
+      clientSignal?.removeEventListener("abort", onClientAbort);
     }
   }
 }

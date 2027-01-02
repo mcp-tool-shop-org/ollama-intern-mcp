@@ -120,6 +120,13 @@ export function tokenizeHeadings(headingPath: string[]): string[] {
 
 export type FieldName = "body" | "heading" | "title" | "path";
 
+const ALL_FIELDS: readonly FieldName[] = ["body", "heading", "title", "path"];
+
+export interface FieldPosting {
+  docIdx: number;
+  tf: number;
+}
+
 interface LexicalDoc {
   chunkId: string;
   chunkIndex: number;
@@ -133,6 +140,8 @@ export interface LexicalIndex {
   avg: Record<FieldName, number>;
   /** Document frequency per field: term -> number of chunks whose field contains it. */
   df: Record<FieldName, Map<string, number>>;
+  /** Inverted postings per field: term -> list of (docIdx, tf) entries. */
+  postings: Record<FieldName, Map<string, FieldPosting[]>>;
   docs: LexicalDoc[];
 }
 
@@ -166,9 +175,16 @@ export function buildLexicalIndex(
     title: new Map(),
     path: new Map(),
   };
+  const postings: Record<FieldName, Map<string, FieldPosting[]>> = {
+    body: new Map(),
+    heading: new Map(),
+    title: new Map(),
+    path: new Map(),
+  };
   const totals: Record<FieldName, number> = { body: 0, heading: 0, title: 0, path: 0 };
 
-  for (const c of chunks) {
+  for (let docIdx = 0; docIdx < chunks.length; docIdx++) {
+    const c = chunks[docIdx];
     const bodyTokens = tokenize(c.text);
     const headingTokens = tokenizeHeadings(c.heading_path);
     const title = titles[c.path] ?? "";
@@ -194,10 +210,18 @@ export function buildLexicalIndex(
     };
     docs.push(doc);
 
-    for (const field of ["body", "heading", "title", "path"] as FieldName[]) {
+    for (const field of ALL_FIELDS) {
       totals[field] += doc.len[field];
-      for (const term of doc.tokens[field].keys()) {
-        df[field].set(term, (df[field].get(term) ?? 0) + 1);
+      const fieldDf = df[field];
+      const fieldPostings = postings[field];
+      for (const [term, tf] of doc.tokens[field]) {
+        fieldDf.set(term, (fieldDf.get(term) ?? 0) + 1);
+        let list = fieldPostings.get(term);
+        if (list === undefined) {
+          list = [];
+          fieldPostings.set(term, list);
+        }
+        list.push({ docIdx, tf });
       }
     }
   }
@@ -210,7 +234,7 @@ export function buildLexicalIndex(
     path: n === 0 ? 0 : totals.path / n,
   };
 
-  return { chunkCount: n, avg, df, docs };
+  return { chunkCount: n, avg, df, postings, docs };
 }
 
 /**
@@ -221,28 +245,10 @@ function bm25Idf(n: number, df: number): number {
   return Math.log((n - df + 0.5) / (df + 0.5) + 1);
 }
 
-function bm25FieldScore(
-  queryTerms: string[],
-  doc: LexicalDoc,
-  field: FieldName,
-  index: LexicalIndex,
-): { score: number; matched: string[] } {
-  const avgLen = index.avg[field];
-  const docLen = doc.len[field];
-  let score = 0;
-  const matched: string[] = [];
-  if (docLen === 0) return { score: 0, matched };
-  for (const term of queryTerms) {
-    const tf = doc.tokens[field].get(term) ?? 0;
-    if (tf === 0) continue;
-    const df = index.df[field].get(term) ?? 0;
-    const idf = bm25Idf(index.chunkCount, df);
-    const normLen = avgLen === 0 ? 1 : docLen / avgLen;
-    const denom = tf + BM25_K1 * (1 - BM25_B + BM25_B * normLen);
-    score += idf * ((tf * (BM25_K1 + 1)) / denom);
-    matched.push(term);
-  }
-  return { score, matched };
+function bm25TermContrib(tf: number, idf: number, docLen: number, avgLen: number): number {
+  const normLen = avgLen === 0 ? 1 : docLen / avgLen;
+  const denom = tf + BM25_K1 * (1 - BM25_B + BM25_B * normLen);
+  return idf * ((tf * (BM25_K1 + 1)) / denom);
 }
 
 export interface ScoreLexicalOptions {
@@ -251,9 +257,15 @@ export interface ScoreLexicalOptions {
   queryTokens?: string[];
 }
 
+interface CandidateAccumulator {
+  fieldScores: Record<FieldName, number>;
+  matchedSet: Set<string>;
+}
+
 /**
- * Score every chunk in the index against `query`. Returns only chunks
- * with score > 0, sorted score desc, (path asc, chunk_index asc) tie-break.
+ * Score matching chunks in the index against `query` using the inverted
+ * postings lists. Returns only chunks with score > 0, sorted score desc,
+ * (path asc, chunk_index asc) tie-break.
  *
  * Field scores are preserved on every result so slice 3 can recombine
  * without rescoring.
@@ -273,28 +285,93 @@ export function scoreLexical(
     body: opts.weights?.body ?? DEFAULT_FIELD_WEIGHTS.body,
   };
 
-  const results: LexicalScore[] = [];
-  for (const doc of index.docs) {
-    const fieldScores: Record<FieldName, number> = { body: 0, heading: 0, title: 0, path: 0 };
-    const matchedSet = new Set<string>();
-    for (const field of ["body", "heading", "title", "path"] as FieldName[]) {
-      const { score, matched } = bm25FieldScore(queryTerms, doc, field, index);
-      fieldScores[field] = score;
-      for (const m of matched) matchedSet.add(m);
+  // Traverse postings only for positively weighted fields so zero-weight
+  // modes (e.g. title_path with body=0) never scan large body posting lists.
+  const activeFields: FieldName[] = [];
+  const inactiveFields: FieldName[] = [];
+  for (const field of ALL_FIELDS) {
+    if (weights[field] > 0) activeFields.push(field);
+    else inactiveFields.push(field);
+  }
+  if (activeFields.length === 0) return [];
+
+  const candidates = new Map<number, CandidateAccumulator>();
+
+  for (const field of activeFields) {
+    const avgLen = index.avg[field];
+    const fieldPostings = index.postings[field];
+    const fieldDf = index.df[field];
+    for (const term of queryTerms) {
+      const list = fieldPostings.get(term);
+      if (list === undefined || list.length === 0) continue;
+      const df = fieldDf.get(term) ?? list.length;
+      const idf = bm25Idf(index.chunkCount, df);
+      for (let i = 0; i < list.length; i++) {
+        const { docIdx, tf } = list[i];
+        const doc = index.docs[docIdx];
+        const docLen = doc.len[field];
+        if (docLen === 0) continue;
+        let acc = candidates.get(docIdx);
+        if (acc === undefined) {
+          acc = {
+            fieldScores: { body: 0, heading: 0, title: 0, path: 0 },
+            matchedSet: new Set<string>(),
+          };
+          candidates.set(docIdx, acc);
+        }
+        acc.fieldScores[field] += bm25TermContrib(tf, idf, docLen, avgLen);
+        acc.matchedSet.add(term);
+      }
     }
+  }
+
+  if (candidates.size === 0) return [];
+
+  // Populate raw fieldScores + matchedTerms for zero-weight fields on the
+  // matched candidate set only (preserves title_path's raw body breakdown).
+  if (inactiveFields.length > 0) {
+    for (const field of inactiveFields) {
+      const avgLen = index.avg[field];
+      const fieldDf = index.df[field];
+      const termIdfs: Array<[string, number]> = [];
+      for (const term of queryTerms) {
+        const df = fieldDf.get(term);
+        if (df !== undefined && df > 0) {
+          termIdfs.push([term, bm25Idf(index.chunkCount, df)]);
+        }
+      }
+      if (termIdfs.length === 0) continue;
+      for (const [docIdx, acc] of candidates) {
+        const doc = index.docs[docIdx];
+        const docLen = doc.len[field];
+        if (docLen === 0) continue;
+        const tokenMap = doc.tokens[field];
+        for (const [term, idf] of termIdfs) {
+          const tf = tokenMap.get(term) ?? 0;
+          if (tf === 0) continue;
+          acc.fieldScores[field] += bm25TermContrib(tf, idf, docLen, avgLen);
+          acc.matchedSet.add(term);
+        }
+      }
+    }
+  }
+
+  const results: LexicalScore[] = [];
+  for (const [docIdx, acc] of candidates) {
     const combined =
-      weights.title * fieldScores.title +
-      weights.heading * fieldScores.heading +
-      weights.path * fieldScores.path +
-      weights.body * fieldScores.body;
+      weights.title * acc.fieldScores.title +
+      weights.heading * acc.fieldScores.heading +
+      weights.path * acc.fieldScores.path +
+      weights.body * acc.fieldScores.body;
     if (combined <= 0) continue;
+    const doc = index.docs[docIdx];
     results.push({
       chunkId: doc.chunkId,
       chunkIndex: doc.chunkIndex,
       path: doc.path,
       score: combined,
-      fieldScores,
-      matchedTerms: [...matchedSet].sort(),
+      fieldScores: acc.fieldScores,
+      matchedTerms: [...acc.matchedSet].sort(),
     });
   }
 

@@ -453,6 +453,42 @@ export async function loadManifest(name: string): Promise<CorpusManifest | null>
   return await validateManifestShape(name, path, parsed);
 }
 
+const MANIFEST_PATH_VALIDATION_CONCURRENCY = 16;
+
+async function validatePathsWithConcurrency(
+  paths: readonly string[],
+  roots: string[],
+  limit: number = MANIFEST_PATH_VALIDATION_CONCURRENCY,
+): Promise<void> {
+  if (paths.length === 0) return;
+  let nextIdx = 0;
+  let hasErr = false;
+  let firstErrIdx = Number.POSITIVE_INFINITY;
+  let firstErr: unknown = undefined;
+  const workerCount = Math.min(Math.max(1, limit), paths.length);
+  const workers = Array.from({ length: workerCount }, async () => {
+    while (true) {
+      if (hasErr) return;
+      const idx = nextIdx++;
+      if (idx >= paths.length) return;
+      try {
+        await assertSafePathAsync(paths[idx], { roots });
+      } catch (err) {
+        if (!hasErr || idx < firstErrIdx) {
+          hasErr = true;
+          firstErrIdx = idx;
+          firstErr = err;
+        }
+        return;
+      }
+    }
+  });
+  await Promise.all(workers);
+  if (hasErr) {
+    throw firstErr;
+  }
+}
+
 async function validateManifestShape(
   name: string,
   filePath: string,
@@ -523,9 +559,7 @@ async function validateManifestShape(
     }
   }
   const roots = await getAllowedRootsAsync();
-  for (const p of parsed.paths) {
-    await assertSafePathAsync(p, { roots });
-  }
+  await validatePathsWithConcurrency(parsed.paths, roots);
   return parsed as CorpusManifest;
 }
 

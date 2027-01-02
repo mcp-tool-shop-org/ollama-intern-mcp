@@ -27,18 +27,21 @@ import { InternError } from "../errors.js";
 import type { Logger } from "../observability.js";
 import { timestamp } from "../observability.js";
 import { TIER_TIMEOUT_MS } from "../tiers.js";
+import { getRunContext } from "../runContext.js";
 
 export interface EmbedTimeoutOptions {
   /** Tool name for the timeout log event. Default "ollama_embed". */
   tool?: string;
   /** Logger for the timeout event (fire-and-forget). Optional. */
   logger?: Logger;
+  /** Optional client-cancellation signal. Defaults to `getRunContext()?.signal`. */
+  signal?: AbortSignal;
 }
 
 /**
  * Run one embed call bounded by `budgetMs` (default `TIER_TIMEOUT_MS.embed`).
- * Throws `OLLAMA_TIMEOUT` if the budget elapses; re-throws any other error
- * unchanged.
+ * Throws `OLLAMA_TIMEOUT` if the budget elapses or the client cancels;
+ * re-throws any other error unchanged.
  */
 export async function embedWithTimeout(
   client: OllamaClient,
@@ -46,8 +49,23 @@ export async function embedWithTimeout(
   budgetMs: number = TIER_TIMEOUT_MS.embed,
   opts: EmbedTimeoutOptions = {},
 ): Promise<EmbedResponse> {
+  const clientSignal = opts.signal ?? getRunContext()?.signal;
+  if (clientSignal?.aborted) {
+    throw new InternError(
+      "OLLAMA_TIMEOUT",
+      `Embed cancelled by client (${opts.tool ?? "ollama_embed"}).`,
+      "The MCP client aborted the request; re-issue the tool call if you still need the result, or increase the client's request timeout.",
+      true,
+    );
+  }
   const controller = new AbortController();
   let timedOut = false;
+  let cancelledByClient = false;
+  const onClientAbort = () => {
+    cancelledByClient = true;
+    controller.abort(clientSignal?.reason);
+  };
+  clientSignal?.addEventListener("abort", onClientAbort, { once: true });
   const timer = setTimeout(() => {
     timedOut = true;
     controller.abort();
@@ -55,6 +73,14 @@ export async function embedWithTimeout(
   try {
     return await client.embed(req, controller.signal, "embed");
   } catch (err) {
+    if (cancelledByClient || clientSignal?.aborted) {
+      throw new InternError(
+        "OLLAMA_TIMEOUT",
+        `Embed cancelled by client (${opts.tool ?? "ollama_embed"}).`,
+        "The MCP client aborted the request; re-issue the tool call if you still need the result, or increase the client's request timeout.",
+        true,
+      );
+    }
     // Only remap the abort WE caused (the budget timer). A caller-propagated
     // abort or any other embed error surfaces unchanged.
     if (timedOut) {
@@ -75,5 +101,6 @@ export async function embedWithTimeout(
     throw err;
   } finally {
     clearTimeout(timer);
+    clientSignal?.removeEventListener("abort", onClientAbort);
   }
 }

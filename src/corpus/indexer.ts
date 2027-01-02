@@ -41,8 +41,31 @@ import { embedWithTimeout } from "../guardrails/embedTimeout.js";
 import { canonicalFsPath, parentDirMissing } from "./identity.js";
 
 const EMBED_BATCH = 64;
+const INDEX_SCAN_CONCURRENCY = 16;
 /** Hard cap on input file size. Prevents OOM from a user pointing at a 100GB file. */
 const MAX_FILE_BYTES = 50 * 1024 * 1024;
+
+async function mapWithConcurrency<T, R>(
+  items: readonly T[],
+  limit: number,
+  fn: (item: T) => Promise<R>,
+): Promise<R[]> {
+  if (items.length === 0) return [];
+  const results = new Array<R>(items.length);
+  let nextIdx = 0;
+  const workers = Array.from(
+    { length: Math.min(Math.max(1, limit), items.length) },
+    async () => {
+      while (true) {
+        const idx = nextIdx++;
+        if (idx >= items.length) return;
+        results[idx] = await fn(items[idx]);
+      }
+    },
+  );
+  await Promise.all(workers);
+  return results;
+}
 
 /**
  * Mint a globally-unique chunk id. Folds a PATH digest into the id so two
@@ -213,10 +236,10 @@ export async function sha256File(
   // realpath(path) to point at e.g. /etc/shadow.
   const realPath = await realpath(path);
   await assertSafePathAsync(realPath, { roots, alreadyReal: true });
-  // Pin identity immediately before open. A last-component swap to a
-  // symlink/junction after realpath/assertSafePath would otherwise make a
-  // follow-on open("r") read a target outside allowed roots (F-cb180768).
-  const lstReal = await lstat(realPath);
+  // Pin identity immediately before open. When realPath === path we already
+  // lstat'd it above; only re-lstat when an intermediate directory symlink
+  // redirected the path (F-cb180768).
+  const lstReal = realPath === path ? lst : await lstat(realPath);
   if (lstReal.isSymbolicLink()) {
     throw new InternError(
       "SYMLINK_NOT_ALLOWED",
@@ -455,29 +478,76 @@ async function indexCorpusBody(params: IndexParams): Promise<IndexReport> {
   const failedPaths: IndexFailedPath[] = [];
   const allowedRoots = await getAllowedRootsAsync();
   const prefetchedFiles = params.prefetchedFiles;
+
+  // Deduplicate params.paths up front (preserving first absolute spelling) so
+  // identical strings or win32 case-aliases scan once (F-2078e84a).
+  const uniqueInputs: Array<{ absPath: string; pathKey: string }> = [];
+  const inputKeys = new Set<string>();
   for (const rawPath of params.paths) {
     const absPath = resolve(rawPath);
     const pathKey = canonicalFsPath(absPath);
+    if (inputKeys.has(pathKey)) continue;
+    inputKeys.add(pathKey);
+    uniqueInputs.push({ absPath, pathKey });
+  }
+
+  type ScanOutcome =
+    | { kind: "prefetched"; absPath: string; pathKey: string; prefetched: PrefetchedFileInfo }
+    | { kind: "hashed"; absPath: string; pathKey: string; fileInfo: { hash: string; mtime: string; content: string } }
+    | { kind: "unsafe"; absPath: string; pathKey: string; err: unknown }
+    | { kind: "read_error"; absPath: string; pathKey: string; err: unknown; volumeGap: boolean };
+
+  const scanResults = await mapWithConcurrency<
+    { absPath: string; pathKey: string },
+    ScanOutcome
+  >(uniqueInputs, INDEX_SCAN_CONCURRENCY, async ({ absPath, pathKey }): Promise<ScanOutcome> => {
     const prefetched = prefetchedFiles?.get(pathKey);
-    if (!prefetched) {
+    if (prefetched) {
+      return { kind: "prefetched", absPath, pathKey, prefetched };
+    }
+    try {
+      // Single-pass safety + hash: sha256File runs lstat → realpath →
+      // assertSafePathAsync(alreadyReal) → pinned open/read/hash, avoiding a
+      // redundant pre-realpath pass on every readable file.
+      const fileInfo = await sha256File(absPath, allowedRoots);
+      return { kind: "hashed", absPath, pathKey, fileInfo };
+    } catch (err) {
+      // Distinguish unsafe paths (outside allowedRoots / traversal — must NOT
+      // enter seenPaths or manifest.paths) from safe-root read errors (ENOENT,
+      // SYMLINK_NOT_ALLOWED under allowedRoots, size cap, TOCTOU — stay in
+      // seenPaths so transient failures preserve prior chunks).
+      if (err instanceof InternError && err.code === "SCHEMA_INVALID") {
+        return { kind: "unsafe", absPath, pathKey, err };
+      }
+      // For symlinks or ENOENT/EACCES before realpath, verify whether the
+      // path lies under allowedRoots so an out-of-roots symlink or missing
+      // file is still rejected as unsafe (never written into manifest.paths).
       try {
         await assertSafePathAsync(absPath, { roots: allowedRoots });
-      } catch (err) {
-        // NOTE: this path is rejected BEFORE seenPaths.set, so it never
-        // reaches manifest.paths and is only ever re-attempted under
-        // refresh({retry_failed: true}). The manifest write below carries a
-        // prior run's entry forward for exactly this reason (F-99621564).
-        failedPaths.push(toFailedPath(absPath, err));
-        continue;
+      } catch (safeErr) {
+        return { kind: "unsafe", absPath, pathKey, err: safeErr };
       }
+      const code = (err as NodeJS.ErrnoException).code;
+      const volumeGap = code === "ENOENT" && (await parentDirMissing(absPath));
+      return { kind: "read_error", absPath, pathKey, err, volumeGap };
     }
-    // params.paths is a bag: identical strings or win32 case-aliases of the
-    // same file must index once (first absolute spelling wins). Reuse/stale
-    // maps already compare canonically; the index loop did not (F-2078e84a).
-    if (seenPaths.has(pathKey)) continue;
+  });
+
+  // Fold scan outcomes in deterministic original input order.
+  for (const outcome of scanResults) {
+    const { absPath, pathKey } = outcome;
+    if (outcome.kind === "unsafe") {
+      // NOTE: this path is rejected BEFORE seenPaths.set, so it never
+      // reaches manifest.paths and is only ever re-attempted under
+      // refresh({retry_failed: true}). The manifest write below carries a
+      // prior run's entry forward for exactly this reason (F-99621564).
+      failedPaths.push(toFailedPath(absPath, outcome.err));
+      continue;
+    }
     seenPaths.set(pathKey, absPath);
 
-    if (prefetched) {
+    if (outcome.kind === "prefetched") {
+      const { prefetched } = outcome;
       const reuseKey = `${pathKey}::${prefetched.hash}`;
       const reused = reusable.get(reuseKey);
       if (reused && reused.length > 0) {
@@ -513,28 +583,15 @@ async function indexCorpusBody(params: IndexParams): Promise<IndexReport> {
       }
     }
 
-    let fileInfo: { hash: string; mtime: string; content: string };
-    try {
-      fileInfo = await sha256File(absPath, allowedRoots);
-    } catch (err) {
+    if (outcome.kind === "read_error") {
       // Stage C humanization: capture per-file failure and continue so one
-      // bad file in a batch of 1000 does not halt the whole pass. Caller
-      // sees failed_paths in the report. Always persist the resolved
-      // absolute path (same identity as seenPaths / manifest.paths), and
-      // the error's code/hint/retryable alongside the message so the
-      // remedy survives to the operator (F-db7db83d).
-      failedPaths.push(toFailedPath(absPath, err));
+      // bad file in a batch of 1000 does not halt the whole pass.
+      failedPaths.push(toFailedPath(absPath, outcome.err));
       // H5: a TRANSIENT read failure (Windows file lock, antivirus hold,
-      // editor atomic-save rename window, size-cap/symlink rejection) must
-      // not delete already-indexed content. Carry this path's prior chunks
-      // forward verbatim — it stays in seenPaths (→ manifest.paths) and was
-      // recorded in failed_paths above, so retry_failed can re-verify it.
-      // Genuine file-ENOENT (parent dir still present) drops chunks.
-      // Parent-dir ENOENT is a volume/share gap: carry chunks so an
-      // unmount cannot empty the corpus.
-      const code = (err as NodeJS.ErrnoException).code;
-      const volumeGap = code === "ENOENT" && (await parentDirMissing(absPath));
-      if (code !== "ENOENT" || volumeGap) {
+      // editor atomic-save rename window, size-cap/symlink rejection) or
+      // volumeGap must not delete already-indexed content.
+      const code = (outcome.err as NodeJS.ErrnoException).code;
+      if (code !== "ENOENT" || outcome.volumeGap) {
         const prior = priorChunksByPath.get(pathKey);
         if (prior && prior.length > 0) {
           allChunks.push(
@@ -548,13 +605,37 @@ async function indexCorpusBody(params: IndexParams): Promise<IndexReport> {
       }
       continue;
     }
+
+    // outcome.kind === "hashed" (or prefetched without content & without reusable hit)
+    let fileInfo: { hash: string; mtime: string; content: string };
+    if (outcome.kind === "hashed") {
+      fileInfo = outcome.fileInfo;
+    } else {
+      try {
+        fileInfo = await sha256File(absPath, allowedRoots);
+      } catch (err) {
+        failedPaths.push(toFailedPath(absPath, err));
+        const code = (err as NodeJS.ErrnoException).code;
+        const volumeGap = code === "ENOENT" && (await parentDirMissing(absPath));
+        if (code !== "ENOENT" || volumeGap) {
+          const prior = priorChunksByPath.get(pathKey);
+          if (prior && prior.length > 0) {
+            allChunks.push(
+              ...prior.map((c) => ({
+                ...c,
+                id: mintChunkId(params.name, c.path, c.file_hash, c.chunk_index),
+              })),
+            );
+            reusedCount += prior.length;
+          }
+        }
+        continue;
+      }
+    }
     totalChars += fileInfo.content.length;
     const reuseKey = `${pathKey}::${fileInfo.hash}`;
     const reused = reusable.get(reuseKey);
     if (reused && reused.length > 0) {
-      // Re-mint ids through mintChunkId so a corpus indexed under the old
-      // path-less scheme heals its collisions on re-index (deterministic — a
-      // no-op for chunks already minted with the current path-folded scheme).
       allChunks.push(
         ...reused.map((c) => ({
           ...c,

@@ -253,6 +253,18 @@ function mapColabError(err: unknown): InternError {
   );
 }
 
+const DEAD_WORKER_ERROR_CODES = new Set([
+  "SESSION_NOT_FOUND",
+  "EXEC_FAILED",
+  "PROTOCOL_ERROR",
+  "BOOTSTRAP_FAILED",
+  "SESSION_PROVISION_FAILED",
+]);
+
+function isDeadWorkerError(err: unknown): boolean {
+  return err instanceof ColabComputeError && DEAD_WORKER_ERROR_CODES.has(err.code);
+}
+
 /**
  * `OllamaClient` backed by Google Colab GPU VM(s) via `@mcptoolshop/colab-compute`.
  *
@@ -303,6 +315,29 @@ export class ColabInternClient implements OllamaClient {
     return this.config.workers > 1 ? `${this.config.session}-w${index + 1}` : this.config.session;
   }
 
+  private createWorkerClient(index: number): ColabOllamaClient {
+    return new ColabOllamaClient(this.manager, {
+      session: this.sessionNameFor(index),
+      cardChain: this.config.cardChain,
+      shape: this.config.shape,
+      keepAlive: this.config.keepAlive,
+    });
+  }
+
+  private evictDeadWorker(worker: ColabOllamaClient, err: unknown): void {
+    if (!isDeadWorkerError(err)) return;
+    const before = this.activeWorkers.length;
+    this.activeWorkers = this.activeWorkers.filter((w) => w !== worker);
+    if (this.activeWorkers.length !== before) {
+      this.workerCursor =
+        this.activeWorkers.length > 0 ? this.workerCursor % this.activeWorkers.length : 0;
+      const code = err instanceof ColabComputeError ? err.code : "UNKNOWN";
+      this.warn(
+        `ollama-intern: evicted dead Colab worker '${worker.sessionName}' (${code}); ${this.activeWorkers.length} worker(s) remaining.`,
+      );
+    }
+  }
+
   private async ensureWorkers(model: string, signal?: AbortSignal): Promise<ColabOllamaClient[]> {
     if (this.closed) {
       throw new InternError(
@@ -317,22 +352,17 @@ export class ColabInternClient implements OllamaClient {
 
     this.initPromise = (async () => {
       const ready: ColabOllamaClient[] = [];
+      const primary = this.createWorkerClient(0);
       try {
-        await this.probeClient.ensureReady(model, signal);
-        ready.push(this.probeClient);
+        await primary.ensureReady(model, signal);
+        ready.push(primary);
       } catch (err) {
-        this.initPromise = null;
         throw mapColabError(err);
       }
 
       // Secondary horizontal shard workers (best-effort auto-degrade on 412/503).
       for (let i = 1; i < this.config.workers; i++) {
-        const extra = new ColabOllamaClient(this.manager, {
-          session: this.sessionNameFor(i),
-          cardChain: this.config.cardChain,
-          shape: this.config.shape,
-          keepAlive: this.config.keepAlive,
-        });
+        const extra = this.createWorkerClient(i);
         try {
           await extra.ensureReady(model, signal);
           ready.push(extra);
@@ -350,14 +380,15 @@ export class ColabInternClient implements OllamaClient {
           }
           // Non-capacity error (e.g., cap/wall/auth): propagate cleanly after recording ready.
           this.activeWorkers = ready;
-          this.initPromise = null;
           throw mapColabError(err);
         }
       }
 
       this.activeWorkers = ready;
       return ready;
-    })();
+    })().finally(() => {
+      this.initPromise = null;
+    });
 
     return this.initPromise;
   }
@@ -426,6 +457,7 @@ export class ColabInternClient implements OllamaClient {
         eval_duration: res.evalDurationNs,
       };
     } catch (err) {
+      this.evictDeadWorker(worker, err);
       throw mapColabError(err);
     }
   }
@@ -450,6 +482,7 @@ export class ColabInternClient implements OllamaClient {
         eval_count: res.evalCount,
       };
     } catch (err) {
+      this.evictDeadWorker(worker, err);
       throw mapColabError(err);
     }
   }
@@ -468,6 +501,7 @@ export class ColabInternClient implements OllamaClient {
         embeddings: res.embeddings,
       };
     } catch (err) {
+      this.evictDeadWorker(worker, err);
       throw mapColabError(err);
     }
   }
@@ -545,6 +579,17 @@ export class ColabInternClient implements OllamaClient {
     try {
       const tags = await this.activeWorkers[0].tags();
       return tags.map((t) => t.name || t.model || "").filter((id) => id.length > 0);
+    } catch {
+      return [];
+    }
+  }
+
+  async listLoadedModels(): Promise<string[]> {
+    // Non-billing before first call: only query /api/ps once a worker is up.
+    if (this.activeWorkers.length === 0) return [];
+    try {
+      const running = await this.activeWorkers[0].ps();
+      return running.map((m) => m.name || m.model || "").filter((id) => id.length > 0);
     } catch {
       return [];
     }

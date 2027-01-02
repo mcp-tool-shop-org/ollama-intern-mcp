@@ -49,46 +49,55 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 1,
       "assigned": 0,
-      "changed": 26,
+      "changed": 14,
       "moved": 0,
-      "parts": 5,
+      "parts": 3,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "door",
-        "sentence": "Deploy site to GitHub Pages now also starts on a pull request touching 2 paths.",
+        "sentence": "CI now also runs tests/stitch-wave-n.test.ts.",
         "subjects": [
-          ".github/workflows/pages.yml"
+          ".github/workflows/ci.yml",
+          "tests/stitch-wave-n.test.ts"
         ]
       },
       {
-        "kind": "landing",
-        "sentence": ".github/workflows/pages.yml is now read by tests/releaseWorkflowGate.test.ts.",
+        "kind": "door",
+        "sentence": "Doc Drift now also runs tests/stitch-wave-n.test.ts.",
         "subjects": [
-          ".github/workflows/pages.yml",
-          "tests/releaseWorkflowGate.test.ts"
+          ".github/workflows/doc-drift.yml",
+          "tests/stitch-wave-n.test.ts"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Release now also runs tests/stitch-wave-n.test.ts.",
+        "subjects": [
+          ".github/workflows/release.yml",
+          "tests/stitch-wave-n.test.ts"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "26 files changed content, across 5 parts.",
+        "sentence": "1 file added and 14 changed content, across 3 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "3f49d248b19be8210b0fd78d67023a0be9799fc4",
-      "generatedAt": "2026-12-29T19:45:10.984Z"
+      "commit": "34c92320bd821ea61002b7cf170fc27f62a36f97",
+      "generatedAt": "2027-01-02T04:20:05.043Z"
     },
     "unchanged": false
   },
   "changesTogether": [
     {
-      "a": "src/tools/packs/changePack.ts",
-      "b": "src/tools/packs/repoPack.ts",
+      "a": "src/corpus/indexer.ts",
+      "b": "src/corpus/manifest.ts",
       "either": 5,
       "partLabels": [
         "src",
@@ -102,9 +111,9 @@
       "shared": 5
     },
     {
-      "a": "src/corpus/manifest.ts",
+      "a": "src/corpus/indexer.ts",
       "b": "src/corpus/storage.ts",
-      "either": 7,
+      "either": 6,
       "partLabels": [
         "src",
         "src"
@@ -118,23 +127,8 @@
     },
     {
       "a": "src/corpus/manifest.ts",
-      "b": "src/corpus/refresh.ts",
-      "either": 7,
-      "partLabels": [
-        "src",
-        "src"
-      ],
-      "parts": [
-        "src",
-        "src"
-      ],
-      "relation": "inside",
-      "shared": 4
-    },
-    {
-      "a": "src/corpus/refresh.ts",
       "b": "src/corpus/storage.ts",
-      "either": 7,
+      "either": 6,
       "partLabels": [
         "src",
         "src"
@@ -144,32 +138,17 @@
         "src"
       ],
       "relation": "inside",
-      "shared": 4
-    },
-    {
-      "a": "src/tools/codeReview.ts",
-      "b": "src/tools/packs/changePack.ts",
-      "either": 7,
-      "partLabels": [
-        "src",
-        "src"
-      ],
-      "parts": [
-        "src",
-        "src"
-      ],
-      "relation": "inside",
-      "shared": 4
+      "shared": 5
     }
   ],
   "changesTogetherNote": [
     "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
-    "Window: 180 days; a pair counts from 3 shared commits, since 2 source files reach 10 revisions; the floor rises to 10 when 25 do."
+    "Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "34c92320bd821ea61002b7cf170fc27f62a36f97",
+  "commit": "c4f7e3c5af2c28c43c99ba547a955dd9b0da0aca",
   "defaultBranch": "main",
-  "derived": "11 parts, mostly TypeScript (206 files), JavaScript (10), Astro (3), CSS (2) and Python (2). Work enters through 9 doors; CI and Doc Drift each reach 4 parts, and CI is followed because it comes first by name. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run ollama-intern-mcp. People import ollama-intern-mcp.",
+  "derived": "11 parts, mostly TypeScript (207 files), JavaScript (10), Astro (3), CSS (2) and Python (2). Work enters through 9 doors; CI and Doc Drift each reach 4 parts, and CI is followed because it comes first by name. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run ollama-intern-mcp. People import ollama-intern-mcp.",
   "doors": [
     {
       "builds": [
@@ -222,7 +201,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 107
+          "files": 108
         }
       ],
       "runs": [
@@ -270,14 +249,15 @@
         "tests/sources.test.ts",
         "tests/startupProbe.test.ts",
         "tests/stitch-security-perf.test.ts",
+        "tests/stitch-wave-n.test.ts",
         "tests/tiers.test.ts",
         "tests/timeoutLogEnrichment.test.ts",
         "tests/toolDocsGen.test.ts",
         "tests/tools/",
         "tests/version.test.ts"
       ],
-      "runsCount": 49,
-      "runsMore": 104,
+      "runsCount": 50,
+      "runsMore": 105,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -315,7 +295,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 107
+          "files": 108
         },
         {
           "boundary": "src",
@@ -366,14 +346,15 @@
         "tests/sources.test.ts",
         "tests/startupProbe.test.ts",
         "tests/stitch-security-perf.test.ts",
+        "tests/stitch-wave-n.test.ts",
         "tests/tiers.test.ts",
         "tests/timeoutLogEnrichment.test.ts",
         "tests/toolDocsGen.test.ts",
         "tests/tools/",
         "tests/version.test.ts"
       ],
-      "runsCount": 47,
-      "runsMore": 102,
+      "runsCount": 48,
+      "runsMore": 103,
       "sends": [],
       "stages": [],
       "triggers": [
@@ -414,7 +395,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 107
+          "files": 108
         }
       ],
       "runs": [
@@ -460,14 +441,15 @@
         "tests/sources.test.ts",
         "tests/startupProbe.test.ts",
         "tests/stitch-security-perf.test.ts",
+        "tests/stitch-wave-n.test.ts",
         "tests/tiers.test.ts",
         "tests/timeoutLogEnrichment.test.ts",
         "tests/toolDocsGen.test.ts",
         "tests/tools/",
         "tests/version.test.ts"
       ],
-      "runsCount": 47,
-      "runsMore": 102,
+      "runsCount": 48,
+      "runsMore": 103,
       "sends": [
         "creates a GitHub release on a tag push",
         "publishes to npm and a container image (on a run by hand, only with dry_run false)"
@@ -657,13 +639,13 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-02T04:20:05.043Z",
+  "generatedAt": "2027-01-02T06:08:27.191Z",
   "limits": [
     "1 import could not be resolved: `scripts/gen-tool-docs.mjs` imports a path built at run time.",
     "6 writes and 10 reads use paths built at run time and are not named here.",
     "1 write goes to places this repository does not track, so it is not listed as generated.",
-    "9 writes and 16 reads go to the home directory (.claude/ and .ollama-intern/) or a path their caller passes, not to this repository.",
-    "5 writes and 18 reads go to a path their caller passes, not to this repository.",
+    "9 writes and 17 reads go to the home directory (.claude/ and .ollama-intern/) or a path their caller passes, not to this repository.",
+    "5 writes and 19 reads go to a path their caller passes, not to this repository.",
     "1 write and 12 reads go to the directory the command is run in, not to this repository.",
     "2 reads go to the home directory, not to this repository.",
     "1 write goes to a temporary directory, not to this repository.",
@@ -801,13 +783,13 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 107,
+  "testFiles": 108,
   "testedBy": {
     "bench": 0,
     "examples": 0,
     "scripts": 1,
     "smoke": 1,
-    "src": 102
+    "src": 103
   },
   "testedCodeParts": 5,
   "unnamedWrites": 6,

@@ -214,7 +214,17 @@ async function runBatchInner<I extends BatchItem, R>(
   let degradedTier: Tier | undefined;
   let degradedModel: string | undefined;
 
+  const clientSignal = getRunCorrelation()?.signal;
+
   for (const item of input.items) {
+    if (clientSignal?.aborted) {
+      throw new InternError(
+        "OLLAMA_TIMEOUT",
+        `Tool ${input.tool} cancelled by client.`,
+        "The MCP client aborted the request; re-issue the tool call if you still need the result, or increase the client's request timeout.",
+        true,
+      );
+    }
     try {
       if (input.preValidate) input.preValidate(item);
       const { value, actualTier, fallbackFrom } = await runWithTimeoutAndFallback({
@@ -271,6 +281,14 @@ async function runBatchInner<I extends BatchItem, R>(
       entries.push({ id: item.id, ok: true, result: parsed });
       okCount += 1;
     } catch (err) {
+      if (clientSignal?.aborted) {
+        throw new InternError(
+          "OLLAMA_TIMEOUT",
+          `Tool ${input.tool} cancelled by client.`,
+          "The MCP client aborted the request; re-issue the tool call if you still need the result, or increase the client's request timeout.",
+          true,
+        );
+      }
       const shape = toErrorShape(err);
       entries.push({
         id: item.id,
