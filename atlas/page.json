@@ -49,80 +49,39 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 5,
+      "added": 0,
       "assigned": 0,
-      "changed": 23,
+      "changed": 26,
       "moved": 0,
-      "parts": 4,
+      "parts": 5,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "door",
-        "sentence": "CI now also runs tests/site-a11y.test.ts and tests/stitch-security-perf.test.ts.",
+        "sentence": "Deploy site to GitHub Pages now also starts on a pull request touching 2 paths.",
         "subjects": [
-          ".github/workflows/ci.yml",
-          "tests/site-a11y.test.ts",
-          "tests/stitch-security-perf.test.ts"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Doc Drift now also runs tests/site-a11y.test.ts and tests/stitch-security-perf.test.ts.",
-        "subjects": [
-          ".github/workflows/doc-drift.yml",
-          "tests/site-a11y.test.ts",
-          "tests/stitch-security-perf.test.ts"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Release now also runs tests/site-a11y.test.ts and tests/stitch-security-perf.test.ts.",
-        "subjects": [
-          ".github/workflows/release.yml",
-          "tests/site-a11y.test.ts",
-          "tests/stitch-security-perf.test.ts"
+          ".github/workflows/pages.yml"
         ]
       },
       {
         "kind": "landing",
-        "sentence": "site/ is now also read by tests/site-a11y.test.ts.",
+        "sentence": ".github/workflows/pages.yml is now read by tests/releaseWorkflowGate.test.ts.",
         "subjects": [
-          "site/",
-          "tests/site-a11y.test.ts"
+          ".github/workflows/pages.yml",
+          "tests/releaseWorkflowGate.test.ts"
         ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "site/astro.config.mjs is now read by tests/site-a11y.test.ts.",
-        "subjects": [
-          "site/astro.config.mjs",
-          "tests/site-a11y.test.ts"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "site/package.json is now read by tests/site-a11y.test.ts.",
-        "subjects": [
-          "site/package.json",
-          "tests/site-a11y.test.ts"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "And 5 more new writers and readers of places.",
-        "subjects": []
       },
       {
         "kind": "counts",
-        "sentence": "5 files added and 23 changed content, across 4 parts.",
+        "sentence": "26 files changed content, across 5 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "74265d094bc93301491fb51fa7e301dbb82e1540",
-      "generatedAt": "2026-12-13T21:22:43.496Z"
+      "commit": "3f49d248b19be8210b0fd78d67023a0be9799fc4",
+      "generatedAt": "2026-12-29T19:45:10.984Z"
     },
     "unchanged": false
   },
@@ -143,8 +102,38 @@
       "shared": 5
     },
     {
-      "a": "src/tools/codeReview.ts",
-      "b": "src/tools/packs/changePack.ts",
+      "a": "src/corpus/manifest.ts",
+      "b": "src/corpus/storage.ts",
+      "either": 7,
+      "partLabels": [
+        "src",
+        "src"
+      ],
+      "parts": [
+        "src",
+        "src"
+      ],
+      "relation": "inside",
+      "shared": 5
+    },
+    {
+      "a": "src/corpus/manifest.ts",
+      "b": "src/corpus/refresh.ts",
+      "either": 7,
+      "partLabels": [
+        "src",
+        "src"
+      ],
+      "parts": [
+        "src",
+        "src"
+      ],
+      "relation": "inside",
+      "shared": 4
+    },
+    {
+      "a": "src/corpus/refresh.ts",
+      "b": "src/corpus/storage.ts",
       "either": 7,
       "partLabels": [
         "src",
@@ -159,7 +148,7 @@
     },
     {
       "a": "src/tools/codeReview.ts",
-      "b": "src/tools/packs/repoPack.ts",
+      "b": "src/tools/packs/changePack.ts",
       "either": 7,
       "partLabels": [
         "src",
@@ -174,12 +163,11 @@
     }
   ],
   "changesTogetherNote": [
-    "1 file changed together with its own test, as expected.",
     "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
-    "Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do."
+    "Window: 180 days; a pair counts from 3 shared commits, since 2 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
-  "changesTogetherWithTests": 1,
-  "commit": "3f49d248b19be8210b0fd78d67023a0be9799fc4",
+  "changesTogetherWithTests": 0,
+  "commit": "34c92320bd821ea61002b7cf170fc27f62a36f97",
   "defaultBranch": "main",
   "derived": "11 parts, mostly TypeScript (206 files), JavaScript (10), Astro (3), CSS (2) and Python (2). Work enters through 9 doors; CI and Doc Drift each reach 4 parts, and CI is followed because it comes first by name. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run ollama-intern-mcp. People import ollama-intern-mcp.",
   "doors": [
@@ -513,10 +501,11 @@
       "runsCount": 2,
       "runsMore": 0,
       "sends": [
-        "deploys the site"
+        "deploys the site on a push to main or by hand"
       ],
       "stages": [],
       "triggers": [
+        "on a pull request touching 2 paths",
         "on a push to main touching 2 paths",
         "or by hand"
       ]
@@ -668,15 +657,15 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-29T19:45:10.984Z",
+  "generatedAt": "2027-01-02T04:20:05.043Z",
   "limits": [
     "1 import could not be resolved: `scripts/gen-tool-docs.mjs` imports a path built at run time.",
     "6 writes and 10 reads use paths built at run time and are not named here.",
     "1 write goes to places this repository does not track, so it is not listed as generated.",
-    "9 writes and 17 reads go to the home directory (.claude/ and .ollama-intern/) or a path their caller passes, not to this repository.",
-    "5 writes and 15 reads go to a path their caller passes, not to this repository.",
+    "9 writes and 16 reads go to the home directory (.claude/ and .ollama-intern/) or a path their caller passes, not to this repository.",
+    "5 writes and 18 reads go to a path their caller passes, not to this repository.",
     "1 write and 12 reads go to the directory the command is run in, not to this repository.",
-    "1 read goes to the home directory, not to this repository.",
+    "2 reads go to the home directory, not to this repository.",
     "1 write goes to a temporary directory, not to this repository.",
     "2 commands are built at run time and not followed, 1 of them in tests.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."

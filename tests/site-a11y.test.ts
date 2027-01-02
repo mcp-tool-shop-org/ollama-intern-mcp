@@ -87,6 +87,16 @@ describe("site/src/styles/global.css — landing page contrast, targets, and 320
     expect(css).toContain("overflow-wrap: anywhere;");
     expect(css).toContain(":focus-visible");
   });
+
+  it("positions focused landing skip link in flow above the header without obscuring the site title", () => {
+    const skipBlock = extractCssBlock(css, 'body > a[href="#main"]:focus');
+    expect(skipBlock).toContain("position: relative;");
+    expect(skipBlock).toContain("top: auto;");
+    expect(skipBlock).toContain("left: auto;");
+    expect(skipBlock).toContain("min-height: 2.5rem;");
+    expect(skipBlock).toContain("min-width: 24px;");
+    expect(skipBlock).toContain("max-width: calc(100% - 2rem);");
+  });
 });
 
 describe("site/src/styles/starlight-custom.css — scoped dark and WCAG AA light theme tokens", () => {
@@ -101,6 +111,27 @@ describe("site/src/styles/starlight-custom.css — scoped dark and WCAG AA light
     expect(contrastRatio(dark["--sl-color-accent-high"], "#17181c")).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(dark["--sl-color-accent"], "#17181c")).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(dark["--sl-color-hairline-light"], "#17181c")).toBeGreaterThanOrEqual(3);
+    expect(contrastRatio(dark["--sl-color-hairline-light"], "#23262f")).toBeGreaterThanOrEqual(3);
+    expect(dark["--sl-color-gray-5"]).toMatch(/^#[0-9a-f]{6}$/i);
+    expect(contrastRatio(dark["--sl-color-gray-5"], "#17181c")).toBeGreaterThanOrEqual(3);
+    expect(contrastRatio(dark["--sl-color-gray-5"], "#23262f")).toBeGreaterThanOrEqual(3);
+    expect(dark["--sl-color-bg-inline-code"]).toMatch(/^#[0-9a-f]{6}$/i);
+    expect(contrastRatio("#c0c2c7", dark["--sl-color-bg-inline-code"])).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("applies >= 3:1 control borders and positions focused handbook skip link below the fixed header", () => {
+    expect(css).toContain("site-search button[data-open-modal],");
+    expect(css).toContain("#starlight__search .pagefind-ui__search-input,");
+    expect(css).toContain("mobile-starlight-toc .toggle,");
+    expect(css).toContain(".pagination-links a");
+    expect(css).toContain("border-color: var(--sl-color-gray-5);");
+
+    const skipBlock = extractCssBlock(css, "a.sl-skip-link:focus");
+    expect(skipBlock).toContain("position: fixed;");
+    expect(skipBlock).toContain("top: calc(var(--sl-nav-height) + 0.5rem);");
+    expect(skipBlock).toContain("min-height: 2.5rem;");
+    expect(skipBlock).toContain("min-width: 24px;");
+    expect(skipBlock).toContain("max-width: calc(100vw - 1.5rem);");
   });
 
   it("defines complete WCAG 2.2 AA :root[data-theme='light'] tokens", () => {
