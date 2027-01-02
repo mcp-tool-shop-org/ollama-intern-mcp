@@ -551,71 +551,276 @@ export async function listCorpusNames(): Promise<string[]> {
   return names;
 }
 
+const CORPUS_LIST_CONCURRENCY = 8;
+const CORPUS_HEADER_FAST_MIN_BYTES = 32 * 1024;
+const CORPUS_HEADER_MAX_PREFIX_BYTES = 128 * 1024;
+
+interface CorpusHeaderSummary {
+  name: string;
+  model_version: string;
+  indexed_at: string;
+  stats: {
+    documents: number;
+    chunks: number;
+    total_chars: number;
+  };
+}
+
+function validateCorpusHeaderFields(
+  name: string,
+  filePath: string,
+  parsed: Partial<CorpusFile> & { schema_version?: number },
+): CorpusHeaderSummary {
+  const hint = `Re-index to rewrite: ollama_corpus_index({ name: "${name}", paths: [<your source paths>] }). The file is corrupt or truncated.`;
+  const found = parsed.schema_version;
+  if (found !== CORPUS_SCHEMA_VERSION) {
+    throw new InternError(
+      "SCHEMA_INVALID",
+      `Corpus "${name}" is at schema v${found ?? "unknown"}; this build expects v${CORPUS_SCHEMA_VERSION}. File: ${filePath}`,
+      `Re-index to upgrade in place: ollama_corpus_index({ name: "${name}", paths: [<your source paths>] }). No migration is performed — the re-index rewrites ${filePath} with the current schema.`,
+      false,
+    );
+  }
+  const writtenBy = parsed.schema_version_written_by;
+  if (typeof writtenBy === "string" && compareVersions(writtenBy, SCHEMA_WRITER_VERSION) > 0) {
+    throw new InternError(
+      "SCHEMA_INVALID",
+      `Corpus "${name}" was written by v${writtenBy}; this build is v${SCHEMA_WRITER_VERSION} and refuses to downgrade. File: ${filePath}`,
+      `Upgrade ollama-intern-mcp to v${writtenBy} or newer, or re-index after downgrading the package deliberately.`,
+      false,
+    );
+  }
+  if (typeof parsed.name !== "string" || parsed.name.length === 0) {
+    throw new InternError(
+      "SCHEMA_INVALID",
+      `Corpus "${name}" is missing a name. File: ${filePath}`,
+      hint,
+      false,
+    );
+  }
+  if (typeof parsed.model_version !== "string" || parsed.model_version.length === 0) {
+    throw new InternError(
+      "SCHEMA_INVALID",
+      `Corpus "${name}" is missing model_version. File: ${filePath}`,
+      hint,
+      false,
+    );
+  }
+  if (!Number.isFinite(parsed.chunk_chars) || !Number.isFinite(parsed.chunk_overlap)) {
+    throw new InternError(
+      "SCHEMA_INVALID",
+      `Corpus "${name}" has invalid chunk_chars/chunk_overlap. File: ${filePath}`,
+      hint,
+      false,
+    );
+  }
+  const stats = parsed.stats;
+  if (
+    stats === null ||
+    typeof stats !== "object" ||
+    Array.isArray(stats) ||
+    !Number.isFinite(stats.documents) ||
+    !Number.isFinite(stats.chunks) ||
+    !Number.isFinite(stats.total_chars)
+  ) {
+    throw new InternError(
+      "SCHEMA_INVALID",
+      `Corpus "${name}" is missing stats. File: ${filePath}`,
+      hint,
+      false,
+    );
+  }
+  if (parsed.titles === null || typeof parsed.titles !== "object" || Array.isArray(parsed.titles)) {
+    throw new InternError(
+      "SCHEMA_INVALID",
+      `Corpus "${name}" is missing titles. File: ${filePath}`,
+      hint,
+      false,
+    );
+  }
+  return {
+    name: parsed.name,
+    model_version: parsed.model_version,
+    indexed_at: typeof parsed.indexed_at === "string" ? parsed.indexed_at : "",
+    stats: {
+      documents: stats.documents,
+      chunks: stats.chunks,
+      total_chars: stats.total_chars,
+    },
+  };
+}
+
+/**
+ * Read only the metadata header of a corpus for `listCorporaDetailed` without
+ * allocating/parsing/freezing full chunk vectors or evicting active search
+ * corpora from the 16-entry `corpusCache` LRU.
+ */
+async function readCorpusHeaderForListing(
+  name: string,
+): Promise<{ header: CorpusHeaderSummary; size: number } | null> {
+  assertValidCorpusName(name);
+  const path = corpusPath(name);
+  let resolvedPath: string;
+  try {
+    resolvedPath = await realpath(path);
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === "ENOENT") return null;
+    throw err;
+  }
+  const canonicalPath = canonicalFsPath(resolvedPath);
+
+  let fh;
+  try {
+    fh = await open(resolvedPath, "r");
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === "ENOENT") return null;
+    throw err;
+  }
+
+  try {
+    const st = await fh.stat();
+    const cached = corpusCache.get(canonicalPath);
+    if (cached && cached.mtimeMs === st.mtimeMs && cached.size === st.size) {
+      return {
+        header: {
+          name: cached.corpus.name,
+          model_version: cached.corpus.model_version,
+          indexed_at: cached.corpus.indexed_at,
+          stats: cached.corpus.stats,
+        },
+        size: st.size,
+      };
+    }
+
+    // Fast path for large standard-layout corpora: read prefix up to `"chunks":[`
+    // and verify the file tail closes cleanly (`]}`) so we avoid parsing megabytes
+    // of float vectors just to render 6 summary fields.
+    if (st.size >= CORPUS_HEADER_FAST_MIN_BYTES) {
+      const prefixBytes = Math.min(st.size, CORPUS_HEADER_MAX_PREFIX_BYTES);
+      const prefixBuf = Buffer.allocUnsafe(prefixBytes);
+      let readOff = 0;
+      while (readOff < prefixBytes) {
+        const { bytesRead } = await fh.read(prefixBuf, readOff, prefixBytes - readOff, readOff);
+        if (bytesRead <= 0) break;
+        readOff += bytesRead;
+      }
+      const prefix = prefixBuf.subarray(0, readOff).toString("utf8");
+      const chunksMarker = prefix.indexOf(',"chunks":[');
+      if (chunksMarker > 0) {
+        const tailSize = Math.min(64, st.size);
+        const tailBuf = Buffer.allocUnsafe(tailSize);
+        const { bytesRead: tailRead } = await fh.read(
+          tailBuf,
+          0,
+          tailSize,
+          st.size - tailSize,
+        );
+        const tail = tailBuf.subarray(0, tailRead).toString("utf8").trimEnd();
+        if (tail.endsWith("]}")) {
+          const syntheticHeaderJson = `${prefix.slice(0, chunksMarker)}}`;
+          try {
+            const parsedHeader = JSON.parse(syntheticHeaderJson) as Partial<CorpusFile> & {
+              schema_version?: number;
+            };
+            const header = validateCorpusHeaderFields(name, path, parsedHeader);
+            return { header, size: st.size };
+          } catch (err) {
+            if (err instanceof InternError) throw err;
+            // Prefix parse failed (e.g., `"chunks":[` inside a title string) -> fall back to full parse.
+          }
+        }
+      }
+    }
+
+    // Full validation fallback for small/non-standard/corrupt files (still without
+    // polluting or evicting the active-search `corpusCache`).
+    const raw = await fh.readFile("utf8");
+    let parsed: Partial<CorpusFile> & { schema_version?: number };
+    try {
+      parsed = JSON.parse(raw) as Partial<CorpusFile> & { schema_version?: number };
+    } catch {
+      throw new InternError(
+        "SCHEMA_INVALID",
+        `Corpus "${name}" is not valid JSON. File: ${path}`,
+        `Re-index to rewrite: ollama_corpus_index({ name: "${name}", paths: [<your source paths>] }). The file is corrupt or truncated.`,
+        false,
+      );
+    }
+    const header = validateCorpusHeaderFields(name, path, parsed);
+    validateCorpusShape(name, path, parsed);
+    return { header, size: st.size };
+  } finally {
+    await fh.close();
+  }
+}
+
 export async function listCorporaDetailed(): Promise<CorpusListing> {
   const dir = corpusDir();
   if (!existsSync(dir)) return { summaries: [], skipped: [] };
   const names = await listCorpusNames();
   const summaries: CorpusSummary[] = [];
   const skipped: CorpusSkip[] = [];
-  for (const name of names) {
-    const entry = `${name}.json`;
-    try {
-      const full = join(dir, entry);
-      const [corpus, st] = await Promise.all([loadCorpus(name), stat(full)]);
-      if (!corpus) continue;
-      let manifest: Awaited<ReturnType<typeof loadManifest>> = null;
-      let manifestInvalid = false;
-      try {
-        manifest = await loadManifest(name);
-      } catch (err) {
-        // SCHEMA_INVALID is a rejected sibling, not a missing legacy
-        // marker. Swallowing it as null made corpus_list look unmarked.
-        if (err instanceof InternError && err.code === "SCHEMA_INVALID") {
-          manifestInvalid = true;
+
+  let nextIdx = 0;
+  const workerCount = Math.min(CORPUS_LIST_CONCURRENCY, Math.max(1, names.length));
+  await Promise.all(
+    Array.from({ length: workerCount }, async () => {
+      while (true) {
+        const idx = nextIdx++;
+        if (idx >= names.length) return;
+        const name = names[idx]!;
+        try {
+          const [loaded, manifestOutcome] = await Promise.all([
+            readCorpusHeaderForListing(name),
+            loadManifest(name).then(
+              (manifest) => ({ manifest, manifestInvalid: false as const }),
+              (err) => {
+                // SCHEMA_INVALID is a rejected sibling, not a missing legacy
+                // marker. Swallowing it as null made corpus_list look unmarked.
+                if (err instanceof InternError && err.code === "SCHEMA_INVALID") {
+                  // eslint-disable-next-line no-console
+                  console.error(
+                    `[corpus:list] invalid manifest name=${name} reason=${err.code}: ${err.message}. Re-index with ollama_corpus_index({ name: "${name}", paths: [...] }) to rewrite the sibling. Listed write_complete:false so this is not confused with a legacy unmarked manifest.`,
+                  );
+                  return { manifest: null, manifestInvalid: true as const };
+                }
+                throw err;
+              },
+            ),
+          ]);
+          if (!loaded) continue;
+          const { header, size } = loaded;
+          const { manifest, manifestInvalid } = manifestOutcome;
+          const failedCount = manifest?.failed_paths?.length ?? 0;
+          const writeComplete = manifestInvalid
+            ? false
+            : manifest == null
+              ? undefined
+              : typeof manifest.completed_at === "string" && manifest.completed_at.length > 0;
+          summaries.push({
+            name: header.name,
+            model_version: header.model_version,
+            indexed_at: header.indexed_at,
+            documents: header.stats.documents,
+            chunks: header.stats.chunks,
+            total_chars: header.stats.total_chars,
+            bytes_on_disk: size,
+            ...(failedCount > 0 ? { failed_path_count: failedCount } : {}),
+            ...(writeComplete === undefined ? {} : { write_complete: writeComplete }),
+          });
+        } catch (err) {
+          const shape = toErrorShape(err);
+          const hint = `${shape.hint} Re-index to rewrite it: ollama_corpus_index({ name: "${name}", paths: [...] }).`;
+          skipped.push({ name, code: shape.code, message: shape.message, hint });
           // eslint-disable-next-line no-console
           console.error(
-            `[corpus:list] invalid manifest name=${name} reason=${err.code}: ${err.message}. Re-index with ollama_corpus_index({ name: "${name}", paths: [...] }) to rewrite the sibling. Listed write_complete:false so this is not confused with a legacy unmarked manifest.`,
+            `[corpus:list] skip name=${name} reason=${shape.code}: ${shape.message} ${hint}`,
           );
-        } else {
-          throw err;
         }
       }
-      const failedCount = manifest?.failed_paths?.length ?? 0;
-      // `completed_at` is only present on manifests written after the
-      // Stage B+C atomic-marker landed. Undefined on legacy manifests —
-      // emit `write_complete: undefined` there so callers can distinguish
-      // "unknown" from "known-incomplete". A SCHEMA_INVALID sibling is
-      // known-incomplete (false), not unknown.
-      const writeComplete = manifestInvalid
-        ? false
-        : manifest == null
-          ? undefined
-          : typeof manifest.completed_at === "string" && manifest.completed_at.length > 0;
-      summaries.push({
-        name: corpus.name,
-        model_version: corpus.model_version,
-        indexed_at: corpus.indexed_at,
-        documents: corpus.stats.documents,
-        chunks: corpus.stats.chunks,
-        total_chars: corpus.stats.total_chars,
-        bytes_on_disk: st.size,
-        ...(failedCount > 0 ? { failed_path_count: failedCount } : {}),
-        ...(writeComplete === undefined ? {} : { write_complete: writeComplete }),
-      });
-    } catch (err) {
-      // Return channel, not just stderr: the caller decides how loudly to
-      // render this, and CAN now tell "no corpora" from "N corpora, all
-      // unreadable". The hint the error already carries is preserved and
-      // the concrete rewrite command appended to it.
-      const shape = toErrorShape(err);
-      const hint = `${shape.hint} Re-index to rewrite it: ollama_corpus_index({ name: "${name}", paths: [...] }).`;
-      skipped.push({ name, code: shape.code, message: shape.message, hint });
-      // eslint-disable-next-line no-console
-      console.error(
-        `[corpus:list] skip name=${name} reason=${shape.code}: ${shape.message} ${hint}`,
-      );
-    }
-  }
+    }),
+  );
+
   summaries.sort((a, b) => a.name.localeCompare(b.name));
   skipped.sort((a, b) => a.name.localeCompare(b.name));
   return { summaries, skipped };

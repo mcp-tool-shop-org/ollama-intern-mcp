@@ -26,7 +26,13 @@ import { indexCorpus } from "../../src/corpus/indexer.js";
 import { refreshCorpus } from "../../src/corpus/refresh.js";
 import { searchCorpus, isEmptyQuery } from "../../src/corpus/searcher.js";
 import { loadManifest, manifestPath } from "../../src/corpus/manifest.js";
-import { listCorpora } from "../../src/corpus/storage.js";
+import {
+  clearCorpusCache,
+  getCorpusCacheStats,
+  listCorpora,
+  listCorporaDetailed,
+  loadCorpus,
+} from "../../src/corpus/storage.js";
 import { corpusSearchSchema } from "../../src/tools/corpusSearch.js";
 import { corpusAnswerSchema } from "../../src/tools/corpusAnswer.js";
 import { corpusRefreshSchema } from "../../src/tools/corpusRefresh.js";
@@ -489,5 +495,46 @@ describe("Fix 7: manifest writer-version downgrade guard", () => {
 
     const m = await loadManifest("wv4");
     expect(m!.schema_version_written_by).toBe("0.0.1");
+  });
+});
+
+// ── Fix 8: header-only corpus listing without cache pollution (4eb1fd4d) ──
+
+describe("Fix 8: listCorporaDetailed header fast path without cache pollution", () => {
+  it("lists >=32 KiB corpora via header fast path without populating or evicting corpusCache", async () => {
+    const paths: string[] = [];
+    const body = "chunk content for header-only listing verification ".repeat(20);
+    for (let i = 0; i < 40; i++) {
+      paths.push(await writeSource(`big-${i}.md`, `# Doc ${i}\n${body}\n`));
+    }
+    const smallPath = await writeSource("small.md", "# Small\nhello\n");
+    const client = new Mock();
+
+    await indexCorpus({ name: "biglist", paths, model: MODEL, client, chunk_chars: 300 });
+    await indexCorpus({ name: "smallwarm", paths: [smallPath], model: MODEL, client });
+
+    clearCorpusCache();
+    expect(getCorpusCacheStats().entries).toBe(0);
+
+    const listing = await listCorporaDetailed();
+    expect(listing.skipped).toEqual([]);
+    const bigRow = listing.summaries.find((s) => s.name === "biglist");
+    expect(bigRow).toBeDefined();
+    expect(bigRow!.bytes_on_disk).toBeGreaterThanOrEqual(32 * 1024);
+    expect(bigRow!.documents).toBe(40);
+    expect(bigRow!.chunks).toBeGreaterThanOrEqual(40);
+    expect(bigRow!.write_complete).toBe(true);
+
+    // Listing must NOT populate the active-search corpusCache.
+    expect(getCorpusCacheStats()).toMatchObject({ entries: 0, misses: 0 });
+
+    // Warm one corpus in corpusCache, then re-list: cached entry is reused and never evicted.
+    const loadedSmall = await loadCorpus("smallwarm");
+    expect(loadedSmall).not.toBeNull();
+    expect(getCorpusCacheStats().entries).toBe(1);
+
+    const listing2 = await listCorporaDetailed();
+    expect(listing2.summaries.map((s) => s.name)).toEqual(["biglist", "smallwarm"]);
+    expect(getCorpusCacheStats()).toMatchObject({ entries: 1, invalidations: 0 });
   });
 });
